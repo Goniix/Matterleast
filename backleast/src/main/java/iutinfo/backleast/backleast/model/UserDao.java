@@ -20,8 +20,10 @@ public class UserDao {
             ResultSet queryResult = stm.executeQuery();
             if (queryResult.next()) {
                 return new User(
-                        queryResult.getString("UID"),
-                        queryResult.getString("pseudo")
+                        queryResult.getString("uid"),
+                        queryResult.getString("pseudo"),
+                        queryResult.getString("email"),
+                        queryResult.getString("password")
                 );
             }
         } catch (SQLException e) {

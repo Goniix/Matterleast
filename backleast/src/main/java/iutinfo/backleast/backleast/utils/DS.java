@@ -10,7 +10,7 @@ import java.sql.SQLException;
 import java.util.Properties;
 
 public class DS implements AutoCloseable {
-    private static final String DEFAULT_CONFIG = "config/portableConfig.postgres.prop";
+    private static final String DEFAULT_CONFIG = "config/maisonConfig.postgres.prop";
     private static DS instance;
     private Connection con;
 
