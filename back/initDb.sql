@@ -1,0 +1,11 @@
+DROP TABLE IF EXISTS User;
+CREATE TABLE User (
+    UID Serial PRIMARY KEY,
+    pseudo VARCHAR(16)
+);
+
+DROP TABLE IF EXISTS Message;
+CREATE TABLE Message (
+    UID Serial PRIMARY KEY,
+    pseudo VARCHAR(16)
+);
