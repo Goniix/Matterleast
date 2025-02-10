@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?PowerDesigner AppLocale="UTF16" ID="{D92F3BE4-D6CB-4C9A-9257-7415EE57B123}" Label="" LastModificationDate="1739179804" Name="Matterleast" Objects="71" Symbols="12" Target="PostgreSQL 8" Type="{CDE44E21-9669-11D1-9914-006097355D9B}" signature="PDM_DATA_MODEL_XML" version="15.0.0.2613"?>
+<?PowerDesigner AppLocale="UTF16" ID="{6A039102-DBB8-48AF-8A31-3EB3A9F704D7}" Label="" LastModificationDate="1739198790" Name="Matterleast" Objects="73" Symbols="12" Target="PostgreSQL 8" Type="{CDE44E21-9669-11D1-9914-006097355D9B}" signature="PDM_DATA_MODEL_XML" version="15.1.0.2850"?>
 <!-- Veuillez ne pas modifier ce fichier -->
 
 <Model xmlns:a="attribute" xmlns:c="collection" xmlns:o="object">
@@ -7,15 +7,16 @@
 <o:RootObject Id="o1">
 <c:Children>
 <o:Model Id="o2">
-<a:ObjectID>D92F3BE4-D6CB-4C9A-9257-7415EE57B123</a:ObjectID>
+<a:ObjectID>6A039102-DBB8-48AF-8A31-3EB3A9F704D7</a:ObjectID>
 <a:Name>Matterleast</a:Name>
 <a:Code>MATTERLEAST</a:Code>
-<a:CreationDate>1739179794</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<a:CreationDate>1739198323</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198790</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <a:History>ORG {3E3510A9-2D48-4C04-9EEE-F031C7449237}
-DAT 1739179804</a:History>
+DAT 1739198790
+ATT FOPT</a:History>
 <a:PackageOptionsText>[FolderOptions]
 
 [FolderOptions\Physical Objects]
@@ -49,6 +50,7 @@ RevDtbsPerm=No
 RevViewIndx=Yes
 RevJidxOpts=Yes
 RevStats=No
+RevTspcPerm=No
 RevCaseSensitive=No
 GenTrgrStdMsg=Yes
 GenTrgrMsgTab=
@@ -77,7 +79,7 @@ UpdateTableStatistics=Yes
 UpdateColumnStatistics=Yes
 
 [FolderOptions\Physical Objects\Database Generation]
-GenScriptName=crebas
+GenScriptName=crebas.sql
 GenScriptName0=
 GenScriptName1=
 GenScriptName2=
@@ -88,7 +90,7 @@ GenScriptName6=
 GenScriptName7=
 GenScriptName8=
 GenScriptName9=
-GenPathName=
+GenPathName=C:\Users\HUAWEI\.0GitHub\Matterleast\doc\
 GenSingleFile=Yes
 GenODBC=No
 GenCheckModel=Yes
@@ -102,7 +104,7 @@ GenSyncRmg=0
 [FolderOptions\Physical Objects\Database Generation\Format]
 GenScriptTitle=Yes
 GenScriptNamLabl=No
-GenScriptQDtbs=Yes
+GenScriptQDtbs=No
 GenScriptQOwnr=Yes
 GenScriptCase=0
 GenScriptEncoding=ANSI
@@ -125,6 +127,7 @@ Footer=Yes
 Create=Yes
 Drop=Yes
 Comment=Yes
+Permission=No
 
 [FolderOptions\Physical Objects\Database Generation\Tablespace\Create]
 Header=Yes
@@ -258,7 +261,7 @@ Physical Options=Yes
 [FolderOptions\Physical Objects\Database Generation\Table&amp;&amp;Column\Index\Filter]
 Primary key=Yes
 Foreign key=Yes
-Alternate key=Yes
+Alternate key=No
 Cluster=Yes
 Other=Yes
 
@@ -310,6 +313,11 @@ For insert=Yes
 For update=Yes
 For delete=Yes
 For other=Yes
+
+[FolderOptions\Physical Objects\Database Generation\DBMSTrigger]
+Create=Yes
+Drop=Yes
+Comment=Yes
 
 [FolderOptions\Physical Objects\Database Generation\Synonym]
 Create=Yes
@@ -403,8 +411,8 @@ IndxFK=Yes
 IndxAK=Yes
 IndxPKName=%TABLE%_PK
 IndxFKName=%REFR%_FK
-IndxAKName=%AKEY%_AK
-IndxPreserve=No
+IndxAKName=%TABLE%_AK
+IndxPreserve=Yes
 IndxThreshold=0
 IndxStats=No
 RefrPreserve=No
@@ -430,7 +438,1310 @@ CubeScriptDeli=&quot;
 DfltDomnName=D_%.U:VALUE%
 DfltColnName=D_%.U:VALUE%
 DfltReuse=Yes
-DfltDrop=Yes</a:PackageOptionsText>
+DfltDrop=Yes
+
+[FolderOptions\CheckModel]
+
+[FolderOptions\CheckModel\Package]
+
+[FolderOptions\CheckModel\Package\CircularReference]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Package\ConstraintName]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Package\CnstMaxLen]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Package\CircularDependency]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Package\ShortcutUniqCode]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=No
+
+[FolderOptions\CheckModel\Table]
+
+[FolderOptions\CheckModel\Table\UniqueNom]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Table\UniqueCode]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Table\UniqIndex]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Table\MaxLen - NAME]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Table\MaxLen - CODE]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Table\EmptyColl - COLNCOL]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Table\EmptyColl - INDXCOL]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Table\EmptyColl - KEYCOL]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Table\SerialColumnNumber]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Table\EmptyCollYesYes]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Table\TableIndexes]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Table\Mapping]
+CheckSeverity=No
+FixRequested=Yes
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Table\MappingSFMap]
+CheckSeverity=No
+FixRequested=Yes
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Table\EmptyColl - PERMCOL]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=No
+
+[FolderOptions\CheckModel\Table\CheckTablePartitionKey]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Table\CheckTableStartDate]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Table.Colonne]
+
+[FolderOptions\CheckModel\Table.Colonne\UniqueNom]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Table.Colonne\UniqueCode]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Table.Colonne\MaxLen - CODE]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Table.Colonne\DomainDivergence]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Table.Colonne\ColumnMandatory]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Table.Colonne\CheckNumParam]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Table.Colonne\CheckPrecSupLng]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Table.Colonne\CheckUndefDttp]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Table.Colonne\FkeyDttpDivergence]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Table.Colonne\FkeyCheckDivergence]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Table.Colonne\ColnSqncNoKey]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Table.Colonne\ColnSqncDttp]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Table.Colonne\SerialColumnFK]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Table.Colonne\ColumnCompExpr]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Table.Index]
+
+[FolderOptions\CheckModel\Table.Index\UniqueNom]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Table.Index\UniqueCode]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Table.Index\MaxLen - CODE]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Table.Index\EmptyColl - CIDXCOL]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Table.Index\UndefIndexType]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Table.Index\IndexColumnCount]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Table.Index\IQIndxHNGUniq]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Table.Index\CheckIncludeColl - Tabl]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Table.Clé]
+
+[FolderOptions\CheckModel\Table.Clé\UniqueNom]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Table.Clé\UniqueCode]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Table.Clé\MaxLen - CODE]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Table.Clé\EmptyColl - COLNCOL]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Table.Clé\CheckIncludeColl - Tabl]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Table.Clé\MultiKeySqnc]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Table.Trigger]
+
+[FolderOptions\CheckModel\Table.Trigger\UniqueNom]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Table.Trigger\UniqueCode]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Table.Trigger\MaxLen - CODE]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Join index]
+
+[FolderOptions\CheckModel\Join index\UniqueNom]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Join index\UniqueCode]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Vue]
+
+[FolderOptions\CheckModel\Vue\UniqueNom]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Vue\UniqueCode]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Vue\MaxLen - CODE]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Vue\EmptyColl - PERMCOL]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=No
+
+[FolderOptions\CheckModel\Vue.Index de vue]
+
+[FolderOptions\CheckModel\Vue.Index de vue\UniqueNom]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Vue.Index de vue\UniqueCode]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Vue.Index de vue\MaxLen - CODE]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Vue.Index de vue\EmptyColl - CIDXCOL]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Vue.Index de vue\IndexColumnCount]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Vue.Index de vue\CheckIncludeColl - Tabl]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Référence]
+
+[FolderOptions\CheckModel\Référence\UniqueNom]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Référence\UniqueCode]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Référence\Reflexive]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Référence\EmptyColl - RFJNCOL]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Référence\MaxLen - CODE]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Référence\IncompleteJoin]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Référence\JoinOrder]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Référence de vue]
+
+[FolderOptions\CheckModel\Référence de vue\UniqueNom]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Référence de vue\UniqueCode]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Référence de vue\EmptyColl - VRFJNCOL]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Domaine]
+
+[FolderOptions\CheckModel\Domaine\UniqueNom]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Domaine\UniqueCode]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Domaine\MaxLen - CODE]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Domaine\CheckNumParam]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Domaine\CheckPrecSupLng]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Domaine\CheckUndefDttp]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Défaut]
+
+[FolderOptions\CheckModel\Défaut\UniqueNom]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Défaut\UniqueCode]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Défaut\MaxLen - CODE]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Défaut\DfltValeEmpty]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Défaut\DfltSameVale]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Utilisateur]
+
+[FolderOptions\CheckModel\Utilisateur\UniqueNom]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Utilisateur\UniqueCode]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Utilisateur\MaxLen - CODE]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Utilisateur\UniqueMot de passe]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=No
+
+[FolderOptions\CheckModel\Groupe]
+
+[FolderOptions\CheckModel\Groupe\UniqueNom]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Groupe\UniqueCode]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Groupe\MaxLen - CODE]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Groupe\EmptyColl - USERCOL]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Groupe\UniqueMot de passe]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=No
+
+[FolderOptions\CheckModel\Rôle]
+
+[FolderOptions\CheckModel\Rôle\UniqueNom]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Rôle\UniqueCode]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Rôle\MaxLen - CODE]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Rôle\EmptyColl - USERCOL]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Procédure]
+
+[FolderOptions\CheckModel\Procédure\UniqueNom]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Procédure\UniqueCode]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Procédure\MaxLen - CODE]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Procédure\ProcBodyEmpty]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Procédure\EmptyColl - PERMCOL]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=No
+
+[FolderOptions\CheckModel\Trigger de SGBD]
+
+[FolderOptions\CheckModel\Trigger de SGBD\UniqueNom]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Trigger de SGBD\UniqueCode]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Trigger de SGBD\MaxLen - CODE]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Trigger de SGBD\DbmsTriggerEvent]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Source de données]
+
+[FolderOptions\CheckModel\Source de données\UniqueNom]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Source de données\UniqueCode]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Source de données\EmptyColl - MODLSRC]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Source de données\DtscTargets]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Partitionnement horizontal]
+
+[FolderOptions\CheckModel\Partitionnement horizontal\UniqueNom]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Partitionnement horizontal\UniqueCode]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Partitionnement horizontal\EmptyColl - PARTCOL]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Partitionnement horizontal\TargetTables]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Partitionnement vertical]
+
+[FolderOptions\CheckModel\Partitionnement vertical\UniqueNom]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Partitionnement vertical\UniqueCode]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Partitionnement vertical\EmptyColl - PARTCOL]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Partitionnement vertical\TargetTables]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Fusion de tables]
+
+[FolderOptions\CheckModel\Fusion de tables\UniqueNom]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Fusion de tables\UniqueCode]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Fusion de tables\EmptyColl - TargetTable]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Fusion de tables\TargetTables]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Cube]
+
+[FolderOptions\CheckModel\Cube\UniqueNom]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Cube\UniqueCode]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Cube\EmptyColl - ALLOLINKCOL]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Cube\EmptyColl - Facts]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Cube\CubeDupAssociation]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Fait]
+
+[FolderOptions\CheckModel\Fait\UniqueNom]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Fait\UniqueCode]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Fait\EmptyColl - MEASCOL]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Fait\Mapping]
+CheckSeverity=No
+FixRequested=Yes
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Fait\MappingSFMap]
+CheckSeverity=No
+FixRequested=Yes
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Dimension]
+
+[FolderOptions\CheckModel\Dimension\UniqueNom]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Dimension\UniqueCode]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Dimension\EmptyColl - DATTRCOL]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Dimension\EmptyColl - HIERCOL]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Dimension\DimnDupHierarchy]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Dimension\DimnDefHierarchy]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Dimension\Mapping]
+CheckSeverity=No
+FixRequested=Yes
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Dimension\MappingSFMap]
+CheckSeverity=No
+FixRequested=Yes
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Dimension\SerialColumnNumber]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Association]
+
+[FolderOptions\CheckModel\Association\EmptyColl - Hierarchy]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Dimension.Attribut]
+
+[FolderOptions\CheckModel\Dimension.Attribut\UniqueNom]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Dimension.Attribut\UniqueCode]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Fait.Mesure]
+
+[FolderOptions\CheckModel\Fait.Mesure\UniqueNom]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Fait.Mesure\UniqueCode]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Dimension.Hiérarchie]
+
+[FolderOptions\CheckModel\Dimension.Hiérarchie\UniqueNom]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Dimension.Hiérarchie\UniqueCode]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Dimension.Hiérarchie\EmptyColl - DATTRCOL]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Synonyme]
+
+[FolderOptions\CheckModel\Synonyme\UniqueNom]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Synonyme\UniqueCode]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Synonyme\MaxLen - NAME]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Synonyme\MaxLen - CODE]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Synonyme\EmptyColl - BASEOBJ]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Type de données abstrait]
+
+[FolderOptions\CheckModel\Type de données abstrait\UniqueNom]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Type de données abstrait\UniqueCode]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Type de données abstrait\MaxLen - CODE]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Type de données abstrait\AdtInstantiable]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Type de données abstrait\AdtAbstractUsed]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Type de données abstrait.Procédure de type de données abstrait]
+
+[FolderOptions\CheckModel\Type de données abstrait.Procédure de type de données abstrait\UniqueNom]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Type de données abstrait.Procédure de type de données abstrait\UniqueCode]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Type de données abstrait.Procédure de type de données abstrait\MaxLen - CODE]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Type de données abstrait.Procédure de type de données abstrait\AdtProcUniqName]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Type de données abstrait.Procédure de type de données abstrait\UniqueDéfinition]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Type de données abstrait.Procédure de type de données abstrait\ReturnDataType]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Package de base de données]
+
+[FolderOptions\CheckModel\Package de base de données\UniqueNom]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Package de base de données\UniqueCode]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Package de base de données\MaxLen - NAME]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Package de base de données\MaxLen - CODE]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Package de base de données\EmptyColl - PROCOL]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Package de base de données\EmptyColl - CURCOL]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=No
+
+[FolderOptions\CheckModel\Package de base de données\EmptyColl - VARCOL]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=No
+
+[FolderOptions\CheckModel\Package de base de données\EmptyColl - TYPCOL]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=No
+
+[FolderOptions\CheckModel\Package de base de données\EmptyColl - EXCCOL]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=No
+
+[FolderOptions\CheckModel\Package de base de données.Procédure de package]
+
+[FolderOptions\CheckModel\Package de base de données.Procédure de package\UniqueNom]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Package de base de données.Procédure de package\UniqueCode]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Package de base de données.Procédure de package\UniqueDéfinition]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Package de base de données.Procédure de package\EmptyColl - PARM]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=No
+
+[FolderOptions\CheckModel\Package de base de données.Procédure de package\ReturnDataType]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Séquence]
+
+[FolderOptions\CheckModel\Séquence\UniqueNom]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Séquence\UniqueCode]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Séquence\MaxLen - CODE]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Package de base de données.Curseur de package]
+
+[FolderOptions\CheckModel\Package de base de données.Curseur de package\UniqueNom]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Package de base de données.Curseur de package\UniqueCode]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Package de base de données.Curseur de package\UniqueDéfinition]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Package de base de données.Curseur de package\ReturnDataType]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Package de base de données.Curseur de package\EmptyColl - PARM]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=No
+
+[FolderOptions\CheckModel\Package de base de données.Variable de package]
+
+[FolderOptions\CheckModel\Package de base de données.Variable de package\UniqueNom]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Package de base de données.Variable de package\UniqueCode]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Package de base de données.Variable de package\CheckUndefDttp]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Package de base de données.Type de package]
+
+[FolderOptions\CheckModel\Package de base de données.Type de package\UniqueNom]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Package de base de données.Type de package\UniqueCode]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Package de base de données.Type de package\UniqueDéfinition]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Package de base de données.Exception de package]
+
+[FolderOptions\CheckModel\Package de base de données.Exception de package\UniqueNom]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Package de base de données.Exception de package\UniqueCode]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Tablespace]
+
+[FolderOptions\CheckModel\Tablespace\UniqueNom]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Tablespace\UniqueCode]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Tablespace\MaxLen - CODE]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Tablespace\IsObjectUsed]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Tablespace\PGSQL80_Tablespace_Emplacement_de_tablespace_obligatoire]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Storage]
+
+[FolderOptions\CheckModel\Storage\UniqueNom]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Storage\UniqueCode]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Storage\MaxLen - CODE]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Storage\IsObjectUsed]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Base de données]
+
+[FolderOptions\CheckModel\Base de données\UniqueNom]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Base de données\UniqueCode]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Base de données\MaxLen - CODE]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Base de données\IsObjectUsed]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Service Web]
+
+[FolderOptions\CheckModel\Service Web\UniqueNom]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Service Web\UniqueCode]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Service Web\MaxLen - CODE]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Service Web.Opération Web]
+
+[FolderOptions\CheckModel\Service Web.Opération Web\UniqueNom]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Service Web.Opération Web\UniqueCode]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Service Web.Opération Web\MaxLen - CODE]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Cycle de vie]
+
+[FolderOptions\CheckModel\Cycle de vie\UniqueNom]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Cycle de vie\UniqueCode]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Cycle de vie\CheckLifecyclePhase]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Cycle de vie\CheckLifecycleRetention]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Cycle de vie\CheckPartitionRange]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Cycle de vie.Phase]
+
+[FolderOptions\CheckModel\Cycle de vie.Phase\UniqueNom]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Cycle de vie.Phase\UniqueCode]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Cycle de vie.Phase\CheckPhaseTbspace]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Cycle de vie.Phase\CheckPhaseIQTbspace]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Cycle de vie.Phase\CheckPhaseDuplicateTbspace]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Cycle de vie.Phase\CheckPhaseTbspaceCurrency]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Cycle de vie.Phase\CheckPhaseRetention]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Réplication]
+
+[FolderOptions\CheckModel\Réplication\PartialReplication]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Règle de gestion]
+
+[FolderOptions\CheckModel\Règle de gestion\UniqueNom]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Règle de gestion\UniqueCode]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Règle de gestion\EmptyColl - OBJCOL]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Objet étendu]
+
+[FolderOptions\CheckModel\Objet étendu\UniqueNom]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Objet étendu\UniqueCode]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Lien étendu]
+
+[FolderOptions\CheckModel\Lien étendu\UniqueNom]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Lien étendu\UniqueCode]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Fichier]
+
+[FolderOptions\CheckModel\Fichier\UniqueNom]
+CheckSeverity=No
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Fichier\CheckPathExists]
+CheckSeverity=Yes
+FixRequested=No
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Table.Index.Colonne d&#39;index]
+
+[FolderOptions\CheckModel\Table.Index.Colonne d&#39;index\PGSQL80_IndexColumn_Expression_d_index_entre_parenth_ses]
+CheckSeverity=No
+FixRequested=Yes
+CheckRequested=Yes
+
+[FolderOptions\CheckModel\Vue.Index de vue.Colonne d&#39;index]
+
+[FolderOptions\CheckModel\Vue.Index de vue.Colonne d&#39;index\PGSQL80_IndexColumn_Expression_d_index_entre_parenth_ses]
+CheckSeverity=No
+FixRequested=Yes
+CheckRequested=Yes</a:PackageOptionsText>
 <a:ModelOptionsText>[ModelOptions]
 
 [ModelOptions\Physical Objects]
@@ -474,6 +1785,8 @@ JdxDefaultOwner=
 DBPackDefaultOwner=
 SeqDefaultOwner=
 ProcDefaultOwner=
+DBMSTrgrDefaultOwner=
+Currency=USD
 RefrDeleteConstraint=1
 RefrUpdateConstraint=1
 RefrParentMandatory=No
@@ -497,6 +1810,7 @@ NoAccent=No
 DefaultChar=_
 Script=.convert_name(%Name%,&quot;_&quot;)
 ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
 
 [ModelOptions\Physical Objects\ClssNamingOptions\PDMPCKG\Code]
 Template=
@@ -509,6 +1823,7 @@ NoAccent=Yes
 DefaultChar=_
 Script=.convert_code(%Code%,&quot; &quot;)
 ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
 
 [ModelOptions\Physical Objects\ClssNamingOptions\PDMDOMN]
 
@@ -523,6 +1838,7 @@ NoAccent=No
 DefaultChar=_
 Script=.convert_name(%Name%,&quot;_&quot;)
 ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
 
 [ModelOptions\Physical Objects\ClssNamingOptions\PDMDOMN\Code]
 Template=
@@ -535,6 +1851,7 @@ NoAccent=Yes
 DefaultChar=_
 Script=.convert_code(%Code%,&quot; &quot;)
 ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
 
 [ModelOptions\Physical Objects\ClssNamingOptions\TABL]
 
@@ -549,6 +1866,7 @@ NoAccent=No
 DefaultChar=_
 Script=.convert_name(%Name%,&quot;_&quot;)
 ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
 
 [ModelOptions\Physical Objects\ClssNamingOptions\TABL\Code]
 Template=
@@ -561,6 +1879,7 @@ NoAccent=Yes
 DefaultChar=_
 Script=.convert_code(%Code%,&quot; &quot;)
 ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
 
 [ModelOptions\Physical Objects\ClssNamingOptions\COLN]
 
@@ -575,6 +1894,7 @@ NoAccent=No
 DefaultChar=_
 Script=.convert_name(%Name%,&quot;_&quot;)
 ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
 
 [ModelOptions\Physical Objects\ClssNamingOptions\COLN\Code]
 Template=
@@ -587,6 +1907,7 @@ NoAccent=Yes
 DefaultChar=_
 Script=.convert_code(%Code%,&quot; &quot;)
 ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
 
 [ModelOptions\Physical Objects\ClssNamingOptions\INDX]
 
@@ -601,6 +1922,7 @@ NoAccent=No
 DefaultChar=_
 Script=.convert_name(%Name%,&quot;_&quot;)
 ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
 
 [ModelOptions\Physical Objects\ClssNamingOptions\INDX\Code]
 Template=
@@ -613,6 +1935,7 @@ NoAccent=Yes
 DefaultChar=_
 Script=.convert_code(%Code%,&quot; &quot;)
 ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
 
 [ModelOptions\Physical Objects\ClssNamingOptions\REFR]
 
@@ -627,6 +1950,7 @@ NoAccent=No
 DefaultChar=_
 Script=.convert_name(%Name%,&quot;_&quot;)
 ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
 
 [ModelOptions\Physical Objects\ClssNamingOptions\REFR\Code]
 Template=
@@ -639,6 +1963,7 @@ NoAccent=Yes
 DefaultChar=_
 Script=.convert_code(%Code%,&quot; &quot;)
 ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
 
 [ModelOptions\Physical Objects\ClssNamingOptions\VREF]
 
@@ -653,6 +1978,7 @@ NoAccent=No
 DefaultChar=_
 Script=.convert_name(%Name%,&quot;_&quot;)
 ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
 
 [ModelOptions\Physical Objects\ClssNamingOptions\VREF\Code]
 Template=
@@ -665,6 +1991,7 @@ NoAccent=Yes
 DefaultChar=_
 Script=.convert_code(%Code%,&quot; &quot;)
 ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
 
 [ModelOptions\Physical Objects\ClssNamingOptions\VIEW]
 
@@ -679,6 +2006,7 @@ NoAccent=No
 DefaultChar=_
 Script=.convert_name(%Name%,&quot;_&quot;)
 ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
 
 [ModelOptions\Physical Objects\ClssNamingOptions\VIEW\Code]
 Template=
@@ -691,6 +2019,7 @@ NoAccent=Yes
 DefaultChar=_
 Script=.convert_code(%Code%,&quot; &quot;)
 ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
 
 [ModelOptions\Physical Objects\ClssNamingOptions\VIEWC]
 
@@ -705,6 +2034,7 @@ NoAccent=No
 DefaultChar=_
 Script=.convert_name(%Name%,&quot;_&quot;)
 ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
 
 [ModelOptions\Physical Objects\ClssNamingOptions\VIEWC\Code]
 Template=
@@ -717,6 +2047,7 @@ NoAccent=Yes
 DefaultChar=_
 Script=.convert_code(%Code%,&quot; &quot;)
 ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
 
 [ModelOptions\Physical Objects\ClssNamingOptions\WEBSERV]
 
@@ -731,6 +2062,7 @@ NoAccent=No
 DefaultChar=_
 Script=.convert_name(%Name%,&quot;_&quot;)
 ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
 
 [ModelOptions\Physical Objects\ClssNamingOptions\WEBSERV\Code]
 Template=
@@ -743,6 +2075,7 @@ NoAccent=Yes
 DefaultChar=_
 Script=.convert_code(%Code%,&quot; &quot;)
 ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
 
 [ModelOptions\Physical Objects\ClssNamingOptions\WEBOP]
 
@@ -757,6 +2090,7 @@ NoAccent=No
 DefaultChar=_
 Script=.convert_name(%Name%,&quot;_&quot;)
 ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
 
 [ModelOptions\Physical Objects\ClssNamingOptions\WEBOP\Code]
 Template=
@@ -769,6 +2103,7 @@ NoAccent=Yes
 DefaultChar=_
 Script=.convert_code(%Code%,&quot; &quot;)
 ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
 
 [ModelOptions\Physical Objects\ClssNamingOptions\WPARAM]
 
@@ -783,6 +2118,7 @@ NoAccent=No
 DefaultChar=_
 Script=.convert_name(%Name%,&quot;_&quot;)
 ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
 
 [ModelOptions\Physical Objects\ClssNamingOptions\WPARAM\Code]
 Template=
@@ -795,6 +2131,7 @@ NoAccent=Yes
 DefaultChar=_
 Script=.convert_code(%Code%,&quot; &quot;)
 ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
 
 [ModelOptions\Physical Objects\ClssNamingOptions\FACT]
 
@@ -809,6 +2146,7 @@ NoAccent=No
 DefaultChar=_
 Script=.convert_name(%Name%,&quot;_&quot;)
 ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
 
 [ModelOptions\Physical Objects\ClssNamingOptions\FACT\Code]
 Template=
@@ -821,6 +2159,7 @@ NoAccent=Yes
 DefaultChar=_
 Script=.convert_code(%Code%,&quot; &quot;)
 ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
 
 [ModelOptions\Physical Objects\ClssNamingOptions\DIMN]
 
@@ -835,6 +2174,7 @@ NoAccent=No
 DefaultChar=_
 Script=.convert_name(%Name%,&quot;_&quot;)
 ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
 
 [ModelOptions\Physical Objects\ClssNamingOptions\DIMN\Code]
 Template=
@@ -847,6 +2187,7 @@ NoAccent=Yes
 DefaultChar=_
 Script=.convert_code(%Code%,&quot; &quot;)
 ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
 
 [ModelOptions\Physical Objects\ClssNamingOptions\CUBE]
 
@@ -861,6 +2202,7 @@ NoAccent=No
 DefaultChar=_
 Script=.convert_name(%Name%,&quot;_&quot;)
 ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
 
 [ModelOptions\Physical Objects\ClssNamingOptions\CUBE\Code]
 Template=
@@ -873,6 +2215,7 @@ NoAccent=Yes
 DefaultChar=_
 Script=.convert_code(%Code%,&quot; &quot;)
 ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
 
 [ModelOptions\Physical Objects\ClssNamingOptions\MEAS]
 
@@ -887,6 +2230,7 @@ NoAccent=No
 DefaultChar=_
 Script=.convert_name(%Name%,&quot;_&quot;)
 ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
 
 [ModelOptions\Physical Objects\ClssNamingOptions\MEAS\Code]
 Template=
@@ -899,6 +2243,7 @@ NoAccent=Yes
 DefaultChar=_
 Script=.convert_code(%Code%,&quot; &quot;)
 ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
 
 [ModelOptions\Physical Objects\ClssNamingOptions\DATTR]
 
@@ -913,6 +2258,7 @@ NoAccent=No
 DefaultChar=_
 Script=.convert_name(%Name%,&quot;_&quot;)
 ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
 
 [ModelOptions\Physical Objects\ClssNamingOptions\DATTR\Code]
 Template=
@@ -925,6 +2271,7 @@ NoAccent=Yes
 DefaultChar=_
 Script=.convert_code(%Code%,&quot; &quot;)
 ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
 
 [ModelOptions\Physical Objects\ClssNamingOptions\FILO]
 
@@ -939,6 +2286,7 @@ NoAccent=No
 DefaultChar=_
 Script=.convert_name(%Name%,&quot;_&quot;)
 ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
 
 [ModelOptions\Physical Objects\ClssNamingOptions\FILO\Code]
 Template=
@@ -951,6 +2299,7 @@ NoAccent=Yes
 DefaultChar=_
 Script=.convert_code(%Code%,&quot; &quot;)
 ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
 
 [ModelOptions\Physical Objects\ClssNamingOptions\FRMEOBJ]
 
@@ -965,6 +2314,7 @@ NoAccent=No
 DefaultChar=_
 Script=.convert_name(%Name%,&quot;_&quot;)
 ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
 
 [ModelOptions\Physical Objects\ClssNamingOptions\FRMEOBJ\Code]
 Template=
@@ -977,6 +2327,7 @@ NoAccent=Yes
 DefaultChar=_
 Script=.convert_code(%Code%,&quot; &quot;)
 ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
 
 [ModelOptions\Physical Objects\ClssNamingOptions\FRMELNK]
 
@@ -991,6 +2342,7 @@ NoAccent=No
 DefaultChar=_
 Script=.convert_name(%Name%,&quot;_&quot;)
 ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
 
 [ModelOptions\Physical Objects\ClssNamingOptions\FRMELNK\Code]
 Template=
@@ -1003,6 +2355,7 @@ NoAccent=Yes
 DefaultChar=_
 Script=.convert_code(%Code%,&quot; &quot;)
 ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
 
 [ModelOptions\Physical Objects\ClssNamingOptions\DefaultClass]
 
@@ -1017,6 +2370,7 @@ NoAccent=No
 DefaultChar=_
 Script=.convert_name(%Name%,&quot;_&quot;)
 ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
 
 [ModelOptions\Physical Objects\ClssNamingOptions\DefaultClass\Code]
 Template=
@@ -1029,6 +2383,7 @@ NoAccent=Yes
 DefaultChar=_
 Script=.convert_code(%Code%,&quot; &quot;)
 ConvTable=
+ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
 
 [ModelOptions\Connection]
 
@@ -1099,13 +2454,13 @@ PhysOpts=
 PhysOpts=</a:ModelOptionsText>
 <c:GenerationOrigins>
 <o:Shortcut Id="o3">
-<a:ObjectID>DE1F0EF4-8541-480E-BA1C-B9FB762344E7</a:ObjectID>
+<a:ObjectID>D77DF26E-5348-4651-92B8-1FABB43B55E9</a:ObjectID>
 <a:Name>Matterleast</a:Name>
 <a:Code>MATTERLEAST</a:Code>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<a:CreationDate>1739198790</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198790</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <a:TargetStereotype/>
 <a:TargetID>3E3510A9-2D48-4C04-9EEE-F031C7449237</a:TargetID>
 <a:TargetClassID>1E597170-9350-11D1-AB3C-0020AF71E433</a:TargetClassID>
@@ -1113,13 +2468,13 @@ PhysOpts=</a:ModelOptionsText>
 </c:GenerationOrigins>
 <c:DBMS>
 <o:Shortcut Id="o4">
-<a:ObjectID>796F349E-F503-4BFC-A666-E665DDA13E49</a:ObjectID>
+<a:ObjectID>7BA67174-9DCA-4BDD-A6AA-EA87F410A669</a:ObjectID>
 <a:Name>PostgreSQL 8</a:Name>
 <a:Code>PGSQL80</a:Code>
-<a:CreationDate>1739179798</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179798</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<a:CreationDate>1739198334</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198334</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <a:TargetStereotype/>
 <a:TargetID>8AF15AEA-CCBC-4EDC-B468-7DB8DB5300B2</a:TargetID>
 <a:TargetClassID>4BA9F647-DAB1-11D1-9944-006097355D9B</a:TargetClassID>
@@ -1127,15 +2482,15 @@ PhysOpts=</a:ModelOptionsText>
 </c:DBMS>
 <c:PhysicalDiagrams>
 <o:PhysicalDiagram Id="o5">
-<a:ObjectID>2E7BCFE0-8DB0-49FF-8B6F-483AC6FB7725</a:ObjectID>
+<a:ObjectID>710A3C2B-97C5-4A70-B922-AFF91130B984</a:ObjectID>
 <a:Name>MCD</a:Name>
 <a:Code>MCD</a:Code>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<a:CreationDate>1739198345</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198345</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <a:History>ORG {72FC02F7-CCF1-4F4D-A229-1D0F3FEFD4F8}
-DAT 1739179804</a:History>
+DAT 1739198346</a:History>
 <a:DisplayPreferences>[DisplayPreferences]
 
 [DisplayPreferences\PDM]
@@ -1178,70 +2533,70 @@ Shortcut ExtIncludeModl=Yes
 EObjShowStrn=Yes
 ExtendedObject.Comment=No
 ExtendedObject.IconPicture=No
-ExtendedObject_SymbolLayout=
+ExtendedObject_SymbolLayout=&lt;Form&gt;[CRLF] &lt;StandardAttribute Name=&quot;Stéréotype&quot; Attribute=&quot;Stereotype&quot; Prefix=&quot;&amp;lt;&amp;lt;&quot; Suffix=&quot;&amp;gt;&amp;gt;&quot; Alignment=&quot;CNTR&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF] &lt;StandardAttribute Name=&quot;Nom de l&amp;#39;objet&quot; Attribute=&quot;DisplayName&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Alignment=&quot;CNTR&quot; Caption=&quot;&quot; Mandatory=&quot;Yes&quot; /&gt;[CRLF] &lt;Separator Name=&quot;Séparateur&quot; /&gt;[CRLF] &lt;StandardAttribute Name=&quot;Commentaire&quot; Attribute=&quot;Comment&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Alignment=&quot;LEFT&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF] &lt;StandardAttribute Name=&quot;Icône&quot; Attribute=&quot;IconPicture&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Alignment=&quot;CNTR&quot; Caption=&quot;&quot; Mandatory=&quot;Yes&quot; /&gt;[CRLF]&lt;/Form&gt;
 ELnkShowStrn=Yes
 ELnkShowName=Yes
-ExtendedLink_SymbolLayout=
-File Location=No
+ExtendedLink_SymbolLayout=&lt;Form&gt;[CRLF] &lt;Form Name=&quot;Centre&quot; &gt;[CRLF]  &lt;StandardAttribute Name=&quot;Stéréotype&quot; Attribute=&quot;Stereotype&quot; Prefix=&quot;&amp;lt;&amp;lt;&quot; Suffix=&quot;&amp;gt;&amp;gt;&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF]  &lt;StandardAttribute Name=&quot;Nom&quot; Attribute=&quot;DisplayName&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF] &lt;/Form&gt;[CRLF] &lt;Form Name=&quot;Source&quot; &gt;[CRLF] &lt;/Form&gt;[CRLF] &lt;Form Name=&quot;Destination&quot; &gt;[CRLF] &lt;/Form&gt;[CRLF]&lt;/Form&gt;
+FileObject.Stereotype=No
+FileObject.DisplayName=Yes
+FileObject.LocationOrName=No
+FileObject.IconPicture=No
+FileObject.IconMode=Yes
+FileObject_SymbolLayout=&lt;Form&gt;[CRLF] &lt;StandardAttribute Name=&quot;Stéréotype&quot; Attribute=&quot;Stereotype&quot; Prefix=&quot;&amp;lt;&amp;lt;&quot; Suffix=&quot;&amp;gt;&amp;gt;&quot; Alignment=&quot;CNTR&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF] &lt;ExclusiveChoice Name=&quot;Choix exclusif&quot; Mandatory=&quot;Yes&quot; Display=&quot;HorizontalRadios&quot; &gt;[CRLF]  &lt;StandardAttribute Name=&quot;Nom&quot; Attribute=&quot;DisplayName&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Alignment=&quot;CNTR&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF]  &lt;StandardAttribute Name=&quot;Emplacement&quot; Attribute=&quot;LocationOrName&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Alignment=&quot;CNTR&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF] &lt;/ExclusiveChoice&gt;[CRLF] &lt;StandardAttribute Name=&quot;Icône&quot; Attribute=&quot;IconPicture&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Alignment=&quot;CNTR&quot; Caption=&quot;&quot; Mandatory=&quot;Yes&quot; /&gt;[CRLF]&lt;/Form&gt;
 PckgShowStrn=Yes
 Package.Comment=No
 Package.IconPicture=No
 Package_SymbolLayout=
 Display Model Version=Yes
+Table.Stereotype=Yes
+Table.DisplayName=Yes
+Table.OwnerDisplayName=No
+Table.Columns=Yes
+Table.Columns._Filter=&quot;Tous les colonnes&quot; PDMCOLNALL
+Table.Columns._Columns=Stereotype DataType KeyIndicator
+Table.Columns._Limit=-5
+Table.Keys=No
+Table.Keys._Columns=Stereotype Indicator
+Table.Indexes=No
+Table.Indexes._Columns=Stereotype
+Table.Triggers=No
+Table.Triggers._Columns=Stereotype
+Table.Comment=No
 Table.IconPicture=No
-Table_SymbolLayout=
+Table_SymbolLayout=&lt;Form&gt;[CRLF] &lt;StandardAttribute Name=&quot;Stéréotype&quot; Attribute=&quot;Stereotype&quot; Prefix=&quot;&amp;lt;&amp;lt;&quot; Suffix=&quot;&amp;gt;&amp;gt;&quot; Alignment=&quot;CNTR&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF] &lt;ExclusiveChoice Name=&quot;Choix exclusif&quot; Mandatory=&quot;Yes&quot; Display=&quot;HorizontalRadios&quot; &gt;[CRLF]  &lt;StandardAttribute Name=&quot;Nom&quot; Attribute=&quot;DisplayName&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Alignment=&quot;CNTR&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF]  &lt;StandardAttribute Name=&quot;Propriétaire et nom&quot; Attribute=&quot;OwnerDisplayName&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Alignment=&quot;CNTR&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF] &lt;/ExclusiveChoice&gt;[CRLF] &lt;Separator Name=&quot;Séparateur&quot; /&gt;[CRLF] &lt;StandardCollection Name=&quot;Colonnes&quot; Collection=&quot;Columns&quot; Columns=&quot;Stereotype No\r\nDisplayName Yes\r\nDataType No\r\nSymbolDataType No &amp;quot;Domaine ou type de données&amp;quot;\r\nDomain No\r\nKeyIndicator No\r\nIndexIndicator No\r\nNullStatus No&quot; Filters=&quot;&amp;quot;Tous les colonnes&amp;quot;  PDMCOLNALL &amp;quot;&amp;quot;\r\n&amp;quot;Colonnes de clé primaire&amp;quot;  PDMCOLNPK &amp;quot;PRIM \&amp;quot;TRUE\&amp;quot; TRUE&amp;quot;\r\n&amp;quot;Colonnes de clé&amp;quot;  PDMCOLNKEY &amp;quot;KEYS \&amp;quot;TRUE\&amp;quot; TRUE&amp;quot;&quot; HasLimit=&quot;Yes&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF] &lt;StandardCollection Name=&quot;Clés&quot; Collection=&quot;Keys&quot; Columns=&quot;Stereotype No\r\nDisplayName Yes\r\nIndicator No&quot; HasLimit=&quot;No&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF] &lt;StandardCollection Name=&quot;Index&quot; Collection=&quot;Indexes&quot; Columns=&quot;Stereotype No\r\nDisplayName Yes\r\nIndicator No&quot; HasLimit=&quot;No&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF] &lt;StandardCollection Name=&quot;Triggers&quot; Collection=&quot;Triggers&quot; Columns=&quot;Stereotype No\r\nDisplayName Yes&quot; HasLimit=&quot;No&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF] &lt;StandardAttribute Name=&quot;Commentaire&quot; Attribute=&quot;Comment&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Alignment=&quot;LEFT&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF] &lt;StandardAttribute Name=&quot;Icône&quot; Attribute=&quot;IconPicture&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Alignment=&quot;CNTR&quot; Caption=&quot;&quot; Mandatory=&quot;Yes&quot; /&gt;[CRLF]&lt;/Form&gt;
+View.Stereotype=Yes
+View.DisplayName=Yes
+View.OwnerDisplayName=No
+View.Columns=Yes
+View.Columns._Columns=DisplayName
+View.Columns._Limit=-5
+View.TemporaryVTables=Yes
+View.Indexes=No
+View.Comment=No
 View.IconPicture=No
-View_SymbolLayout=
-Procedure.IconPicture=No
-Procedure_SymbolLayout=
-FileObject.IconPicture=No
-FileObject_SymbolLayout=
-TablColn=Yes
-ColnMode=0
-ColnMax=5
-TablIndx=No
-TablKey=No
-TablTrgr=No
-TablOwnr=No
-ColnDttp=Yes
-ColnDomn=No
-ColnShowDomn=No
-ColnKey=Yes
-ColnIndx=No
-ColnMand=No
-ColnStrn=Yes
-ViewTabl=Yes
-ViewIndx=No
-ViewColn=Yes
-ViewOwnr=No
-VColName=Yes
-VColExpr=No
-VColDttp=No
-VColIndx=No
-VColCMod=0
-VColCMax=5
-RefrName=No
-RefrJoin=No
-RefrCnam=No
-RefrIntg=No
-RefrImpl=No
-RefrCard=No
-RefrStrn=Yes
-RefrRole=Yes
-VRefName=No
-VRefJoin=No
-VRefStrn=Yes
-VRefRole=Yes
-ProcOwnr=No
-KeyStrn=Yes
-IndxStrn=Yes
-TrgrStrn=Yes
-TablStrn=Yes
-TablCmmt=No
-ViewStrn=Yes
-ViewCmmt=No
-ProcStrn=No
+View_SymbolLayout=&lt;Form&gt;[CRLF] &lt;StandardAttribute Name=&quot;Stéréotype&quot; Attribute=&quot;Stereotype&quot; Prefix=&quot;&amp;lt;&amp;lt;&quot; Suffix=&quot;&amp;gt;&amp;gt;&quot; Alignment=&quot;CNTR&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF] &lt;ExclusiveChoice Name=&quot;Choix exclusif&quot; Mandatory=&quot;Yes&quot; Display=&quot;HorizontalRadios&quot; &gt;[CRLF]  &lt;StandardAttribute Name=&quot;Nom&quot; Attribute=&quot;DisplayName&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Alignment=&quot;CNTR&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF]  &lt;StandardAttribute Name=&quot;Propriétaire et nom&quot; Attribute=&quot;OwnerDisplayName&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Alignment=&quot;CNTR&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF] &lt;/ExclusiveChoice&gt;[CRLF] &lt;Separator Name=&quot;Séparateur&quot; /&gt;[CRLF] &lt;StandardCollection Name=&quot;Colonnes&quot; Collection=&quot;Columns&quot; Columns=&quot;DisplayName No\r\nExpression No\r\nDataType No\r\nSymbolDataType No &amp;quot;Domaine ou type de données&amp;quot;\r\nIndexIndicator No&quot; HasLimit=&quot;Yes&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF] &lt;StandardCollection Name=&quot;Tables&quot; Collection=&quot;TemporaryVTables&quot; Columns=&quot;Name Yes&quot; HasLimit=&quot;No&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF] &lt;StandardCollection Name=&quot;Index&quot; Collection=&quot;Indexes&quot; Columns=&quot;DisplayName Yes&quot; HasLimit=&quot;No&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF] &lt;StandardAttribute Name=&quot;Commentaire&quot; Attribute=&quot;Comment&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Alignment=&quot;LEFT&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF] &lt;StandardAttribute Name=&quot;Icône&quot; Attribute=&quot;IconPicture&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Alignment=&quot;CNTR&quot; Caption=&quot;&quot; Mandatory=&quot;Yes&quot; /&gt;[CRLF]&lt;/Form&gt;
+Procedure.Stereotype=No
+Procedure.DisplayName=Yes
+Procedure.OwnerDisplayName=No
 Procedure.Comment=No
+Procedure.IconPicture=No
+Procedure_SymbolLayout=&lt;Form&gt;[CRLF] &lt;StandardAttribute Name=&quot;Stéréotype&quot; Attribute=&quot;Stereotype&quot; Prefix=&quot;&amp;lt;&amp;lt;&quot; Suffix=&quot;&amp;gt;&amp;gt;&quot; Alignment=&quot;CNTR&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF] &lt;ExclusiveChoice Name=&quot;Choix exclusif&quot; Mandatory=&quot;Yes&quot; Display=&quot;HorizontalRadios&quot; &gt;[CRLF]  &lt;StandardAttribute Name=&quot;Nom&quot; Attribute=&quot;DisplayName&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Alignment=&quot;CNTR&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF]  &lt;StandardAttribute Name=&quot;Propriétaire et nom&quot; Attribute=&quot;OwnerDisplayName&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Alignment=&quot;CNTR&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF] &lt;/ExclusiveChoice&gt;[CRLF] &lt;Separator Name=&quot;Séparateur&quot; /&gt;[CRLF] &lt;StandardAttribute Name=&quot;Commentaire&quot; Attribute=&quot;Comment&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Alignment=&quot;LEFT&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF] &lt;StandardAttribute Name=&quot;Icône&quot; Attribute=&quot;IconPicture&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Alignment=&quot;CNTR&quot; Caption=&quot;&quot; Mandatory=&quot;Yes&quot; /&gt;[CRLF]&lt;/Form&gt;
+Reference.Cardinality=No
+Reference.ImplementationType=No
+Reference.ChildRole=Yes
+Reference.Stereotype=Yes
+Reference.DisplayName=No
+Reference.ForeignKeyConstraintName=No
+Reference.JoinExpression=No
+Reference.Integrity=No
+Reference.ParentRole=Yes
+Reference_SymbolLayout=&lt;Form&gt;[CRLF] &lt;Form Name=&quot;Source&quot; &gt;[CRLF]  &lt;StandardAttribute Name=&quot;Cardinalité&quot; Attribute=&quot;Cardinality&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF]  &lt;StandardAttribute Name=&quot;Mise en oeuvre&quot; Attribute=&quot;ImplementationType&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF]  &lt;StandardAttribute Name=&quot;Rôle enfant&quot; Attribute=&quot;ChildRole&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF] &lt;/Form&gt;[CRLF] &lt;Form Name=&quot;Centre&quot; &gt;[CRLF]  &lt;StandardAttribute Name=&quot;Stéréotype&quot; Attribute=&quot;Stereotype&quot; Prefix=&quot;&amp;lt;&amp;lt;&quot; Suffix=&quot;&amp;gt;&amp;gt;&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF]  &lt;ExclusiveChoice Name=&quot;Choix exclusif&quot; Mandatory=&quot;No&quot; Display=&quot;HorizontalRadios&quot; &gt;[CRLF]   &lt;StandardAttribute Name=&quot;Nom&quot; Attribute=&quot;DisplayName&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF]   &lt;StandardAttribute Name=&quot;Nom de con&amp;amp;trainte&quot; Attribute=&quot;ForeignKeyConstraintName&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Caption=&quot;Nom de con&amp;amp;trainte&quot; Mandatory=&quot;No&quot; /&gt;[CRLF]   &lt;StandardAttribute Name=&quot;Jointure&quot; Attribute=&quot;JoinExpression&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Caption=&quot;Jointure&quot; Mandatory=&quot;No&quot; /&gt;[CRLF]  &lt;/ExclusiveChoice&gt;[CRLF]  &lt;StandardAttribute Name=&quot;Intégrité référentielle&quot; Attribute=&quot;Integrity&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Caption=&quot;Intégrité référentielle&quot; Mandatory=&quot;No&quot; /&gt;[CRLF] &lt;/Form&gt;[CRLF] &lt;Form Name=&quot;Destination&quot; &gt;[CRLF]  &lt;StandardAttribute Name=&quot;Rôle parent&quot; Attribute=&quot;ParentRole&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF] &lt;/Form&gt;[CRLF]&lt;/Form&gt;
+ViewReference.ChildRole=Yes
+ViewReference.Stereotype=Yes
+ViewReference.DisplayName=No
+ViewReference.JoinExpression=No
+ViewReference.ParentRole=Yes
+ViewReference_SymbolLayout=&lt;Form&gt;[CRLF] &lt;Form Name=&quot;Source&quot; &gt;[CRLF]  &lt;StandardAttribute Name=&quot;Rôle enfant&quot; Attribute=&quot;ChildRole&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF] &lt;/Form&gt;[CRLF] &lt;Form Name=&quot;Centre&quot; &gt;[CRLF]  &lt;StandardAttribute Name=&quot;Stéréotype&quot; Attribute=&quot;Stereotype&quot; Prefix=&quot;&amp;lt;&amp;lt;&quot; Suffix=&quot;&amp;gt;&amp;gt;&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF]  &lt;ExclusiveChoice Name=&quot;Choix exclusif&quot; Mandatory=&quot;No&quot; Display=&quot;HorizontalRadios&quot; &gt;[CRLF]   &lt;StandardAttribute Name=&quot;Nom&quot; Attribute=&quot;DisplayName&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF]   &lt;StandardAttribute Name=&quot;Expression de jointure&quot; Attribute=&quot;JoinExpression&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF]  &lt;/ExclusiveChoice&gt;[CRLF] &lt;/Form&gt;[CRLF] &lt;Form Name=&quot;Destination&quot; &gt;[CRLF]  &lt;StandardAttribute Name=&quot;Rôle parent&quot; Attribute=&quot;ParentRole&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF] &lt;/Form&gt;[CRLF]&lt;/Form&gt;
 PckgStrn=Yes
 EnttAttr=Yes
 PentMode=0
@@ -1282,6 +2637,7 @@ PassStrn=1
 LinkRole=Yes
 LinkCard=Yes
 LinkStrn=Yes
+File Location=No
 
 [DisplayPreferences\Symbol]
 
@@ -1332,6 +2688,32 @@ Pen=1 0 128 128 255
 Shadow color=192 192 192
 Shadow=0
 
+[DisplayPreferences\Symbol\FILO]
+OBJSTRNFont=Arial,8,N
+OBJSTRNFont color=0, 0, 0
+DISPNAMEFont=Arial,8,N
+DISPNAMEFont color=0, 0, 0
+LCNMFont=Arial,8,N
+LCNMFont color=0, 0, 0
+AutoAdjustToText=Yes
+Keep aspect=Yes
+Keep center=Yes
+Keep size=No
+Width=2400
+Height=2400
+Brush color=255 255 255
+Fill Color=No
+Brush style=1
+Brush bitmap mode=12
+Brush gradient mode=0
+Brush gradient color=118 118 118
+Brush background image=
+Custom shape=
+Custom text mode=0
+Pen=1 0 0 0 255
+Shadow color=192 192 192
+Shadow=0
+
 [DisplayPreferences\Symbol\PDMPCKG]
 STRNFont=Arial,8,N
 STRNFont color=0, 0, 0
@@ -1363,6 +2745,8 @@ STRNFont=Arial,8,N
 STRNFont color=0, 0, 0
 DISPNAMEFont=Arial,8,N
 DISPNAMEFont color=0, 0, 0
+OWNRDISPNAMEFont=Arial,8,N
+OWNRDISPNAMEFont color=0, 0, 0
 ColumnsFont=Arial,8,N
 ColumnsFont color=0, 0, 0
 TablePkColumnsFont=Arial,8,U
@@ -1396,61 +2780,23 @@ Pen=1 0 0 128 192
 Shadow color=192 192 192
 Shadow=0
 
-[DisplayPreferences\Symbol\REFR]
-DISPNAMEFont=Arial,8,N
-DISPNAMEFont color=0, 0, 0
-CARDFont=Arial,8,N
-CARDFont color=0, 0, 0
-Line style=1
-AutoAdjustToText=Yes
-Keep aspect=No
-Keep center=No
-Keep size=No
-Brush color=255 255 255
-Fill Color=Yes
-Brush style=1
-Brush bitmap mode=12
-Brush gradient mode=0
-Brush gradient color=118 118 118
-Brush background image=
-Custom shape=
-Custom text mode=0
-Pen=1 0 0 128 192
-Shadow color=192 192 192
-Shadow=0
-
-[DisplayPreferences\Symbol\VREF]
-DISPNAMEFont=Arial,8,N
-DISPNAMEFont color=0, 0, 0
-Line style=1
-AutoAdjustToText=Yes
-Keep aspect=No
-Keep center=No
-Keep size=No
-Brush color=255 255 255
-Fill Color=Yes
-Brush style=1
-Brush bitmap mode=12
-Brush gradient mode=0
-Brush gradient color=118 118 118
-Brush background image=
-Custom shape=
-Custom text mode=0
-Pen=1 0 128 128 192
-Shadow color=192 192 192
-Shadow=0
-
 [DisplayPreferences\Symbol\VIEW]
 STRNFont=Arial,8,N
 STRNFont color=0, 0, 0
 DISPNAMEFont=Arial,8,N
 DISPNAMEFont color=0, 0, 0
+OWNRDISPNAMEFont=Arial,8,N
+OWNRDISPNAMEFont color=0, 0, 0
 ColumnsFont=Arial,8,N
 ColumnsFont color=0, 0, 0
-IndexesFont=Arial,8,N
-IndexesFont color=0, 0, 0
+TablePkColumnsFont=Arial,8,U
+TablePkColumnsFont color=0, 0, 0
+TableFkColumnsFont=Arial,8,N
+TableFkColumnsFont color=0, 0, 0
 TemporaryVTablesFont=Arial,8,N
 TemporaryVTablesFont color=0, 0, 0
+IndexesFont=Arial,8,N
+IndexesFont color=0, 0, 0
 LABLFont=Arial,8,N
 LABLFont color=0, 0, 0
 AutoAdjustToText=Yes
@@ -1477,6 +2823,8 @@ STRNFont=Arial,8,N
 STRNFont color=0, 0, 0
 DISPNAMEFont=Arial,8,N
 DISPNAMEFont color=0, 0, 0
+OWNRDISPNAMEFont=Arial,8,N
+OWNRDISPNAMEFont color=0, 0, 0
 LABLFont=Arial,8,N
 LABLFont color=0, 0, 0
 AutoAdjustToText=Yes
@@ -1498,17 +2846,20 @@ Pen=1 0 128 108 0
 Shadow color=192 192 192
 Shadow=0
 
-[DisplayPreferences\Symbol\FILO]
-NAMEFont=Arial,8,N
-NAMEFont color=0, 0, 0
+[DisplayPreferences\Symbol\REFR]
+SOURCEFont=Arial,8,N
+SOURCEFont color=0, 0, 0
+CENTERFont=Arial,8,N
+CENTERFont color=0, 0, 0
+DESTINATIONFont=Arial,8,N
+DESTINATIONFont color=0, 0, 0
+Line style=1
 AutoAdjustToText=Yes
-Keep aspect=Yes
-Keep center=Yes
+Keep aspect=No
+Keep center=No
 Keep size=No
-Width=2400
-Height=2400
 Brush color=255 255 255
-Fill Color=No
+Fill Color=Yes
 Brush style=1
 Brush bitmap mode=12
 Brush gradient mode=0
@@ -1516,7 +2867,32 @@ Brush gradient color=118 118 118
 Brush background image=
 Custom shape=
 Custom text mode=0
-Pen=1 0 0 0 255
+Pen=1 0 0 128 192
+Shadow color=192 192 192
+Shadow=0
+
+[DisplayPreferences\Symbol\VREF]
+SOURCEFont=Arial,8,N
+SOURCEFont color=0, 0, 0
+CENTERFont=Arial,8,N
+CENTERFont color=0, 0, 0
+DESTINATIONFont=Arial,8,N
+DESTINATIONFont color=0, 0, 0
+Line style=1
+AutoAdjustToText=Yes
+Keep aspect=No
+Keep center=No
+Keep size=No
+Brush color=255 255 255
+Fill Color=Yes
+Brush style=1
+Brush bitmap mode=12
+Brush gradient mode=0
+Brush gradient color=118 118 118
+Brush background image=
+Custom shape=
+Custom text mode=0
+Pen=1 0 128 128 192
 Shadow color=192 192 192
 Shadow=0
 
@@ -1642,6 +3018,10 @@ Custom text mode=0
 Pen=1 0 0 170 170
 Shadow color=192 192 192
 Shadow=0
+CENTERFont=Arial,8,N
+CENTERFont color=0, 0, 0
+DESTINATIONFont=Arial,8,N
+DESTINATIONFont color=0, 0, 0
 
 [DisplayPreferences\Symbol\ASSC]
 STRNFont=Arial,8,N
@@ -1680,6 +3060,10 @@ Line style=1
 Pen=1 0 128 128 255
 Shadow color=192 192 192
 Shadow=0
+CENTERFont=Arial,8,N
+CENTERFont color=0, 0, 0
+SOURCEFont=Arial,8,N
+SOURCEFont color=0, 0, 0
 
 [DisplayPreferences\Symbol\CDMINHR]
 DISPNAMEFont=Arial,8,N
@@ -1702,6 +3086,8 @@ Custom text mode=0
 Pen=1 0 128 128 255
 Shadow color=192 192 192
 Shadow=0
+CENTERFont=Arial,8,N
+CENTERFont color=0, 0, 0
 
 [DisplayPreferences\Symbol\LINH]
 Line style=1
@@ -1716,14 +3102,16 @@ Shadow=0
 <a:PaperSource>15</a:PaperSource>
 <c:Symbols>
 <o:ReferenceSymbol Id="o6">
+<a:ModificationDate>1739198790</a:ModificationDate>
 <a:Rect>((-43949,14251), (-12374,17549))</a:Rect>
-<a:ListOfPoints>((-12374,14251),(-28238,14251),(-28238,17549),(-43949,17549))</a:ListOfPoints>
+<a:ListOfPoints>((-12374,14251),(-12374,17549),(-43949,17549))</a:ListOfPoints>
 <a:CornerStyle>1</a:CornerStyle>
 <a:ArrowStyle>1</a:ArrowStyle>
 <a:LineColor>16744576</a:LineColor>
 <a:ShadowColor>12632256</a:ShadowColor>
-<a:FontList>DISPNAME 0 Arial,8,N
-CARD 0 Arial,8,N</a:FontList>
+<a:FontList>CENTER 0 Arial,8,N
+SOURCE 0 Arial,8,N
+DESTINATION 0 Arial,8,N</a:FontList>
 <c:SourceSymbol>
 <o:TableSymbol Ref="o7"/>
 </c:SourceSymbol>
@@ -1735,14 +3123,16 @@ CARD 0 Arial,8,N</a:FontList>
 </c:Object>
 </o:ReferenceSymbol>
 <o:ReferenceSymbol Id="o10">
-<a:Rect>((-40126,-1199), (-12224,14401))</a:Rect>
-<a:ListOfPoints>((-12224,14401),(-12224,-1199),(-40126,-1199))</a:ListOfPoints>
+<a:ModificationDate>1739198790</a:ModificationDate>
+<a:Rect>((-36826,-5174), (-12224,14401))</a:Rect>
+<a:ListOfPoints>((-12224,14401),(-12224,-5174),(-36826,-5174))</a:ListOfPoints>
 <a:CornerStyle>1</a:CornerStyle>
 <a:ArrowStyle>1</a:ArrowStyle>
 <a:LineColor>16744576</a:LineColor>
 <a:ShadowColor>12632256</a:ShadowColor>
-<a:FontList>DISPNAME 0 Arial,8,N
-CARD 0 Arial,8,N</a:FontList>
+<a:FontList>CENTER 0 Arial,8,N
+SOURCE 0 Arial,8,N
+DESTINATION 0 Arial,8,N</a:FontList>
 <c:SourceSymbol>
 <o:TableSymbol Ref="o7"/>
 </c:SourceSymbol>
@@ -1754,14 +3144,16 @@ CARD 0 Arial,8,N</a:FontList>
 </c:Object>
 </o:ReferenceSymbol>
 <o:ReferenceSymbol Id="o13">
-<a:Rect>((-43949,-1049), (-39976,17549))</a:Rect>
-<a:ListOfPoints>((-39976,-1049),(-39976,8386),(-43949,8386),(-43949,17549))</a:ListOfPoints>
+<a:ModificationDate>1739198790</a:ModificationDate>
+<a:Rect>((-43949,-5024), (-36676,17549))</a:Rect>
+<a:ListOfPoints>((-36676,-5024),(-36676,7931),(-43949,7931),(-43949,17549))</a:ListOfPoints>
 <a:CornerStyle>1</a:CornerStyle>
 <a:ArrowStyle>1</a:ArrowStyle>
 <a:LineColor>16744576</a:LineColor>
 <a:ShadowColor>12632256</a:ShadowColor>
-<a:FontList>DISPNAME 0 Arial,8,N
-CARD 0 Arial,8,N</a:FontList>
+<a:FontList>CENTER 0 Arial,8,N
+SOURCE 0 Arial,8,N
+DESTINATION 0 Arial,8,N</a:FontList>
 <c:SourceSymbol>
 <o:TableSymbol Ref="o11"/>
 </c:SourceSymbol>
@@ -1773,14 +3165,16 @@ CARD 0 Arial,8,N</a:FontList>
 </c:Object>
 </o:ReferenceSymbol>
 <o:ReferenceSymbol Id="o15">
-<a:Rect>((-42024,8100), (-41574,16903))</a:Rect>
-<a:ListOfPoints>((-41733,8100),(-41733,14368),(-41866,14368),(-41866,16903))</a:ListOfPoints>
+<a:ModificationDate>1739198790</a:ModificationDate>
+<a:Rect>((-41971,8129), (-41521,16666))</a:Rect>
+<a:ListOfPoints>((-41733,8129),(-41733,14368),(-41759,14368),(-41759,16666))</a:ListOfPoints>
 <a:CornerStyle>1</a:CornerStyle>
 <a:ArrowStyle>1</a:ArrowStyle>
 <a:LineColor>16744576</a:LineColor>
 <a:ShadowColor>12632256</a:ShadowColor>
-<a:FontList>DISPNAME 0 Arial,8,N
-CARD 0 Arial,8,N</a:FontList>
+<a:FontList>CENTER 0 Arial,8,N
+SOURCE 0 Arial,8,N
+DESTINATION 0 Arial,8,N</a:FontList>
 <c:SourceSymbol>
 <o:TableSymbol Ref="o16"/>
 </c:SourceSymbol>
@@ -1792,14 +3186,16 @@ CARD 0 Arial,8,N</a:FontList>
 </c:Object>
 </o:ReferenceSymbol>
 <o:ReferenceSymbol Id="o18">
-<a:Rect>((-41356,-912), (-40906,7800))</a:Rect>
-<a:ListOfPoints>((-41241,7800),(-41241,5731),(-41022,5731),(-41022,-912))</a:ListOfPoints>
+<a:ModificationDate>1739198790</a:ModificationDate>
+<a:Rect>((-41241,-4887), (-37722,7868))</a:Rect>
+<a:ListOfPoints>((-41241,7868),(-41241,5731),(-37722,5731),(-37722,-4887))</a:ListOfPoints>
 <a:CornerStyle>1</a:CornerStyle>
 <a:ArrowStyle>1</a:ArrowStyle>
 <a:LineColor>16744576</a:LineColor>
 <a:ShadowColor>12632256</a:ShadowColor>
-<a:FontList>DISPNAME 0 Arial,8,N
-CARD 0 Arial,8,N</a:FontList>
+<a:FontList>CENTER 0 Arial,8,N
+SOURCE 0 Arial,8,N
+DESTINATION 0 Arial,8,N</a:FontList>
 <c:SourceSymbol>
 <o:TableSymbol Ref="o16"/>
 </c:SourceSymbol>
@@ -1811,14 +3207,16 @@ CARD 0 Arial,8,N</a:FontList>
 </c:Object>
 </o:ReferenceSymbol>
 <o:ReferenceSymbol Id="o20">
-<a:Rect>((-41829,19182), (-39732,25950))</a:Rect>
-<a:ListOfPoints>((-41829,25950),(-41829,21712),(-39732,21712),(-39732,19182))</a:ListOfPoints>
+<a:ModificationDate>1739198790</a:ModificationDate>
+<a:Rect>((-41765,19782), (-39514,25940))</a:Rect>
+<a:ListOfPoints>((-41765,25940),(-41765,22079),(-39514,22079),(-39514,19782))</a:ListOfPoints>
 <a:CornerStyle>1</a:CornerStyle>
 <a:ArrowStyle>1</a:ArrowStyle>
 <a:LineColor>16744576</a:LineColor>
 <a:ShadowColor>12632256</a:ShadowColor>
-<a:FontList>DISPNAME 0 Arial,8,N
-CARD 0 Arial,8,N</a:FontList>
+<a:FontList>CENTER 0 Arial,8,N
+SOURCE 0 Arial,8,N
+DESTINATION 0 Arial,8,N</a:FontList>
 <c:SourceSymbol>
 <o:TableSymbol Ref="o21"/>
 </c:SourceSymbol>
@@ -1830,14 +3228,16 @@ CARD 0 Arial,8,N</a:FontList>
 </c:Object>
 </o:ReferenceSymbol>
 <o:ReferenceSymbol Id="o23">
-<a:Rect>((-46195,17433), (-43882,26550))</a:Rect>
-<a:ListOfPoints>((-43882,26550),(-43882,21700),(-46195,21700),(-46195,17433))</a:ListOfPoints>
+<a:ModificationDate>1739198790</a:ModificationDate>
+<a:Rect>((-46311,17391), (-43880,26462))</a:Rect>
+<a:ListOfPoints>((-43880,26462),(-43880,21700),(-46311,21700),(-46311,17391))</a:ListOfPoints>
 <a:CornerStyle>1</a:CornerStyle>
 <a:ArrowStyle>1</a:ArrowStyle>
 <a:LineColor>16744576</a:LineColor>
 <a:ShadowColor>12632256</a:ShadowColor>
-<a:FontList>DISPNAME 0 Arial,8,N
-CARD 0 Arial,8,N</a:FontList>
+<a:FontList>CENTER 0 Arial,8,N
+SOURCE 0 Arial,8,N
+DESTINATION 0 Arial,8,N</a:FontList>
 <c:SourceSymbol>
 <o:TableSymbol Ref="o21"/>
 </c:SourceSymbol>
@@ -1849,13 +3249,15 @@ CARD 0 Arial,8,N</a:FontList>
 </c:Object>
 </o:ReferenceSymbol>
 <o:TableSymbol Id="o8">
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Rect>((-49485,15549), (-38413,19549))</a:Rect>
+<a:ModificationDate>1739198790</a:ModificationDate>
+<a:IconMode>-1</a:IconMode>
+<a:Rect>((-49793,14815), (-38105,20283))</a:Rect>
 <a:LineColor>11184640</a:LineColor>
 <a:FillColor>16777136</a:FillColor>
 <a:ShadowColor>12632256</a:ShadowColor>
 <a:FontList>STRN 0 Arial,8,N
 DISPNAME 0 Arial,8,N
+OWNRDISPNAME 0 Arial,8,N
 Columns 0 Arial,8,N
 TablePkColumns 0 Arial,8,U
 TableFkColumns 0 Arial,8,N
@@ -1871,13 +3273,15 @@ LABL 0 Arial,8,N</a:FontList>
 </c:Object>
 </o:TableSymbol>
 <o:TableSymbol Id="o11">
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Rect>((-45391,-3621), (-34861,1223))</a:Rect>
+<a:ModificationDate>1739198790</a:ModificationDate>
+<a:IconMode>-1</a:IconMode>
+<a:Rect>((-42091,-7421), (-31561,-2927))</a:Rect>
 <a:LineColor>11184640</a:LineColor>
 <a:FillColor>16777136</a:FillColor>
 <a:ShadowColor>12632256</a:ShadowColor>
 <a:FontList>STRN 0 Arial,8,N
 DISPNAME 0 Arial,8,N
+OWNRDISPNAME 0 Arial,8,N
 Columns 0 Arial,8,N
 TablePkColumns 0 Arial,8,U
 TableFkColumns 0 Arial,8,N
@@ -1893,13 +3297,15 @@ LABL 0 Arial,8,N</a:FontList>
 </c:Object>
 </o:TableSymbol>
 <o:TableSymbol Id="o16">
-<a:ModificationDate>1739179804</a:ModificationDate>
+<a:ModificationDate>1739198790</a:ModificationDate>
+<a:IconMode>-1</a:IconMode>
 <a:Rect>((-47385,6325), (-36315,10324))</a:Rect>
 <a:LineColor>16744576</a:LineColor>
 <a:FillColor>16765136</a:FillColor>
 <a:ShadowColor>12632256</a:ShadowColor>
 <a:FontList>STRN 0 Arial,8,N
 DISPNAME 0 Arial,8,N
+OWNRDISPNAME 0 Arial,8,N
 Columns 0 Arial,8,N
 TablePkColumns 0 Arial,8,U
 TableFkColumns 0 Arial,8,N
@@ -1915,13 +3321,15 @@ LABL 0 Arial,8,N</a:FontList>
 </c:Object>
 </o:TableSymbol>
 <o:TableSymbol Id="o7">
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Rect>((-18064,10855), (-6684,17647))</a:Rect>
+<a:ModificationDate>1739198790</a:ModificationDate>
+<a:IconMode>-1</a:IconMode>
+<a:Rect>((-18063,11030), (-6685,17472))</a:Rect>
 <a:LineColor>11184640</a:LineColor>
 <a:FillColor>16777136</a:FillColor>
 <a:ShadowColor>12632256</a:ShadowColor>
 <a:FontList>STRN 0 Arial,8,N
 DISPNAME 0 Arial,8,N
+OWNRDISPNAME 0 Arial,8,N
 Columns 0 Arial,8,N
 TablePkColumns 0 Arial,8,U
 TableFkColumns 0 Arial,8,N
@@ -1937,13 +3345,15 @@ LABL 0 Arial,8,N</a:FontList>
 </c:Object>
 </o:TableSymbol>
 <o:TableSymbol Id="o21">
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Rect>((-50334,23875), (-37564,27874))</a:Rect>
+<a:ModificationDate>1739198790</a:ModificationDate>
+<a:IconMode>-1</a:IconMode>
+<a:Rect>((-50527,23875), (-37371,27874))</a:Rect>
 <a:LineColor>16744576</a:LineColor>
 <a:FillColor>16765136</a:FillColor>
 <a:ShadowColor>12632256</a:ShadowColor>
 <a:FontList>STRN 0 Arial,8,N
 DISPNAME 0 Arial,8,N
+OWNRDISPNAME 0 Arial,8,N
 Columns 0 Arial,8,N
 TablePkColumns 0 Arial,8,U
 TableFkColumns 0 Arial,8,N
@@ -1966,81 +3376,109 @@ LABL 0 Arial,8,N</a:FontList>
 </c:DefaultDiagram>
 <c:Tables>
 <o:Table Id="o25">
-<a:ObjectID>D8CC4184-C123-498B-9BFC-E75A55A14150</a:ObjectID>
-<a:Name>User</a:Name>
-<a:Code>USER</a:Code>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<a:ObjectID>B1315EDD-2319-4DEA-B5A8-5CDFA261C46C</a:ObjectID>
+<a:Name>MLUser</a:Name>
+<a:Code>MLUSER</a:Code>
+<a:CreationDate>1739198345</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198790</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <a:History>ORG {3F1FE379-9B5E-4BB6-BD2F-DC472C495CC9}
-DAT 1739179804</a:History>
+DAT 1739198346</a:History>
+<a:TotalSavingCurrency/>
 <c:Columns>
 <o:Column Id="o30">
-<a:ObjectID>421DEA18-B55F-4B95-9ED5-3F2068014087</a:ObjectID>
+<a:ObjectID>572D02F7-18C7-4206-9E24-6DF472C95164</a:ObjectID>
 <a:Name>UID</a:Name>
 <a:Code>UID</a:Code>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<a:CreationDate>1739198345</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198345</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <a:History>ORG {975E692F-CD02-4D42-880A-B1C964B9DB7D}
-DAT 1739179804</a:History>
+DAT 1739198346</a:History>
 <a:DataType>VARCHAR(16)</a:DataType>
 <a:Length>16</a:Length>
 <a:Mandatory>1</a:Mandatory>
 </o:Column>
 <o:Column Id="o31">
-<a:ObjectID>9473F586-4CCB-4493-A0A9-FF3568D8BCF4</a:ObjectID>
+<a:ObjectID>361806FA-1152-44AB-9906-FA8CE5AC7F0D</a:ObjectID>
 <a:Name>pseudo</a:Name>
 <a:Code>PSEUDO</a:Code>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<a:CreationDate>1739198345</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198345</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <a:History>ORG {8518A1A3-9A22-4D50-BBAA-26769F8A73B9}
-DAT 1739179804</a:History>
+DAT 1739198346</a:History>
 <a:DataType>VARCHAR(16)</a:DataType>
 <a:Length>16</a:Length>
 <a:Mandatory>1</a:Mandatory>
 </o:Column>
+<o:Column Id="o32">
+<a:ObjectID>5166E1E2-0FE6-436B-AAA2-288178D37EE6</a:ObjectID>
+<a:Name>email</a:Name>
+<a:Code>EMAIL</a:Code>
+<a:CreationDate>1739198345</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198345</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
+<a:History>ORG {A1087727-7171-4DD0-A207-64B50E088C57}
+DAT 1739198346</a:History>
+<a:DataType>VARCHAR(32)</a:DataType>
+<a:Length>32</a:Length>
+<a:Mandatory>1</a:Mandatory>
+</o:Column>
+<o:Column Id="o33">
+<a:ObjectID>8E05F5CE-8B3C-41D2-80A5-7A2A25FF3EF3</a:ObjectID>
+<a:Name>password</a:Name>
+<a:Code>PASSWORD</a:Code>
+<a:CreationDate>1739198345</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198345</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
+<a:History>ORG {3F13AC8D-0C06-4506-A337-FA950962195C}
+DAT 1739198346</a:History>
+<a:DataType>VARCHAR(32)</a:DataType>
+<a:Length>32</a:Length>
+</o:Column>
 </c:Columns>
 <c:Keys>
-<o:Key Id="o32">
-<a:ObjectID>EB2620EE-A61A-4475-9338-A98022870A1F</a:ObjectID>
+<o:Key Id="o34">
+<a:ObjectID>3B2C6ED1-1564-4AFA-99CF-4520414C8AA4</a:ObjectID>
 <a:Name>Identifiant_1</a:Name>
 <a:Code>IDENTIFIANT_1</a:Code>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<a:CreationDate>1739198345</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198345</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <a:History>ORG {CA214FA3-7DCF-41F9-AEF5-C16894CB0E21}
-DAT 1739179804</a:History>
+DAT 1739198346</a:History>
 <c:Key.Columns>
 <o:Column Ref="o30"/>
 </c:Key.Columns>
 </o:Key>
 </c:Keys>
 <c:Indexes>
-<o:Index Id="o33">
-<a:ObjectID>48B10458-442F-4F98-AA83-45D695CA90CA</a:ObjectID>
+<o:Index Id="o35">
+<a:ObjectID>93DD4963-68E1-403C-8054-19BB7BA06E67</a:ObjectID>
 <a:Name>USER_PK</a:Name>
 <a:Code>USER_PK</a:Code>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<a:CreationDate>1739198346</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198346</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <a:Unique>1</a:Unique>
 <c:LinkedObject>
-<o:Key Ref="o32"/>
+<o:Key Ref="o34"/>
 </c:LinkedObject>
 <c:IndexColumns>
-<o:IndexColumn Id="o34">
-<a:ObjectID>7003B720-111A-4BEA-A19A-D09D1429302C</a:ObjectID>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<o:IndexColumn Id="o36">
+<a:ObjectID>84B89097-439C-4675-87CE-233BC4BB79FE</a:ObjectID>
+<a:CreationDate>1739198346</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198346</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <c:Column>
 <o:Column Ref="o30"/>
 </c:Column>
@@ -2049,609 +3487,612 @@ DAT 1739179804</a:History>
 </o:Index>
 </c:Indexes>
 <c:PrimaryKey>
-<o:Key Ref="o32"/>
+<o:Key Ref="o34"/>
 </c:PrimaryKey>
 </o:Table>
 <o:Table Id="o26">
-<a:ObjectID>0748F7E8-1C0E-4FAA-BD53-566B9F251EC2</a:ObjectID>
+<a:ObjectID>0D34C45A-4559-48A4-8497-EF05353BABA2</a:ObjectID>
 <a:Name>GroupChat</a:Name>
 <a:Code>GROUPCHAT</a:Code>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<a:CreationDate>1739198345</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198346</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <a:History>ORG {47EFF038-9589-4686-8948-B9F14A7C12D2}
-DAT 1739179804</a:History>
+DAT 1739198346</a:History>
+<a:TotalSavingCurrency/>
 <c:Columns>
-<o:Column Id="o35">
-<a:ObjectID>09F67646-02AC-4054-BC43-DE3AED4848DC</a:ObjectID>
+<o:Column Id="o37">
+<a:ObjectID>8EB3BC3F-50F2-44D7-8838-5CC9A230DAF4</a:ObjectID>
 <a:Name>GID</a:Name>
 <a:Code>GID</a:Code>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<a:CreationDate>1739198345</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198345</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <a:History>ORG {6CD7B606-C915-4164-8B74-AF9F41497644}
-DAT 1739179804</a:History>
+DAT 1739198346</a:History>
 <a:DataType>SERIAL</a:DataType>
 <a:Mandatory>1</a:Mandatory>
 </o:Column>
-<o:Column Id="o36">
-<a:ObjectID>DB00DEC8-75C5-431F-AC10-070A89E8D944</a:ObjectID>
+<o:Column Id="o38">
+<a:ObjectID>95C98D11-C4F3-4EEA-9D19-F3FFEFECF159</a:ObjectID>
 <a:Name>UID</a:Name>
 <a:Code>UID</a:Code>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<a:CreationDate>1739198345</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198345</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <a:History>ORG {975E692F-CD02-4D42-880A-B1C964B9DB7D},{C32744DF-4531-46A3-AC97-B50377C431BD}
-DAT 1739179804</a:History>
+DAT 1739198346</a:History>
 <a:DataType>VARCHAR(16)</a:DataType>
 <a:Length>16</a:Length>
 <a:Mandatory>1</a:Mandatory>
 </o:Column>
-<o:Column Id="o37">
-<a:ObjectID>5AE9AC61-8A12-418D-9954-5D384302CCA7</a:ObjectID>
+<o:Column Id="o39">
+<a:ObjectID>0FF7B3A0-DA99-433B-9A9F-9278728817EF</a:ObjectID>
 <a:Name>name</a:Name>
 <a:Code>NAME</a:Code>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<a:CreationDate>1739198345</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198345</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <a:History>ORG {09A71894-27DE-4445-8F71-30AFF8A5F8A0}
-DAT 1739179804</a:History>
+DAT 1739198346</a:History>
 <a:DataType>VARCHAR(16)</a:DataType>
 <a:Length>16</a:Length>
 </o:Column>
 </c:Columns>
 <c:Keys>
-<o:Key Id="o38">
-<a:ObjectID>B9DDE0B8-76B6-4F40-8F60-6405D373D462</a:ObjectID>
+<o:Key Id="o40">
+<a:ObjectID>198886B4-7109-44E1-8460-50129E245013</a:ObjectID>
 <a:Name>Identifiant_1</a:Name>
 <a:Code>IDENTIFIANT_1</a:Code>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<a:CreationDate>1739198345</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198345</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <a:History>ORG {69AE23BF-9885-4AEF-8830-2B7871DE73C3}
-DAT 1739179804</a:History>
+DAT 1739198346</a:History>
 <c:Key.Columns>
-<o:Column Ref="o35"/>
+<o:Column Ref="o37"/>
 </c:Key.Columns>
 </o:Key>
 </c:Keys>
 <c:Indexes>
-<o:Index Id="o39">
-<a:ObjectID>2439C23B-08B5-4F6A-AEE7-2777B2599E60</a:ObjectID>
+<o:Index Id="o41">
+<a:ObjectID>D7A67677-41EB-464B-8B03-73130E9D984D</a:ObjectID>
 <a:Name>GROUPCHAT_PK</a:Name>
 <a:Code>GROUPCHAT_PK</a:Code>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<a:CreationDate>1739198346</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198346</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <a:Unique>1</a:Unique>
 <c:LinkedObject>
-<o:Key Ref="o38"/>
+<o:Key Ref="o40"/>
 </c:LinkedObject>
 <c:IndexColumns>
-<o:IndexColumn Id="o40">
-<a:ObjectID>ED6F33E2-E490-484D-B5C3-9570BCDD389F</a:ObjectID>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<o:IndexColumn Id="o42">
+<a:ObjectID>75566A3E-3371-4487-A3B6-E6D561BDF08E</a:ObjectID>
+<a:CreationDate>1739198346</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198346</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <c:Column>
-<o:Column Ref="o35"/>
+<o:Column Ref="o37"/>
 </c:Column>
 </o:IndexColumn>
 </c:IndexColumns>
 </o:Index>
-<o:Index Id="o41">
-<a:ObjectID>26DD5300-7E25-41DE-AF43-73E93A259880</a:ObjectID>
+<o:Index Id="o43">
+<a:ObjectID>0CB8824F-35F6-4801-AE9F-03E1571BE26C</a:ObjectID>
 <a:Name>ADMIN_FK</a:Name>
 <a:Code>ADMIN_FK</a:Code>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<a:CreationDate>1739198346</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198346</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <c:LinkedObject>
 <o:Reference Ref="o14"/>
 </c:LinkedObject>
 <c:IndexColumns>
-<o:IndexColumn Id="o42">
-<a:ObjectID>F339A396-F8E3-47D4-9D38-4DA64EA678FA</a:ObjectID>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<o:IndexColumn Id="o44">
+<a:ObjectID>4443D07C-7650-463C-91E4-564D3D731E10</a:ObjectID>
+<a:CreationDate>1739198346</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198346</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <c:Column>
-<o:Column Ref="o36"/>
+<o:Column Ref="o38"/>
 </c:Column>
 </o:IndexColumn>
 </c:IndexColumns>
 </o:Index>
 </c:Indexes>
 <c:PrimaryKey>
-<o:Key Ref="o38"/>
+<o:Key Ref="o40"/>
 </c:PrimaryKey>
 </o:Table>
 <o:Table Id="o28">
-<a:ObjectID>0E13B21C-7AB7-47B4-B238-B06399E9F960</a:ObjectID>
+<a:ObjectID>287C2B73-1314-48C3-96F7-7CD1F967FB24</a:ObjectID>
 <a:Name>Message</a:Name>
 <a:Code>MESSAGE</a:Code>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<a:CreationDate>1739198345</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198346</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <a:History>ORG {15AA469C-3BFF-4B61-8A4C-06EF83FCC0B7}
-DAT 1739179804</a:History>
+DAT 1739198346</a:History>
+<a:TotalSavingCurrency/>
 <c:Columns>
-<o:Column Id="o43">
-<a:ObjectID>86C695B3-9C9F-47C5-8E73-9A94BBAEB849</a:ObjectID>
+<o:Column Id="o45">
+<a:ObjectID>FFFBD421-8689-4CC4-9A1E-A96BA29190F5</a:ObjectID>
 <a:Name>content</a:Name>
 <a:Code>CONTENT</a:Code>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<a:CreationDate>1739198345</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198345</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <a:History>ORG {0AB9527D-5D17-4472-9B08-99C4667D3A00}
-DAT 1739179804</a:History>
+DAT 1739198346</a:History>
 <a:DataType>TEXT</a:DataType>
 </o:Column>
-<o:Column Id="o44">
-<a:ObjectID>6033D126-0936-4B48-87ED-40B8BA500880</a:ObjectID>
+<o:Column Id="o46">
+<a:ObjectID>B375F519-D7B2-4F64-A3A2-B550BFBBD5AC</a:ObjectID>
 <a:Name>MID</a:Name>
 <a:Code>MID</a:Code>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<a:CreationDate>1739198345</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198345</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <a:History>ORG {7C0EFB66-F58E-4041-913A-569900F1DD2C}
-DAT 1739179804</a:History>
+DAT 1739198346</a:History>
 <a:DataType>SERIAL</a:DataType>
 <a:Mandatory>1</a:Mandatory>
 </o:Column>
-<o:Column Id="o45">
-<a:ObjectID>CFA1EC8E-892B-4813-9801-D837DDA14530</a:ObjectID>
+<o:Column Id="o47">
+<a:ObjectID>60E60A99-A50D-45F9-885C-49659E06AECE</a:ObjectID>
 <a:Name>UID</a:Name>
 <a:Code>UID</a:Code>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<a:CreationDate>1739198345</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198345</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <a:History>ORG {975E692F-CD02-4D42-880A-B1C964B9DB7D},{A4930344-C585-4A75-8D5F-E87E9429D0B3}
-DAT 1739179804</a:History>
+DAT 1739198346</a:History>
 <a:DataType>VARCHAR(16)</a:DataType>
 <a:Length>16</a:Length>
 <a:Mandatory>1</a:Mandatory>
 </o:Column>
-<o:Column Id="o46">
-<a:ObjectID>4E6C1D47-65A3-4E0E-9F8F-1AEF927797C3</a:ObjectID>
+<o:Column Id="o48">
+<a:ObjectID>E490D1D0-ED7D-431A-A547-698479D3BF67</a:ObjectID>
 <a:Name>GID</a:Name>
 <a:Code>GID</a:Code>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<a:CreationDate>1739198345</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198345</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <a:History>ORG {6CD7B606-C915-4164-8B74-AF9F41497644},{BA47C15B-ED21-426F-AF73-AD787C2CBF20}
-DAT 1739179804</a:History>
+DAT 1739198346</a:History>
 <a:DataType>INT4</a:DataType>
 <a:Length>4</a:Length>
 <a:Mandatory>1</a:Mandatory>
 </o:Column>
-<o:Column Id="o47">
-<a:ObjectID>BD7B91DD-8913-4C3F-81EE-27B4F8371090</a:ObjectID>
+<o:Column Id="o49">
+<a:ObjectID>E3EE3E03-1976-4946-ACA8-1C27FB4EA6F3</a:ObjectID>
 <a:Name>date</a:Name>
 <a:Code>DATE</a:Code>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<a:CreationDate>1739198345</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198345</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <a:History>ORG {48C3D51F-9C15-4EC5-9D60-C94748A4E051}
-DAT 1739179804</a:History>
+DAT 1739198346</a:History>
 <a:DataType>DATE</a:DataType>
 </o:Column>
 </c:Columns>
 <c:Keys>
-<o:Key Id="o48">
-<a:ObjectID>5C794168-1C73-4590-B7D8-4D731C3E7B63</a:ObjectID>
+<o:Key Id="o50">
+<a:ObjectID>FB0B4A10-CE36-4CCB-BA92-59411BC9DF1C</a:ObjectID>
 <a:Name>Identifiant_1</a:Name>
 <a:Code>IDENTIFIANT_1</a:Code>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<a:CreationDate>1739198345</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198345</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <a:History>ORG {AC8BBF99-0B3C-40C7-8163-07E6E51BF247}
-DAT 1739179804</a:History>
+DAT 1739198346</a:History>
 <c:Key.Columns>
-<o:Column Ref="o44"/>
+<o:Column Ref="o46"/>
 </c:Key.Columns>
 </o:Key>
 </c:Keys>
 <c:Indexes>
-<o:Index Id="o49">
-<a:ObjectID>F52F9428-6C8C-4FF9-BDD1-95B6158E1209</a:ObjectID>
+<o:Index Id="o51">
+<a:ObjectID>29E9C1CA-5374-4F87-A222-7788EB5E286B</a:ObjectID>
 <a:Name>MESSAGE_PK</a:Name>
 <a:Code>MESSAGE_PK</a:Code>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<a:CreationDate>1739198346</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198346</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <a:Unique>1</a:Unique>
 <c:LinkedObject>
-<o:Key Ref="o48"/>
-</c:LinkedObject>
-<c:IndexColumns>
-<o:IndexColumn Id="o50">
-<a:ObjectID>6C8CC5E6-FA42-414F-A859-DD70932EBCAF</a:ObjectID>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
-<c:Column>
-<o:Column Ref="o44"/>
-</c:Column>
-</o:IndexColumn>
-</c:IndexColumns>
-</o:Index>
-<o:Index Id="o51">
-<a:ObjectID>88451385-2617-4D2B-9381-F200374B7DF9</a:ObjectID>
-<a:Name>SENDS_FK</a:Name>
-<a:Code>SENDS_FK</a:Code>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
-<c:LinkedObject>
-<o:Reference Ref="o9"/>
+<o:Key Ref="o50"/>
 </c:LinkedObject>
 <c:IndexColumns>
 <o:IndexColumn Id="o52">
-<a:ObjectID>65B47694-C31A-4B76-B073-D88BE8F15CF9</a:ObjectID>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<a:ObjectID>2B25707B-B882-4D82-98F8-95332F935003</a:ObjectID>
+<a:CreationDate>1739198346</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198346</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <c:Column>
-<o:Column Ref="o45"/>
+<o:Column Ref="o46"/>
 </c:Column>
 </o:IndexColumn>
 </c:IndexColumns>
 </o:Index>
 <o:Index Id="o53">
-<a:ObjectID>4C4E556E-E495-4339-9EB3-4A4F33AF3E13</a:ObjectID>
+<a:ObjectID>3A103506-C1FA-4F29-A5F1-9E6C1FF9C64E</a:ObjectID>
+<a:Name>SENDS_FK</a:Name>
+<a:Code>SENDS_FK</a:Code>
+<a:CreationDate>1739198346</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198346</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
+<c:LinkedObject>
+<o:Reference Ref="o9"/>
+</c:LinkedObject>
+<c:IndexColumns>
+<o:IndexColumn Id="o54">
+<a:ObjectID>28C5B156-AE4F-492B-A3FB-61E3A5C76CD8</a:ObjectID>
+<a:CreationDate>1739198346</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198346</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
+<c:Column>
+<o:Column Ref="o47"/>
+</c:Column>
+</o:IndexColumn>
+</c:IndexColumns>
+</o:Index>
+<o:Index Id="o55">
+<a:ObjectID>E144798A-97CD-42B8-BB89-6FC7F2A7F444</a:ObjectID>
 <a:Name>SENT_ON_FK</a:Name>
 <a:Code>SENT_ON_FK</a:Code>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<a:CreationDate>1739198346</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198346</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <c:LinkedObject>
 <o:Reference Ref="o12"/>
 </c:LinkedObject>
 <c:IndexColumns>
-<o:IndexColumn Id="o54">
-<a:ObjectID>0596F24B-E325-42AA-B4CF-41898F305990</a:ObjectID>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<o:IndexColumn Id="o56">
+<a:ObjectID>A579AD3F-7F7D-4372-8C07-A039981F89A2</a:ObjectID>
+<a:CreationDate>1739198346</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198346</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <c:Column>
-<o:Column Ref="o46"/>
+<o:Column Ref="o48"/>
 </c:Column>
 </o:IndexColumn>
 </c:IndexColumns>
 </o:Index>
 </c:Indexes>
 <c:PrimaryKey>
-<o:Key Ref="o48"/>
+<o:Key Ref="o50"/>
 </c:PrimaryKey>
 </o:Table>
 <o:Table Id="o27">
-<a:ObjectID>C38EFC7C-4269-4158-8B26-795710A2B2AA</a:ObjectID>
+<a:ObjectID>3C0CD2EB-86F3-4853-96C1-E789B9ED3C2E</a:ObjectID>
 <a:Name>belongs to</a:Name>
 <a:Code>BELONGS_TO</a:Code>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<a:CreationDate>1739198345</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198346</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <a:History>ORG {2FAC3AAF-44BD-4EF6-BC69-D206F21A0FCC}
-DAT 1739179804</a:History>
+DAT 1739198346</a:History>
+<a:TotalSavingCurrency/>
 <c:Columns>
-<o:Column Id="o55">
-<a:ObjectID>6F3F833A-75EE-4B5A-A502-875E0C31AB0A</a:ObjectID>
+<o:Column Id="o57">
+<a:ObjectID>0557EF9A-9386-4209-91A0-DBC40DA7E477</a:ObjectID>
 <a:Name>UID</a:Name>
 <a:Code>UID</a:Code>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<a:CreationDate>1739198345</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198345</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <a:History>ORG {975E692F-CD02-4D42-880A-B1C964B9DB7D},{42CD120F-FAEB-4793-8129-CB9BC1FE75E0}
-DAT 1739179804</a:History>
+DAT 1739198346</a:History>
 <a:DataType>VARCHAR(16)</a:DataType>
 <a:Length>16</a:Length>
 <a:Mandatory>1</a:Mandatory>
 </o:Column>
-<o:Column Id="o56">
-<a:ObjectID>79A33BE6-D65B-4923-94EF-D881230EF30F</a:ObjectID>
+<o:Column Id="o58">
+<a:ObjectID>F6AA9D9B-0AE4-46A7-A8F5-66B6FA0E8B62</a:ObjectID>
 <a:Name>GID</a:Name>
 <a:Code>GID</a:Code>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<a:CreationDate>1739198345</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198345</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <a:History>ORG {6CD7B606-C915-4164-8B74-AF9F41497644},{E5555694-3129-4309-966D-6140366AF7A8}
-DAT 1739179804</a:History>
+DAT 1739198346</a:History>
 <a:DataType>INT4</a:DataType>
 <a:Length>4</a:Length>
 <a:Mandatory>1</a:Mandatory>
 </o:Column>
 </c:Columns>
 <c:Keys>
-<o:Key Id="o57">
-<a:ObjectID>35CB7FB4-10D0-4D65-96DA-A8720F12AB71</a:ObjectID>
+<o:Key Id="o59">
+<a:ObjectID>8C3C8CC8-D4BD-4179-BFCA-CBD34AB05182</a:ObjectID>
 <a:Name>Identifiant_1</a:Name>
 <a:Code>IDENTIFIANT_1</a:Code>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<a:CreationDate>1739198345</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198345</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <a:History>ORG {69AE23BF-9885-4AEF-8830-2B7871DE73C3}
-DAT 1739179804</a:History>
+DAT 1739198346</a:History>
 <c:Key.Columns>
-<o:Column Ref="o55"/>
-<o:Column Ref="o56"/>
+<o:Column Ref="o57"/>
+<o:Column Ref="o58"/>
 </c:Key.Columns>
 </o:Key>
 </c:Keys>
 <c:Indexes>
-<o:Index Id="o58">
-<a:ObjectID>E51A3E9C-E6DC-472F-B3D7-EAFD9110BFFA</a:ObjectID>
+<o:Index Id="o60">
+<a:ObjectID>9B547983-7CB1-43C4-91BE-C0AA82A2A863</a:ObjectID>
 <a:Name>BELONGS_TO_PK</a:Name>
 <a:Code>BELONGS_TO_PK</a:Code>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<a:CreationDate>1739198346</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198346</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <a:Unique>1</a:Unique>
 <c:LinkedObject>
-<o:Key Ref="o57"/>
+<o:Key Ref="o59"/>
 </c:LinkedObject>
 <c:IndexColumns>
-<o:IndexColumn Id="o59">
-<a:ObjectID>E3C17353-5FA1-48A8-AC77-E06B36D700BC</a:ObjectID>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<o:IndexColumn Id="o61">
+<a:ObjectID>99C3A344-96A9-417B-82C8-B2CC9E744B46</a:ObjectID>
+<a:CreationDate>1739198346</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198346</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <c:Column>
-<o:Column Ref="o55"/>
+<o:Column Ref="o57"/>
 </c:Column>
 </o:IndexColumn>
-<o:IndexColumn Id="o60">
-<a:ObjectID>3533A917-0673-4814-A17B-C1A05A4092FC</a:ObjectID>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
-<c:Column>
-<o:Column Ref="o56"/>
-</c:Column>
-</o:IndexColumn>
-</c:IndexColumns>
-</o:Index>
-<o:Index Id="o61">
-<a:ObjectID>B3996BB3-946D-4E9D-A71E-3F7054D70292</a:ObjectID>
-<a:Name>BELONGS_TO_FK</a:Name>
-<a:Code>BELONGS_TO_FK</a:Code>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
-<c:LinkedObject>
-<o:Reference Ref="o17"/>
-</c:LinkedObject>
-<c:IndexColumns>
 <o:IndexColumn Id="o62">
-<a:ObjectID>534C4683-8FE3-498A-990B-3D94D1D6350C</a:ObjectID>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<a:ObjectID>B3C03258-94DD-4AC6-8E0D-2DF990A505F2</a:ObjectID>
+<a:CreationDate>1739198346</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198346</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <c:Column>
-<o:Column Ref="o55"/>
+<o:Column Ref="o58"/>
 </c:Column>
 </o:IndexColumn>
 </c:IndexColumns>
 </o:Index>
 <o:Index Id="o63">
-<a:ObjectID>1F1EBD4B-7C16-411E-819C-0AEA9505FCC2</a:ObjectID>
+<a:ObjectID>12A091C9-40CD-4E11-8BDE-750F77365E61</a:ObjectID>
+<a:Name>BELONGS_TO_FK</a:Name>
+<a:Code>BELONGS_TO_FK</a:Code>
+<a:CreationDate>1739198346</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198346</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
+<c:LinkedObject>
+<o:Reference Ref="o17"/>
+</c:LinkedObject>
+<c:IndexColumns>
+<o:IndexColumn Id="o64">
+<a:ObjectID>1584437D-F7CE-48D5-B2BF-13194232F0EF</a:ObjectID>
+<a:CreationDate>1739198346</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198346</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
+<c:Column>
+<o:Column Ref="o57"/>
+</c:Column>
+</o:IndexColumn>
+</c:IndexColumns>
+</o:Index>
+<o:Index Id="o65">
+<a:ObjectID>4BE1F00C-F1E2-47F3-8FEE-ABB55D58F7C9</a:ObjectID>
 <a:Name>BELONGS_TO2_FK</a:Name>
 <a:Code>BELONGS_TO2_FK</a:Code>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<a:CreationDate>1739198346</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198346</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <c:LinkedObject>
 <o:Reference Ref="o19"/>
 </c:LinkedObject>
 <c:IndexColumns>
-<o:IndexColumn Id="o64">
-<a:ObjectID>EDB8E59C-7759-4A3C-8B34-335DEDC7DAC8</a:ObjectID>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<o:IndexColumn Id="o66">
+<a:ObjectID>E91AE61F-CC0D-4990-932B-A1F71BCF39F9</a:ObjectID>
+<a:CreationDate>1739198346</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198346</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <c:Column>
-<o:Column Ref="o56"/>
+<o:Column Ref="o58"/>
 </c:Column>
 </o:IndexColumn>
 </c:IndexColumns>
 </o:Index>
 </c:Indexes>
 <c:PrimaryKey>
-<o:Key Ref="o57"/>
+<o:Key Ref="o59"/>
 </c:PrimaryKey>
 </o:Table>
 <o:Table Id="o29">
-<a:ObjectID>C2482C1F-3CDD-4EAB-BC6D-AC2CC084CFD6</a:ObjectID>
+<a:ObjectID>2E498EAA-242A-43AC-B314-454F2DAB98F8</a:ObjectID>
 <a:Name>friends</a:Name>
 <a:Code>FRIENDS</a:Code>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<a:CreationDate>1739198345</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198346</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <a:History>ORG {BA6D41EA-7C65-4864-B2B9-9EE1C6552C11}
-DAT 1739179804</a:History>
+DAT 1739198346</a:History>
+<a:TotalSavingCurrency/>
 <c:Columns>
-<o:Column Id="o65">
-<a:ObjectID>268983A2-7DD3-417A-AD6C-7613592CE05D</a:ObjectID>
-<a:Name>Use_UID</a:Name>
-<a:Code>USE_UID</a:Code>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<o:Column Id="o67">
+<a:ObjectID>3159486E-7FC1-4D91-BB36-FA2BC26181B7</a:ObjectID>
+<a:Name>MLU_UID</a:Name>
+<a:Code>MLU_UID</a:Code>
+<a:CreationDate>1739198345</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198790</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <a:History>ORG {975E692F-CD02-4D42-880A-B1C964B9DB7D},{46CEF96C-9567-4E10-A80F-76D5ED64E2E7}
-DAT 1739179804</a:History>
+DAT 1739198346</a:History>
 <a:DataType>VARCHAR(16)</a:DataType>
 <a:Length>16</a:Length>
 <a:Mandatory>1</a:Mandatory>
 </o:Column>
-<o:Column Id="o66">
-<a:ObjectID>FA20916D-A603-4E15-877C-8BB1F3AEA927</a:ObjectID>
+<o:Column Id="o68">
+<a:ObjectID>01D829C0-E2AC-45FA-BCF0-2A71B051E77E</a:ObjectID>
 <a:Name>UID</a:Name>
 <a:Code>UID</a:Code>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<a:CreationDate>1739198345</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198345</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <a:History>ORG {975E692F-CD02-4D42-880A-B1C964B9DB7D},{1A750209-1B09-4D12-9220-07BD0029D0B3}
-DAT 1739179804</a:History>
+DAT 1739198346</a:History>
 <a:DataType>VARCHAR(16)</a:DataType>
 <a:Length>16</a:Length>
 <a:Mandatory>1</a:Mandatory>
 </o:Column>
 </c:Columns>
 <c:Keys>
-<o:Key Id="o67">
-<a:ObjectID>ADD221B7-65CC-4A40-94BE-8D6457F42DD8</a:ObjectID>
+<o:Key Id="o69">
+<a:ObjectID>68A10157-DF6A-4C25-AC41-C144197205EE</a:ObjectID>
 <a:Name>Identifiant_1</a:Name>
 <a:Code>IDENTIFIANT_1</a:Code>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<a:CreationDate>1739198345</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198345</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <a:History>ORG {CA214FA3-7DCF-41F9-AEF5-C16894CB0E21}
-DAT 1739179804</a:History>
+DAT 1739198346</a:History>
 <c:Key.Columns>
-<o:Column Ref="o65"/>
-<o:Column Ref="o66"/>
+<o:Column Ref="o67"/>
+<o:Column Ref="o68"/>
 </c:Key.Columns>
 </o:Key>
 </c:Keys>
 <c:Indexes>
-<o:Index Id="o68">
-<a:ObjectID>9D81E8C2-827B-4101-B1BA-A86E033F4EBD</a:ObjectID>
+<o:Index Id="o70">
+<a:ObjectID>A2F37E2B-2376-4C58-A45E-781A89E3C09A</a:ObjectID>
 <a:Name>FRIENDS_PK</a:Name>
 <a:Code>FRIENDS_PK</a:Code>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<a:CreationDate>1739198346</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198346</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <a:Unique>1</a:Unique>
 <c:LinkedObject>
-<o:Key Ref="o67"/>
+<o:Key Ref="o69"/>
 </c:LinkedObject>
 <c:IndexColumns>
-<o:IndexColumn Id="o69">
-<a:ObjectID>7E422410-720E-453A-B4E7-4751B4E964CB</a:ObjectID>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<o:IndexColumn Id="o71">
+<a:ObjectID>A6AB2B8F-91DD-49CA-B383-4DCA720A61C0</a:ObjectID>
+<a:CreationDate>1739198346</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198346</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <c:Column>
-<o:Column Ref="o65"/>
+<o:Column Ref="o67"/>
 </c:Column>
 </o:IndexColumn>
-<o:IndexColumn Id="o70">
-<a:ObjectID>90F76693-D8D3-4065-B5F0-809E67ADF243</a:ObjectID>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
-<c:Column>
-<o:Column Ref="o66"/>
-</c:Column>
-</o:IndexColumn>
-</c:IndexColumns>
-</o:Index>
-<o:Index Id="o71">
-<a:ObjectID>35D9D5BA-5341-40F2-A752-BF5BB67DBDDD</a:ObjectID>
-<a:Name>FRIENDS_FK</a:Name>
-<a:Code>FRIENDS_FK</a:Code>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
-<c:LinkedObject>
-<o:Reference Ref="o22"/>
-</c:LinkedObject>
-<c:IndexColumns>
 <o:IndexColumn Id="o72">
-<a:ObjectID>6AAD38CC-837E-4F4A-A197-F84DA3958977</a:ObjectID>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<a:ObjectID>00A68903-98DE-4266-BEAA-0B207C8E87F8</a:ObjectID>
+<a:CreationDate>1739198346</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198346</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <c:Column>
-<o:Column Ref="o65"/>
+<o:Column Ref="o68"/>
 </c:Column>
 </o:IndexColumn>
 </c:IndexColumns>
 </o:Index>
 <o:Index Id="o73">
-<a:ObjectID>0C3A5DAB-50F4-446C-9AF9-B4DA27F85397</a:ObjectID>
+<a:ObjectID>74E0D585-857A-40F1-8A35-6622F28BD07A</a:ObjectID>
+<a:Name>FRIENDS_FK</a:Name>
+<a:Code>FRIENDS_FK</a:Code>
+<a:CreationDate>1739198346</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198346</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
+<c:LinkedObject>
+<o:Reference Ref="o22"/>
+</c:LinkedObject>
+<c:IndexColumns>
+<o:IndexColumn Id="o74">
+<a:ObjectID>85539DFF-D677-4963-BCB0-3CC328D98AD0</a:ObjectID>
+<a:CreationDate>1739198346</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198346</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
+<c:Column>
+<o:Column Ref="o67"/>
+</c:Column>
+</o:IndexColumn>
+</c:IndexColumns>
+</o:Index>
+<o:Index Id="o75">
+<a:ObjectID>B30F5A45-5CA0-4FB3-9D6E-C8C3850EC0D5</a:ObjectID>
 <a:Name>FRIENDS2_FK</a:Name>
 <a:Code>FRIENDS2_FK</a:Code>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<a:CreationDate>1739198346</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198346</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <c:LinkedObject>
 <o:Reference Ref="o24"/>
 </c:LinkedObject>
 <c:IndexColumns>
-<o:IndexColumn Id="o74">
-<a:ObjectID>07847D2E-E498-40AE-A8C2-1F788ED8D270</a:ObjectID>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<o:IndexColumn Id="o76">
+<a:ObjectID>0AB791F6-455D-441C-AEB4-E664E1136C4C</a:ObjectID>
+<a:CreationDate>1739198346</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198346</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <c:Column>
-<o:Column Ref="o66"/>
+<o:Column Ref="o68"/>
 </c:Column>
 </o:IndexColumn>
 </c:IndexColumns>
 </o:Index>
 </c:Indexes>
 <c:PrimaryKey>
-<o:Key Ref="o67"/>
+<o:Key Ref="o69"/>
 </c:PrimaryKey>
 </o:Table>
 </c:Tables>
 <c:References>
 <o:Reference Id="o9">
-<a:ObjectID>E787EA2F-CD48-4A53-86C1-CFF7A7D5F9A5</a:ObjectID>
+<a:ObjectID>EA0424DD-5CFA-4000-A1E0-4D498D7BC108</a:ObjectID>
 <a:Name>sends</a:Name>
 <a:Code>SENDS</a:Code>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<a:CreationDate>1739198345</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198790</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <a:History>ORG {A4930344-C585-4A75-8D5F-E87E9429D0B3}
-DAT 1739179804
-ATT MAND</a:History>
+DAT 1739198345</a:History>
 <a:Cardinality>0..*</a:Cardinality>
 <a:UpdateConstraint>1</a:UpdateConstraint>
 <a:DeleteConstraint>1</a:DeleteConstraint>
@@ -2662,35 +4103,34 @@ ATT MAND</a:History>
 <o:Table Ref="o28"/>
 </c:ChildTable>
 <c:ParentKey>
-<o:Key Ref="o32"/>
+<o:Key Ref="o34"/>
 </c:ParentKey>
 <c:Joins>
-<o:ReferenceJoin Id="o75">
-<a:ObjectID>D329ADCE-4742-46C4-A106-009FCE0C5E7C</a:ObjectID>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<o:ReferenceJoin Id="o77">
+<a:ObjectID>149E3983-BA20-4A68-8867-DD83950698CF</a:ObjectID>
+<a:CreationDate>1739198345</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198345</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <c:Object1>
 <o:Column Ref="o30"/>
 </c:Object1>
 <c:Object2>
-<o:Column Ref="o45"/>
+<o:Column Ref="o47"/>
 </c:Object2>
 </o:ReferenceJoin>
 </c:Joins>
 </o:Reference>
 <o:Reference Id="o12">
-<a:ObjectID>BE0586EF-0E63-4C82-8F8C-44A976F219D2</a:ObjectID>
+<a:ObjectID>C11234D1-8528-441A-8FB1-60B9F30C8F5F</a:ObjectID>
 <a:Name>sent on</a:Name>
 <a:Code>SENT_ON</a:Code>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<a:CreationDate>1739198345</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198790</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <a:History>ORG {BA47C15B-ED21-426F-AF73-AD787C2CBF20}
-DAT 1739179804
-ATT MAND</a:History>
+DAT 1739198345</a:History>
 <a:Cardinality>0..*</a:Cardinality>
 <a:UpdateConstraint>1</a:UpdateConstraint>
 <a:DeleteConstraint>1</a:DeleteConstraint>
@@ -2701,35 +4141,34 @@ ATT MAND</a:History>
 <o:Table Ref="o28"/>
 </c:ChildTable>
 <c:ParentKey>
-<o:Key Ref="o38"/>
+<o:Key Ref="o40"/>
 </c:ParentKey>
 <c:Joins>
-<o:ReferenceJoin Id="o76">
-<a:ObjectID>DDE83A42-04A4-4B8B-A045-40A3B31C829C</a:ObjectID>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<o:ReferenceJoin Id="o78">
+<a:ObjectID>78C92943-B954-4815-A2E0-282B5F78EF9C</a:ObjectID>
+<a:CreationDate>1739198345</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198345</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <c:Object1>
-<o:Column Ref="o35"/>
+<o:Column Ref="o37"/>
 </c:Object1>
 <c:Object2>
-<o:Column Ref="o46"/>
+<o:Column Ref="o48"/>
 </c:Object2>
 </o:ReferenceJoin>
 </c:Joins>
 </o:Reference>
 <o:Reference Id="o14">
-<a:ObjectID>CD87DF8D-410E-4434-A661-80D2BEB463BA</a:ObjectID>
+<a:ObjectID>5D3A142A-0FD4-482D-AAD1-E5D2864EAB85</a:ObjectID>
 <a:Name>admin</a:Name>
 <a:Code>ADMIN</a:Code>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<a:CreationDate>1739198345</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198790</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <a:History>ORG {C32744DF-4531-46A3-AC97-B50377C431BD}
-DAT 1739179804
-ATT MAND</a:History>
+DAT 1739198345</a:History>
 <a:Cardinality>0..*</a:Cardinality>
 <a:UpdateConstraint>1</a:UpdateConstraint>
 <a:DeleteConstraint>1</a:DeleteConstraint>
@@ -2740,26 +4179,26 @@ ATT MAND</a:History>
 <o:Table Ref="o26"/>
 </c:ChildTable>
 <c:ParentKey>
-<o:Key Ref="o32"/>
+<o:Key Ref="o34"/>
 </c:ParentKey>
 <c:Joins>
-<o:ReferenceJoin Id="o77">
-<a:ObjectID>338B5F97-A048-4C11-AF4C-7E6991833EC6</a:ObjectID>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<o:ReferenceJoin Id="o79">
+<a:ObjectID>CD35424B-41A7-426A-BB95-B715B3387404</a:ObjectID>
+<a:CreationDate>1739198345</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198345</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <c:Object1>
 <o:Column Ref="o30"/>
 </c:Object1>
 <c:Object2>
-<o:Column Ref="o36"/>
+<o:Column Ref="o38"/>
 </c:Object2>
 </o:ReferenceJoin>
 </c:Joins>
 </o:Reference>
 <o:Reference Id="o17">
-<a:ObjectID>4A7C36FB-20D1-40DB-879B-17A9BB5C6D2A</a:ObjectID>
+<a:ObjectID>FCB56F39-0D31-4CB3-A280-AD558AE1E925</a:ObjectID>
 <a:Name>belongs to</a:Name>
 <a:Code>BELONGS_TO</a:Code>
 <a:CreationDate>0</a:CreationDate>
@@ -2767,7 +4206,7 @@ ATT MAND</a:History>
 <a:ModificationDate>0</a:ModificationDate>
 <a:Modifier/>
 <a:History>ORG {42CD120F-FAEB-4793-8129-CB9BC1FE75E0}
-DAT 1739179804</a:History>
+DAT 1739198345</a:History>
 <a:Cardinality>0..*</a:Cardinality>
 <a:UpdateConstraint>1</a:UpdateConstraint>
 <a:DeleteConstraint>1</a:DeleteConstraint>
@@ -2778,26 +4217,26 @@ DAT 1739179804</a:History>
 <o:Table Ref="o27"/>
 </c:ChildTable>
 <c:ParentKey>
-<o:Key Ref="o32"/>
+<o:Key Ref="o34"/>
 </c:ParentKey>
 <c:Joins>
-<o:ReferenceJoin Id="o78">
-<a:ObjectID>84780A2A-C269-4DD3-8AC8-6F8DEBEE9FD4</a:ObjectID>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<o:ReferenceJoin Id="o80">
+<a:ObjectID>96D7B277-47E2-432D-95D9-6E8BB53F24F7</a:ObjectID>
+<a:CreationDate>1739198345</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198345</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <c:Object1>
 <o:Column Ref="o30"/>
 </c:Object1>
 <c:Object2>
-<o:Column Ref="o55"/>
+<o:Column Ref="o57"/>
 </c:Object2>
 </o:ReferenceJoin>
 </c:Joins>
 </o:Reference>
 <o:Reference Id="o19">
-<a:ObjectID>74E363D7-6054-4AF8-83D0-E2ABFFF4B279</a:ObjectID>
+<a:ObjectID>8229900B-120C-436C-94D9-14A753328486</a:ObjectID>
 <a:Name>belongs to</a:Name>
 <a:Code>BELONGS_TO2</a:Code>
 <a:CreationDate>0</a:CreationDate>
@@ -2805,7 +4244,7 @@ DAT 1739179804</a:History>
 <a:ModificationDate>0</a:ModificationDate>
 <a:Modifier/>
 <a:History>ORG {E5555694-3129-4309-966D-6140366AF7A8}
-DAT 1739179804</a:History>
+DAT 1739198345</a:History>
 <a:Cardinality>0..*</a:Cardinality>
 <a:UpdateConstraint>1</a:UpdateConstraint>
 <a:DeleteConstraint>1</a:DeleteConstraint>
@@ -2816,26 +4255,26 @@ DAT 1739179804</a:History>
 <o:Table Ref="o27"/>
 </c:ChildTable>
 <c:ParentKey>
-<o:Key Ref="o38"/>
+<o:Key Ref="o40"/>
 </c:ParentKey>
 <c:Joins>
-<o:ReferenceJoin Id="o79">
-<a:ObjectID>F3471B9F-80B6-4D92-95BA-C85D33045A98</a:ObjectID>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<o:ReferenceJoin Id="o81">
+<a:ObjectID>36771740-2EE1-41D7-AFC4-0682963F996E</a:ObjectID>
+<a:CreationDate>1739198345</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198345</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <c:Object1>
-<o:Column Ref="o35"/>
+<o:Column Ref="o37"/>
 </c:Object1>
 <c:Object2>
-<o:Column Ref="o56"/>
+<o:Column Ref="o58"/>
 </c:Object2>
 </o:ReferenceJoin>
 </c:Joins>
 </o:Reference>
 <o:Reference Id="o22">
-<a:ObjectID>2FE0B3AC-7392-447C-AA70-B60DB1A0F018</a:ObjectID>
+<a:ObjectID>366454E2-C898-415B-B335-924097E5F705</a:ObjectID>
 <a:Name>friends</a:Name>
 <a:Code>FRIENDS</a:Code>
 <a:CreationDate>0</a:CreationDate>
@@ -2843,7 +4282,7 @@ DAT 1739179804</a:History>
 <a:ModificationDate>0</a:ModificationDate>
 <a:Modifier/>
 <a:History>ORG {46CEF96C-9567-4E10-A80F-76D5ED64E2E7}
-DAT 1739179804</a:History>
+DAT 1739198345</a:History>
 <a:Cardinality>0..*</a:Cardinality>
 <a:UpdateConstraint>1</a:UpdateConstraint>
 <a:DeleteConstraint>1</a:DeleteConstraint>
@@ -2854,26 +4293,26 @@ DAT 1739179804</a:History>
 <o:Table Ref="o29"/>
 </c:ChildTable>
 <c:ParentKey>
-<o:Key Ref="o32"/>
+<o:Key Ref="o34"/>
 </c:ParentKey>
 <c:Joins>
-<o:ReferenceJoin Id="o80">
-<a:ObjectID>B868CFC7-B7AE-40B1-80C6-0D7C9C92551D</a:ObjectID>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<o:ReferenceJoin Id="o82">
+<a:ObjectID>A8D1CF94-EBD4-4DA4-B1BF-3AE88C7BCC1E</a:ObjectID>
+<a:CreationDate>1739198345</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198345</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <c:Object1>
 <o:Column Ref="o30"/>
 </c:Object1>
 <c:Object2>
-<o:Column Ref="o65"/>
+<o:Column Ref="o67"/>
 </c:Object2>
 </o:ReferenceJoin>
 </c:Joins>
 </o:Reference>
 <o:Reference Id="o24">
-<a:ObjectID>ACDF1C9A-3CE5-4062-B3EB-F1BD8873DB72</a:ObjectID>
+<a:ObjectID>04E6B182-F709-411A-8420-5F166A14E832</a:ObjectID>
 <a:Name>friends2</a:Name>
 <a:Code>FRIENDS2</a:Code>
 <a:CreationDate>0</a:CreationDate>
@@ -2881,7 +4320,7 @@ DAT 1739179804</a:History>
 <a:ModificationDate>0</a:ModificationDate>
 <a:Modifier/>
 <a:History>ORG {1A750209-1B09-4D12-9220-07BD0029D0B3}
-DAT 1739179804</a:History>
+DAT 1739198345</a:History>
 <a:Cardinality>0..*</a:Cardinality>
 <a:UpdateConstraint>1</a:UpdateConstraint>
 <a:DeleteConstraint>1</a:DeleteConstraint>
@@ -2892,45 +4331,45 @@ DAT 1739179804</a:History>
 <o:Table Ref="o29"/>
 </c:ChildTable>
 <c:ParentKey>
-<o:Key Ref="o32"/>
+<o:Key Ref="o34"/>
 </c:ParentKey>
 <c:Joins>
-<o:ReferenceJoin Id="o81">
-<a:ObjectID>1DDB165E-3392-48EA-B2BA-779D0754E478</a:ObjectID>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<o:ReferenceJoin Id="o83">
+<a:ObjectID>9AA169EF-915C-48CD-A21F-3BE6812A12E6</a:ObjectID>
+<a:CreationDate>1739198345</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198345</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <c:Object1>
 <o:Column Ref="o30"/>
 </c:Object1>
 <c:Object2>
-<o:Column Ref="o66"/>
+<o:Column Ref="o68"/>
 </c:Object2>
 </o:ReferenceJoin>
 </c:Joins>
 </o:Reference>
 </c:References>
 <c:DefaultGroups>
-<o:Group Id="o82">
-<a:ObjectID>E02D930A-1DF9-4609-99B1-6D3C6111C63A</a:ObjectID>
+<o:Group Id="o84">
+<a:ObjectID>9BE1CB56-0397-4C6C-B3DA-C85C7BEFF4F2</a:ObjectID>
 <a:Name>PUBLIC</a:Name>
 <a:Code>PUBLIC</a:Code>
-<a:CreationDate>1739179794</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179794</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<a:CreationDate>1739198323</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198323</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 </o:Group>
 </c:DefaultGroups>
 <c:TargetModels>
-<o:TargetModel Id="o83">
-<a:ObjectID>20472F51-B473-41FA-AF2C-FDB6B012A182</a:ObjectID>
+<o:TargetModel Id="o85">
+<a:ObjectID>A04296C9-FF8C-487B-B823-48D97E6EFEE7</a:ObjectID>
 <a:Name>PostgreSQL 8</a:Name>
 <a:Code>PGSQL80</a:Code>
-<a:CreationDate>1739179798</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179798</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
+<a:CreationDate>1739198334</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198334</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
 <a:TargetModelURL>file:///%_DBMS%/pgsql8.xdb</a:TargetModelURL>
 <a:TargetModelID>8AF15AEA-CCBC-4EDC-B468-7DB8DB5300B2</a:TargetModelID>
 <a:TargetModelClassID>4BA9F647-DAB1-11D1-9944-006097355D9B</a:TargetModelClassID>
@@ -2938,15 +4377,15 @@ DAT 1739179804</a:History>
 <o:Shortcut Ref="o4"/>
 </c:SessionShortcuts>
 </o:TargetModel>
-<o:TargetModel Id="o84">
-<a:ObjectID>56BEB562-2DBA-40BD-9818-A888B3F39CB4</a:ObjectID>
+<o:TargetModel Id="o86">
+<a:ObjectID>6C2A46C5-C2A4-445B-85D3-C5AE0F8B0F3F</a:ObjectID>
 <a:Name>Matterleast</a:Name>
 <a:Code>MATTERLEAST</a:Code>
-<a:CreationDate>1739179804</a:CreationDate>
-<a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739179804</a:ModificationDate>
-<a:Modifier>iutinfo</a:Modifier>
-<a:TargetModelURL>file:///E|/PowerAmc/Matterleast.mcd</a:TargetModelURL>
+<a:CreationDate>1739198346</a:CreationDate>
+<a:Creator>HUAWEI</a:Creator>
+<a:ModificationDate>1739198346</a:ModificationDate>
+<a:Modifier>HUAWEI</a:Modifier>
+<a:TargetModelURL>file:///C|/Users/HUAWEI/.0GitHub/Matterleast/doc/Matterleast.mcd</a:TargetModelURL>
 <a:TargetModelID>3E3510A9-2D48-4C04-9EEE-F031C7449237</a:TargetModelID>
 <a:TargetModelClassID>1E597170-9350-11D1-AB3C-0020AF71E433</a:TargetModelClassID>
 <c:SessionShortcuts>

@@ -1,6 +1,6 @@
 /*==============================================================*/
 /* Nom de SGBD :  PostgreSQL 8                                  */
-/* Date de création :  10/02/2025 10:30:42                      */
+/* Date de crï¿½ation :  10/02/2025 15:46:49                      */
 /*==============================================================*/
 
 
@@ -10,7 +10,7 @@ drop index BELONGS_TO_FK;
 
 drop index BELONGS_TO_PK;
 
-drop table BELONGS_TO;
+drop table BELONGS_TO cascade;
 
 drop index FRIENDS2_FK;
 
@@ -18,13 +18,13 @@ drop index FRIENDS_FK;
 
 drop index FRIENDS_PK;
 
-drop table FRIENDS;
+drop table FRIENDS cascade;
 
 drop index ADMIN_FK;
 
 drop index GROUPCHAT_PK;
 
-drop table GROUPCHAT;
+drop table GROUPCHAT cascade;
 
 drop index SENT_ON_FK;
 
@@ -32,11 +32,11 @@ drop index SENDS_FK;
 
 drop index MESSAGE_PK;
 
-drop table MESSAGE;
+drop table MESSAGE cascade;
 
 drop index USER_PK;
 
-drop table "USER";
+drop table MLUSER;
 
 /*==============================================================*/
 /* Table : BELONGS_TO                                           */
@@ -73,16 +73,16 @@ GID
 /* Table : FRIENDS                                              */
 /*==============================================================*/
 create table FRIENDS (
-   USE_UID              VARCHAR(16)          not null,
+   MLU_UID              VARCHAR(16)          not null,
    UID                  VARCHAR(16)          not null,
-   constraint PK_FRIENDS primary key (USE_UID, UID)
+   constraint PK_FRIENDS primary key (MLU_UID, UID)
 );
 
 /*==============================================================*/
 /* Index : FRIENDS_PK                                           */
 /*==============================================================*/
 create unique index FRIENDS_PK on FRIENDS (
-USE_UID,
+MLU_UID,
 UID
 );
 
@@ -90,7 +90,7 @@ UID
 /* Index : FRIENDS_FK                                           */
 /*==============================================================*/
 create  index FRIENDS_FK on FRIENDS (
-USE_UID
+MLU_UID
 );
 
 /*==============================================================*/
@@ -158,24 +158,26 @@ GID
 );
 
 /*==============================================================*/
-/* Table : "USER"                                               */
+/* Table : MLUSER                                               */
 /*==============================================================*/
-create table "USER" (
+create table MLUSER (
    UID                  VARCHAR(16)          not null,
    PSEUDO               VARCHAR(16)          not null,
-   constraint PK_USER primary key (UID)
+   EMAIL                VARCHAR(32)          not null,
+   PASSWORD             VARCHAR(32)          null,
+   constraint PK_MLUSER primary key (UID)
 );
 
 /*==============================================================*/
 /* Index : USER_PK                                              */
 /*==============================================================*/
-create unique index USER_PK on "USER" (
+create unique index USER_PK on MLUSER (
 UID
 );
 
 alter table BELONGS_TO
-   add constraint FK_BELONGS__BELONGS_T_USER foreign key (UID)
-      references "USER" (UID)
+   add constraint FK_BELONGS__BELONGS_T_MLUSER foreign key (UID)
+      references MLUSER (UID)
       on delete restrict on update restrict;
 
 alter table BELONGS_TO
@@ -184,23 +186,23 @@ alter table BELONGS_TO
       on delete restrict on update restrict;
 
 alter table FRIENDS
-   add constraint FK_FRIENDS_FRIENDS_USER foreign key (USE_UID)
-      references "USER" (UID)
+   add constraint FK_FRIENDS_FRIENDS_MLUSER foreign key (MLU_UID)
+      references MLUSER (UID)
       on delete restrict on update restrict;
 
 alter table FRIENDS
-   add constraint FK_FRIENDS_FRIENDS2_USER foreign key (UID)
-      references "USER" (UID)
+   add constraint FK_FRIENDS_FRIENDS2_MLUSER foreign key (UID)
+      references MLUSER (UID)
       on delete restrict on update restrict;
 
 alter table GROUPCHAT
-   add constraint FK_GROUPCHA_ADMIN_USER foreign key (UID)
-      references "USER" (UID)
+   add constraint FK_GROUPCHA_ADMIN_MLUSER foreign key (UID)
+      references MLUSER (UID)
       on delete restrict on update restrict;
 
 alter table MESSAGE
-   add constraint FK_MESSAGE_SENDS_USER foreign key (UID)
-      references "USER" (UID)
+   add constraint FK_MESSAGE_SENDS_MLUSER foreign key (UID)
+      references MLUSER (UID)
       on delete restrict on update restrict;
 
 alter table MESSAGE
