@@ -11,9 +11,9 @@ public class UserDao {
     public static User getUser(String uid) {
 
         DS base = DS.getInstance();
-        Connection con = base.getCon();
         String sql = "select * from mluser where uid = ?";
-        try {
+
+        try(Connection con = base.getCon()) {
             PreparedStatement stm = con.prepareStatement(sql);
             stm.setString(1, uid);
 
@@ -26,8 +26,8 @@ public class UserDao {
                         queryResult.getString("password")
                 );
             }
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
+        } catch (Exception e) {
+            System.out.println("Query failed: " + e.getMessage());
         }
         return null;
     }

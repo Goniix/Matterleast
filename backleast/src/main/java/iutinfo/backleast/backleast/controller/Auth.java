@@ -14,7 +14,7 @@ public class Auth extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         resp.setContentType("application/json");
-        if(isLoginSessionValid(req)){
+        if(isAuthenticated(req)){
             User user = (User) req.getSession().getAttribute("user");
             resp.getWriter().write(user.toString());
         }
@@ -27,7 +27,7 @@ public class Auth extends HttpServlet {
         super.doPost(req, resp);
     }
 
-    private boolean isLoginSessionValid(HttpServletRequest req){
+    public static boolean isAuthenticated(HttpServletRequest req){
         HttpSession session = req.getSession(false);
         if(session == null) return false;
         if(session.getAttribute("user") == null) return false;
