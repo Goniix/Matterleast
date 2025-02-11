@@ -5,10 +5,9 @@ import iutinfo.backleast.backleast.utils.DS;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-import java.sql.SQLException;
 
-public class UserDao {
-    public static User getUser(String uid) {
+public class MLUserDao {
+    public static MLUser getMLUser(String uid) {
 
         DS base = DS.getInstance();
         String sql = "select * from mluser where uid = ?";
@@ -19,7 +18,7 @@ public class UserDao {
 
             ResultSet queryResult = stm.executeQuery();
             if (queryResult.next()) {
-                return new User(
+                return new MLUser(
                         queryResult.getString("uid"),
                         queryResult.getString("pseudo"),
                         queryResult.getString("email"),
