@@ -51,6 +51,28 @@ public class MLUserDao {
         return null;
     }
 
+    public static MLUser TESTONLYgetAnyMLUser() {
+        DS base = DS.getInstance();
+        String sql = "select * from mluser limit 1";
+        Connection con = base.getCon();
+        try {
+            PreparedStatement stm = con.prepareStatement(sql);
+
+            ResultSet queryResult = stm.executeQuery();
+            if (queryResult.next()) {
+                return new MLUser(
+                        queryResult.getString("uid"),
+                        queryResult.getString("pseudo"),
+                        queryResult.getString("email"),
+                        queryResult.getString("password")
+                );
+            }
+        } catch (Exception e) {
+            System.out.println("Query failed: " + e.getMessage());
+        }
+        return null;
+    }
+
     public static void deleteMLUser(String uid) {
         DS base = DS.getInstance();
         String sql = "delete from mluser where uid = ?";

@@ -25,7 +25,7 @@ public class Auth {
     }
 
     private boolean isValid(MLUser credentials) {
-        // Implement validation logic
+        //TODO Implement validation logic
         return "admin".equals(credentials.uid()) && "password".equals(credentials.password());
     }
 

@@ -15,13 +15,10 @@ public class UserResource {
     @GET
     @Produces(MediaType.APPLICATION_JSON)
     public Response getUser(@PathParam("uid") String uid) {
-//        if (Auth.isAuthenticated(request)) {
-
         MLUser user = MLUserDao.getMLUser(uid);
         if (user != null) {
             return Response.ok().entity(user).build();
         }
-        return Response.status(Response.Status.NOT_FOUND).build();
-//        }
+        return Response.status(Response.Status.NO_CONTENT).build();
     }
 }
