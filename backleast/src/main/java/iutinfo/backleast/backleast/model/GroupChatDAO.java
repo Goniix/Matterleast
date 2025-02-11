@@ -5,6 +5,8 @@ import iutinfo.backleast.backleast.utils.DS;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 
 public class GroupChatDAO {
@@ -56,14 +58,14 @@ public class GroupChatDAO {
             stm.setString(1, gid);
 
             stm.executeUpdate();
-        } catch (Exception e) {
+        } catch (SQLException e) {
             System.out.println("Query failed: " + e.getMessage());
         }
     }
 
     public static void addMLUserToGroupChat(String gid, String uid) {
         DS base = DS.getInstance();
-        String sql = "insert into groupchat values (?, ?)";
+        String sql = "insert into groupchat values (?, ?)"; //TODO les users du group chat sont dans belongs to
 
         try(Connection con = base.getCon()) {
             PreparedStatement stm = con.prepareStatement(sql);
@@ -71,14 +73,14 @@ public class GroupChatDAO {
             stm.setString(2, uid);
 
             stm.executeUpdate();
-        } catch (Exception e) {
+        } catch (SQLException e) {
             System.out.println("Query failed: " + e.getMessage());
         }
     }
 
     public static void removeMLUserFromGroupChat(String gid, String uid) {
         DS base = DS.getInstance();
-        String sql = "delete from groupchat where gid = ? and uid = ?";
+        String sql = "delete from groupchat where gid = ? and uid = ?"; //TODO la colonne uid dans groupchat c'est juste le owner
 
         try(Connection con = base.getCon()) {
             PreparedStatement stm = con.prepareStatement(sql);
@@ -86,26 +88,26 @@ public class GroupChatDAO {
             stm.setString(2, uid);
 
             stm.executeUpdate();
-        } catch (Exception e) {
+        } catch (SQLException e) {
             System.out.println("Query failed: " + e.getMessage());
         }
     }
 
     public static List<MLUser> getAllGroupChatMLUsers(String gid) {
         DS base = DS.getInstance();
-        String sql = "select * from groupchat where gid = ?";
+        String sql = "select * from groupchat where gid = ?"; //TODO wtf c'est quoi ça
 
         try(Connection con = base.getCon()) {
             PreparedStatement stm = con.prepareStatement(sql);
             stm.setString(1, gid);
 
             ResultSet queryResult = stm.executeQuery();
-            List<MLUser> users = List.of();
+            List<MLUser> users = new ArrayList<>();
             while (queryResult.next()) {
                 users.add(MLUserDao.getMLUser(queryResult.getString("uid")));
             }
             return users;
-        } catch (Exception e) {
+        } catch (SQLException e) {
             System.out.println("Query failed: " + e.getMessage());
         }
         return null;
