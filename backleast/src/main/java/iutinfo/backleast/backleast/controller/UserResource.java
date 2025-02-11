@@ -1,7 +1,7 @@
 package iutinfo.backleast.backleast.controller;
 
-import iutinfo.backleast.backleast.model.User;
-import iutinfo.backleast.backleast.model.UserDao;
+import iutinfo.backleast.backleast.model.MLUser;
+import iutinfo.backleast.backleast.model.MLUserDao;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.PathParam;
@@ -17,11 +17,11 @@ public class UserResource {
     public Response getUser(@PathParam("uid") String uid) {
 //        if (Auth.isAuthenticated(request)) {
 
-        User user = UserDao.getUser(uid);
+        MLUser user = MLUserDao.getMLUser(uid);
         if (user != null) {
             return Response.ok().entity(user).build();
         }
-//        }
         return Response.status(Response.Status.NOT_FOUND).build();
+//        }
     }
 }
