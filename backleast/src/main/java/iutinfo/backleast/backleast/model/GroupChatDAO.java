@@ -1,0 +1,114 @@
+package iutinfo.backleast.backleast.model;
+
+import iutinfo.backleast.backleast.utils.DS;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.util.List;
+
+public class GroupChatDAO {
+
+    public static void addGroupChat(GroupChat groupChat) {
+        DS base = DS.getInstance();
+        String sql = "insert into groupchat values (?, ?, ?)";
+
+        try(Connection con = base.getCon()) {
+            PreparedStatement stm = con.prepareStatement(sql);
+            stm.setString(1, groupChat.gid());
+            stm.setString(2, groupChat.uid());
+            stm.setString(3, groupChat.name());
+
+            stm.executeUpdate();
+        } catch (Exception e) {
+            System.out.println("Query failed: " + e.getMessage());
+        }
+    }
+
+    public static GroupChat getGroupChat(String gid) {
+        DS base = DS.getInstance();
+        String sql = "select * from groupchat where gid = ?";
+
+        try(Connection con = base.getCon()) {
+            PreparedStatement stm = con.prepareStatement(sql);
+            stm.setString(1, gid);
+
+            ResultSet queryResult = stm.executeQuery();
+            if (queryResult.next()) {
+                return new GroupChat(
+                        queryResult.getString("gid"),
+                        queryResult.getString("uid"),
+                        queryResult.getString("name")
+                );
+            }
+        } catch (Exception e) {
+            System.out.println("Query failed: " + e.getMessage());
+        }
+        return null;
+    }
+
+    public static void deleteGroupChat(String gid) {
+        DS base = DS.getInstance();
+        String sql = "delete from groupchat where gid = ?";
+
+        try(Connection con = base.getCon()) {
+            PreparedStatement stm = con.prepareStatement(sql);
+            stm.setString(1, gid);
+
+            stm.executeUpdate();
+        } catch (Exception e) {
+            System.out.println("Query failed: " + e.getMessage());
+        }
+    }
+
+    public static void addMLUserToGroupChat(String gid, String uid) {
+        DS base = DS.getInstance();
+        String sql = "insert into groupchat values (?, ?)";
+
+        try(Connection con = base.getCon()) {
+            PreparedStatement stm = con.prepareStatement(sql);
+            stm.setString(1, gid);
+            stm.setString(2, uid);
+
+            stm.executeUpdate();
+        } catch (Exception e) {
+            System.out.println("Query failed: " + e.getMessage());
+        }
+    }
+
+    public static void removeMLUserFromGroupChat(String gid, String uid) {
+        DS base = DS.getInstance();
+        String sql = "delete from groupchat where gid = ? and uid = ?";
+
+        try(Connection con = base.getCon()) {
+            PreparedStatement stm = con.prepareStatement(sql);
+            stm.setString(1, gid);
+            stm.setString(2, uid);
+
+            stm.executeUpdate();
+        } catch (Exception e) {
+            System.out.println("Query failed: " + e.getMessage());
+        }
+    }
+
+    public static List<MLUser> getAllGroupChatMLUsers(String gid) {
+        DS base = DS.getInstance();
+        String sql = "select * from groupchat where gid = ?";
+
+        try(Connection con = base.getCon()) {
+            PreparedStatement stm = con.prepareStatement(sql);
+            stm.setString(1, gid);
+
+            ResultSet queryResult = stm.executeQuery();
+            List<MLUser> users = List.of();
+            while (queryResult.next()) {
+                users.add(MLUserDao.getMLUser(queryResult.getString("uid")));
+            }
+            return users;
+        } catch (Exception e) {
+            System.out.println("Query failed: " + e.getMessage());
+        }
+        return null;
+    }
+
+}
