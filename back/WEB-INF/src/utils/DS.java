@@ -1,6 +1,6 @@
 package iutinfo.backleast.backleast.utils;
 
-import org.json.JSONObject;
+//import org.json.JSONObject;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -50,13 +50,13 @@ public class DS implements AutoCloseable {
         return connect(url, login, password, sqlDriver);
     }
 
-    public boolean connect(JSONObject config){
-        String url = config.optString("url");
-        String login = config.optString("login");
-        String password = config.optString("password");
-        String sqlDriver = config.optString("driver");
-        return connect(url, login, password, sqlDriver);
-    }
+//    public boolean connect(JSONObject config){
+//        String url = config.optString("url");
+//        String login = config.optString("login");
+//        String password = config.optString("password");
+//        String sqlDriver = config.optString("driver");
+//        return connect(url, login, password, sqlDriver);
+//    }
 
     public boolean connect(String url, String login, String password, String driver) {
         try {

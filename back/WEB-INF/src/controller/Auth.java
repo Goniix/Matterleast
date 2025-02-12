@@ -12,8 +12,6 @@ import jakarta.ws.rs.core.Response;
 public class Auth {
 
     @POST
-    @Consumes(MediaType.APPLICATION_JSON)
-    @Produces(MediaType.APPLICATION_JSON)
     public Response login(User credentials) {
         if (isValid(credentials)) {
 //            String token = JwtUtils.generateToken(credentials.uid(), "user");
