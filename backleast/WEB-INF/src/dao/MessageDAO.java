@@ -1,7 +1,8 @@
-package iutinfo.backleast.backleast.dao;
+package dao;
 
-import iutinfo.backleast.backleast.pojo.Message;
-import iutinfo.backleast.backleast.utils.DS;
+
+import pojo.Message;
+import utils.DS;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;

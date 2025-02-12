@@ -1,4 +1,4 @@
-package iutinfo.backleast.backleast.pojo;
+package pojo;
 
 
 import java.util.Objects;

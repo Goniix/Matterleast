@@ -1,4 +1,4 @@
-package iutinfo.backleast.backleast.utils;
+package utils;
 
 //import org.json.JSONObject;
 

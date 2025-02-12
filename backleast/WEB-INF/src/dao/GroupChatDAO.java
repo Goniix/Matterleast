@@ -1,8 +1,8 @@
-package iutinfo.backleast.backleast.dao;
+package dao;
 
-import iutinfo.backleast.backleast.pojo.GroupChat;
-import iutinfo.backleast.backleast.pojo.User;
-import iutinfo.backleast.backleast.utils.DS;
+import pojo.GroupChat;
+import pojo.User;
+import utils.DS;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;

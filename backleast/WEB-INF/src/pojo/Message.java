@@ -1,4 +1,4 @@
-package iutinfo.backleast.backleast.pojo;
+package pojo;
 
 
 public record Message(String content, String mid,
