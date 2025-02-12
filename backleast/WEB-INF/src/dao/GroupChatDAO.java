@@ -106,7 +106,7 @@ public class GroupChatDAO {
             ResultSet queryResult = stm.executeQuery();
             List<User> users = new ArrayList<>();
             while (queryResult.next()) {
-                users.add(UserDao.getMLUser(queryResult.getString("uid")));
+                users.add(UserDao.findById(queryResult.getString("uid")));
             }
             return users;
         } catch (SQLException e) {

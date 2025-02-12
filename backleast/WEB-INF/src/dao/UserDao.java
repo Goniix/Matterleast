@@ -12,8 +12,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class UserDao {
+    private UserDao() {
+    }
 
-    public static void addMLUser(User user) throws SQLException {
+    public static void addUser(User user) throws SQLException {
         DS base = DS.getInstance();
         String sql = "insert into mluser values (?, ?, ?, ?)";
 
@@ -31,7 +33,7 @@ public class UserDao {
 
     }
 
-    public static User getMLUser(String uid) throws SQLException {
+    public static User findById(String uid) throws SQLException {
 
         DS base = DS.getInstance();
         String sql = "select * from mluser where uid = ?";
@@ -53,29 +55,7 @@ public class UserDao {
         return null;
     }
 
-    public static User TESTONLYgetAnyMLUser() {
-        DS base = DS.getInstance();
-        String sql = "select * from mluser limit 1";
-        Connection con = base.getCon();
-        try {
-            PreparedStatement stm = con.prepareStatement(sql);
-
-            ResultSet queryResult = stm.executeQuery();
-            if (queryResult.next()) {
-                return new User(
-                        queryResult.getString("uid"),
-                        queryResult.getString("pseudo"),
-                        queryResult.getString("email"),
-                        queryResult.getString("password")
-                );
-            }
-        } catch (Exception e) {
-            System.out.println("Query failed: " + e.getMessage());
-        }
-        return null;
-    }
-
-    public static void deleteMLUser(String uid) {
+    public static void deleteById(String uid) {
         DS base = DS.getInstance();
         String sql = "delete from mluser where uid = ?";
 
@@ -89,7 +69,7 @@ public class UserDao {
         }
     }
 
-    public static List<User> getAllMLUserFriends(String uid) {
+    public static List<User> findAll(String uid) {
         DS base = DS.getInstance();
         String sql = "select * from mluser where uid in (select uid2 from friend where uid1 = ?)";
         List<User> friends = new ArrayList<>();

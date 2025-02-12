@@ -1,34 +1,60 @@
 package controller;
 
+import dao.UserDao;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import jakarta.ws.rs.POST;
-import jakarta.ws.rs.core.Response;
+import jakarta.servlet.http.HttpSession;
 import pojo.User;
+import utils.Paths;
 
 import java.io.IOException;
+import java.sql.SQLException;
 
-@WebServlet("/auth")
+@WebServlet(Paths.AUTH)
 public class Auth extends HttpServlet {
+
+    public static final String SESSION_KEY = "login";
+
+    public static boolean checkSessionIsValid(HttpSession session) {
+        if (session == null) return false;
+        User login = (User) session.getAttribute(SESSION_KEY);
+        return login != null;
+    }
+
     @Override
-    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        resp.setContentType("application/json");
-//        if (isValid(credentials)) {
-////            String token = JwtUtils.generateToken(credentials.uid(), "user");
-//            String token = "TODO IMPLEMENT";
-//            return Response.ok(token).build();
-//        } else {
-//            return Response.status(Response.Status.UNAUTHORIZED).build();
-//        }
+    protected void service(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        HttpSession session = request.getSession(true);
+        if (!checkSessionIsValid(session)) {
+            User userFromParameters = validateParameters(request);
+            if (userFromParameters != null) {
+                session.setAttribute(SESSION_KEY, userFromParameters);
+                Paths.redirectTo(request,response,Paths.INDEX);
+            } else {
+                Paths.redirectTo(request,response,Paths.LOGIN);
+            }
+        }
+        Paths.redirectTo(request,response,Paths.INDEX);
     }
 
-    private boolean isValid(User credentials) {
-        //TODO Implement validation logic
-        return "admin".equals(credentials.uid()) && "password".equals(credentials.password());
+    private User validateParameters(HttpServletRequest request) {
+        String uid = request.getParameter("uid");
+        String password = request.getParameter("password");
+        try {
+            User fetchedUser = UserDao.findById(uid);
+            if (checkPassword(fetchedUser, password))
+                return fetchedUser;
+            else
+                return null;
+        } catch (SQLException e) {
+            return null;
+        }
     }
 
-
+    private boolean checkPassword(User credentials, String password) {
+        if (credentials == null) return false;
+        return credentials.password().equals(password);
+    }
 }
