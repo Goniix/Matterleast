@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?PowerDesigner signature="Workspace" version="15.1.0.2850"?>
+<!-- Veuillez ne pas modifier ce fichier -->
+
+<Workspace>
+	<Local Expanded="Yes">
+		<Model Expanded="Yes" ID="{3E3510A9-2D48-4C04-9EEE-F031C7449237}" Name="Matterleast" Type="{1E597170-9350-11D1-AB3C-0020AF71E433}" URL="Matterleast.mcd"/>
+		<Model Expanded="Yes" ID="{C8D02070-DD14-46F9-9E38-78C3018768E3}" Name="Matterleast" Type="{5F45F978-C4F3-4E35-A3FC-AF3318663A0F}" URL="Matterleast.mld"/>
+		<Model Expanded="Yes" ID="{78CE6703-B04D-48D5-B80E-5EC5515C9FA9}" Name="Matterleast" Type="{CDE44E21-9669-11D1-9914-006097355D9B}" URL="Matterleast.mpd"/>
+	</Local>
+	<BrowserModule Name="Référentiel"/>
+</Workspace>
