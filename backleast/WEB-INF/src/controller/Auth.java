@@ -16,7 +16,7 @@ public class Auth extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         resp.setContentType("application/json");
-//        if (isValid(wcredentials)) {
+//        if (isValid(credentials)) {
 ////            String token = JwtUtils.generateToken(credentials.uid(), "user");
 //            String token = "TODO IMPLEMENT";
 //            return Response.ok(token).build();
