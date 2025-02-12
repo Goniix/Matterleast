@@ -1,22 +1,28 @@
 package controller;
 
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import jakarta.ws.rs.POST;
-import jakarta.ws.rs.Path;
 import jakarta.ws.rs.core.Response;
 import pojo.User;
 
-@Path("/auth")
-public class Auth {
+import java.io.IOException;
 
-    @POST
-    public Response login(User credentials) {
-        if (isValid(credentials)) {
-//            String token = JwtUtils.generateToken(credentials.uid(), "user");
-            String token = "TODO IMPLEMENT";
-            return Response.ok(token).build();
-        } else {
-            return Response.status(Response.Status.UNAUTHORIZED).build();
-        }
+@WebServlet("/auth")
+public class Auth extends HttpServlet {
+    @Override
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        resp.setContentType("application/json");
+//        if (isValid(wcredentials)) {
+////            String token = JwtUtils.generateToken(credentials.uid(), "user");
+//            String token = "TODO IMPLEMENT";
+//            return Response.ok(token).build();
+//        } else {
+//            return Response.status(Response.Status.UNAUTHORIZED).build();
+//        }
     }
 
     private boolean isValid(User credentials) {
