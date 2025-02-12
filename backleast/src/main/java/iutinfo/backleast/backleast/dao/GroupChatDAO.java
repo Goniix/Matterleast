@@ -1,5 +1,7 @@
-package iutinfo.backleast.backleast.model;
+package iutinfo.backleast.backleast.dao;
 
+import iutinfo.backleast.backleast.pojo.GroupChat;
+import iutinfo.backleast.backleast.pojo.User;
 import iutinfo.backleast.backleast.utils.DS;
 
 import java.sql.Connection;
@@ -93,7 +95,7 @@ public class GroupChatDAO {
         }
     }
 
-    public static List<MLUser> getAllGroupChatMLUsers(String gid) {
+    public static List<User> getAllGroupChatMLUsers(String gid) {
         DS base = DS.getInstance();
         String sql = "select * from groupchat where gid = ?"; //TODO wtf c'est quoi ça
 
@@ -102,9 +104,9 @@ public class GroupChatDAO {
             stm.setString(1, gid);
 
             ResultSet queryResult = stm.executeQuery();
-            List<MLUser> users = new ArrayList<>();
+            List<User> users = new ArrayList<>();
             while (queryResult.next()) {
-                users.add(MLUserDao.getMLUser(queryResult.getString("uid")));
+                users.add(UserDao.getMLUser(queryResult.getString("uid")));
             }
             return users;
         } catch (SQLException e) {

@@ -1,5 +1,6 @@
-package iutinfo.backleast.backleast.model;
+package iutinfo.backleast.backleast.dao;
 
+import iutinfo.backleast.backleast.pojo.Message;
 import iutinfo.backleast.backleast.utils.DS;
 
 import java.sql.Connection;

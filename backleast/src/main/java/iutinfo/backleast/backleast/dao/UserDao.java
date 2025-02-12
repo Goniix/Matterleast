@@ -1,5 +1,6 @@
-package iutinfo.backleast.backleast.model;
+package iutinfo.backleast.backleast.dao;
 
+import iutinfo.backleast.backleast.pojo.User;
 import iutinfo.backleast.backleast.utils.DS;
 
 import java.sql.Connection;
@@ -9,9 +10,9 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-public class MLUserDao {
+public class UserDao {
 
-    public static void addMLUser(MLUser user) throws SQLException {
+    public static void addMLUser(User user) throws SQLException {
         DS base = DS.getInstance();
         String sql = "insert into mluser values (?, ?, ?, ?)";
 
@@ -29,7 +30,7 @@ public class MLUserDao {
 
     }
 
-    public static MLUser getMLUser(String uid) throws SQLException {
+    public static User getMLUser(String uid) throws SQLException {
 
         DS base = DS.getInstance();
         String sql = "select * from mluser where uid = ?";
@@ -40,7 +41,7 @@ public class MLUserDao {
 
         ResultSet queryResult = stm.executeQuery();
         if (queryResult.next()) {
-            return new MLUser(
+            return new User(
                     queryResult.getString("uid"),
                     queryResult.getString("pseudo"),
                     queryResult.getString("email"),
@@ -51,7 +52,7 @@ public class MLUserDao {
         return null;
     }
 
-    public static MLUser TESTONLYgetAnyMLUser() {
+    public static User TESTONLYgetAnyMLUser() {
         DS base = DS.getInstance();
         String sql = "select * from mluser limit 1";
         Connection con = base.getCon();
@@ -60,7 +61,7 @@ public class MLUserDao {
 
             ResultSet queryResult = stm.executeQuery();
             if (queryResult.next()) {
-                return new MLUser(
+                return new User(
                         queryResult.getString("uid"),
                         queryResult.getString("pseudo"),
                         queryResult.getString("email"),
@@ -87,10 +88,10 @@ public class MLUserDao {
         }
     }
 
-    public static List<MLUser> getAllMLUserFriends(String uid) {
+    public static List<User> getAllMLUserFriends(String uid) {
         DS base = DS.getInstance();
         String sql = "select * from mluser where uid in (select uid2 from friend where uid1 = ?)";
-        List<MLUser> friends = new ArrayList<>();
+        List<User> friends = new ArrayList<>();
 
         try (Connection con = base.getCon()) {
             PreparedStatement stm = con.prepareStatement(sql);
@@ -98,7 +99,7 @@ public class MLUserDao {
 
             ResultSet queryResult = stm.executeQuery();
             while (queryResult.next()) {
-                friends.add(new MLUser(
+                friends.add(new User(
                         queryResult.getString("uid"),
                         queryResult.getString("pseudo"),
                         queryResult.getString("email"),
@@ -113,7 +114,7 @@ public class MLUserDao {
 
     public static void addFriend(String uid1, String uid2) {
         DS base = DS.getInstance();
-        String sql = "insert into friend values (?, ?)";
+        String sql = "insert into friends values (?, ?)";
 
         try (Connection con = base.getCon()) {
             PreparedStatement stm = con.prepareStatement(sql);
@@ -128,7 +129,7 @@ public class MLUserDao {
 
     public static void unFriend(String uid1, String uid2) {
         DS base = DS.getInstance();
-        String sql = "delete from friend where uid1 = ? and uid2 = ?";
+        String sql = "delete from friends where uid1 = ? and uid2 = ?";
 
         try (Connection con = base.getCon()) {
             PreparedStatement stm = con.prepareStatement(sql);
