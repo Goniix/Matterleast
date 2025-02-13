@@ -16,7 +16,7 @@ public class UserDao {
     }
 
     public static boolean addUser(User user) {
-        String sql = "insert into mluser values (?, ?, ?, ?)";
+        String sql = "INSERT INTO mluser VALUES (?, ?, ?, ?)";
         try (Connection con = DS.getConnection()) {
             if (con == null)
                 throw new DS.InvalidConnectionException();
@@ -33,12 +33,11 @@ public class UserDao {
             return false;
         }
 
-
     }
 
     public static User findById(String uid) throws SQLException {
 
-        String sql = "select * from mluser where uid = ?";
+        String sql = "SELECT * FROM mluser WHERE uid = ?";
 
         try (Connection con = DS.getConnection()) {
             if (con == null)
@@ -48,7 +47,7 @@ public class UserDao {
 
             ResultSet queryResult = stm.executeQuery();
             if (queryResult.next()) {
-                return new User(queryResult.getString("uid"), queryResult.getString("pseudo"), queryResult.getString("email"), queryResult.getString("password"));
+                return new User(queryResult);
             }
         } catch (Exception e) {
             System.out.println(e.getMessage());
@@ -58,7 +57,7 @@ public class UserDao {
     }
 
     public static void deleteById(String uid) {
-        String sql = "delete from mluser where uid = ?";
+        String sql = "delete FROM mluser WHERE uid = ?";
 
         try (Connection con = DS.getConnection()) {
             if (con == null)
@@ -74,7 +73,7 @@ public class UserDao {
     }
 
     public static List<User> findAll(String uid) {
-        String sql = "select * from mluser where uid in (select uid2 from friend where uid1 = ?)";
+        String sql = "SELECT * FROM mluser WHERE uid in (SELECT uid2 FROM friend WHERE uid1 = ?)";
         List<User> friends = new ArrayList<>();
 
         try (Connection con = DS.getConnection()) {
@@ -110,7 +109,7 @@ public class UserDao {
     }
 
     public static void unFriend(String uid1, String uid2) {
-        String sql = "delete from friends where uid1 = ? and uid2 = ?";
+        String sql = "delete FROM friends WHERE uid1 = ? and uid2 = ?";
 
         try (Connection con = DS.getConnection()) {
             if (con == null)
