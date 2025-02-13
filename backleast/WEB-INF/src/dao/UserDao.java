@@ -57,7 +57,7 @@ public class UserDao {
     }
 
     public static void deleteById(String uid) {
-        String sql = "delete FROM mluser WHERE uid = ?";
+        String sql = "DELETE FROM mluser WHERE uid = ?";
 
         try (Connection con = DS.getConnection()) {
             if (con == null)
@@ -93,7 +93,7 @@ public class UserDao {
     }
 
     public static void addFriend(String uid, String friend_uid) {
-        String sql = "insert into friend_with values (?, ?)";
+        String sql = "INSERT INTO friend_with VALUES (?, ?)";
 
         try (Connection con = DS.getConnection()) {
             if (con == null)
@@ -109,7 +109,7 @@ public class UserDao {
     }
 
     public static void unFriend(String uid, String friend_uid) {
-        String sql = "delete FROM friend_with WHERE uid = ? and friend_uid = ?";
+        String sql = "DELETE FROM friend_with WHERE uid = ? AND friend_uid = ?";
 
         try (Connection con = DS.getConnection()) {
             if (con == null)
