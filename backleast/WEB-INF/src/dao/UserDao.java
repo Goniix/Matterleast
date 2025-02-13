@@ -73,8 +73,8 @@ public class UserDao {
     }
 
     public static List<User> findAll(String uid) {
-        String sql = "SELECT * FROM mluser WHERE uid in (SELECT uid2 FROM friend WHERE uid1 = ?)";
-        List<User> friends = new ArrayList<>();
+        String sql = "SELECT * FROM mluser WHERE mluser.uid in (SELECT friend_uid FROM friend_with WHERE friend_with.uid = ?)";
+        List<User> friend_with = new ArrayList<>();
 
         try (Connection con = DS.getConnection()) {
             if (con == null)
@@ -84,23 +84,23 @@ public class UserDao {
 
             ResultSet queryResult = stm.executeQuery();
             while (queryResult.next()) {
-                friends.add(new User(queryResult));
+                friend_with.add(new User(queryResult));
             }
         } catch (Exception e) {
             System.out.println("Query failed: " + e.getMessage());
         }
-        return friends;
+        return friend_with;
     }
 
-    public static void addFriend(String uid1, String uid2) {
-        String sql = "insert into friends values (?, ?)";
+    public static void addFriend(String uid, String friend_uid) {
+        String sql = "insert into friend_with values (?, ?)";
 
         try (Connection con = DS.getConnection()) {
             if (con == null)
                 throw new DS.InvalidConnectionException();
             PreparedStatement stm = con.prepareStatement(sql);
-            stm.setString(1, uid1);
-            stm.setString(2, uid2);
+            stm.setString(1, uid);
+            stm.setString(2, friend_uid);
 
             stm.executeUpdate();
         } catch (Exception e) {
@@ -108,15 +108,15 @@ public class UserDao {
         }
     }
 
-    public static void unFriend(String uid1, String uid2) {
-        String sql = "delete FROM friends WHERE uid1 = ? and uid2 = ?";
+    public static void unFriend(String uid, String friend_uid) {
+        String sql = "delete FROM friend_with WHERE uid = ? and friend_uid = ?";
 
         try (Connection con = DS.getConnection()) {
             if (con == null)
                 throw new DS.InvalidConnectionException();
             PreparedStatement stm = con.prepareStatement(sql);
-            stm.setString(1, uid1);
-            stm.setString(2, uid2);
+            stm.setString(1, uid);
+            stm.setString(2, friend_uid);
 
             stm.executeUpdate();
         } catch (Exception e) {
