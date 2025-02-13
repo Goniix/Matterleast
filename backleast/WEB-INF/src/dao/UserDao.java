@@ -15,51 +15,58 @@ public class UserDao {
     private UserDao() {
     }
 
-    public static void addUser(User user) throws SQLException {
-        DS base = DS.getInstance();
+    public static boolean addUser(User user) {
         String sql = "insert into mluser values (?, ?, ?, ?)";
+        try(Connection con = DS.getConnection()) {
+            if(con == null) throw new DS.InvalidConnectionException();
+            PreparedStatement stm = con.prepareStatement(sql);
+            stm.setString(1, user.uid());
+            stm.setString(2, user.pseudo());
+            stm.setString(3, user.email());
+            stm.setString(4, user.password());
 
-        Connection con = base.getCon();
+            stm.executeUpdate();
+            return true;
+        } catch (Exception e){
+            System.out.println(e.getMessage());
+            return false;
+        }
 
-        PreparedStatement stm = con.prepareStatement(sql);
-        stm.setString(1, user.uid());
-        stm.setString(2, user.pseudo());
-        stm.setString(3, user.email());
-        stm.setString(4, user.password());
 
-        stm.executeUpdate();
-
-        base.close();
 
     }
 
     public static User findById(String uid) throws SQLException {
 
-        DS base = DS.getInstance();
         String sql = "select * from mluser where uid = ?";
 
-        Connection con = base.getCon();
-        PreparedStatement stm = con.prepareStatement(sql);
-        stm.setString(1, uid);
+        try(Connection con = DS.getConnection()) {
+            if(con == null) throw new DS.InvalidConnectionException();
+            PreparedStatement stm = con.prepareStatement(sql);
+            stm.setString(1, uid);
 
-        ResultSet queryResult = stm.executeQuery();
-        if (queryResult.next()) {
-            return new User(
-                    queryResult.getString("uid"),
-                    queryResult.getString("pseudo"),
-                    queryResult.getString("email"),
-                    queryResult.getString("password")
-            );
+            ResultSet queryResult = stm.executeQuery();
+            if (queryResult.next()) {
+                return new User(
+                        queryResult.getString("uid"),
+                        queryResult.getString("pseudo"),
+                        queryResult.getString("email"),
+                        queryResult.getString("password")
+                );
+            }
+        }
+        catch(Exception e){
+            System.out.println(e.getMessage());
         }
 
         return null;
     }
 
     public static void deleteById(String uid) {
-        DS base = DS.getInstance();
         String sql = "delete from mluser where uid = ?";
 
-        try (Connection con = base.getCon()) {
+        try (Connection con = DS.getConnection()) {
+            if(con == null) throw new DS.InvalidConnectionException();
             PreparedStatement stm = con.prepareStatement(sql);
             stm.setString(1, uid);
 
@@ -70,11 +77,11 @@ public class UserDao {
     }
 
     public static List<User> findAll(String uid) {
-        DS base = DS.getInstance();
         String sql = "select * from mluser where uid in (select uid2 from friend where uid1 = ?)";
         List<User> friends = new ArrayList<>();
 
-        try (Connection con = base.getCon()) {
+        try (Connection con = DS.getConnection()) {
+            if(con == null) throw new DS.InvalidConnectionException();
             PreparedStatement stm = con.prepareStatement(sql);
             stm.setString(1, uid);
 
@@ -94,10 +101,10 @@ public class UserDao {
     }
 
     public static void addFriend(String uid1, String uid2) {
-        DS base = DS.getInstance();
         String sql = "insert into friends values (?, ?)";
 
-        try (Connection con = base.getCon()) {
+        try (Connection con = DS.getConnection()) {
+            if(con == null) throw new DS.InvalidConnectionException();
             PreparedStatement stm = con.prepareStatement(sql);
             stm.setString(1, uid1);
             stm.setString(2, uid2);
@@ -109,10 +116,10 @@ public class UserDao {
     }
 
     public static void unFriend(String uid1, String uid2) {
-        DS base = DS.getInstance();
         String sql = "delete from friends where uid1 = ? and uid2 = ?";
 
-        try (Connection con = base.getCon()) {
+        try (Connection con = DS.getConnection()) {
+            if(con == null) throw new DS.InvalidConnectionException();
             PreparedStatement stm = con.prepareStatement(sql);
             stm.setString(1, uid1);
             stm.setString(2, uid2);

@@ -77,7 +77,7 @@ public class DS {
             return null;
         }
     }
-    class InvalidConnectionException extends Exception {
+    public static class InvalidConnectionException extends Exception {
 
     }
 }
