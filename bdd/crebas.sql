@@ -4,15 +4,15 @@
 /*==============================================================*/
 
 
-drop table FRIEND_WITH;
+drop table if exists FRIEND_WITH cascade;
 
-drop table GROUPCHAT;
+drop table if exists GROUPCHAT cascade;
 
-drop table MEMBER_OF;
+drop table if exists MEMBER_OF cascade;
 
-drop table MESSAGE;
+drop table if exists MESSAGE cascade;
 
-drop table MLUSER;
+drop table if exists MLUSER cascade;
 
 /*==============================================================*/
 /* Table : FRIEND_WITH                                          */
@@ -68,35 +68,35 @@ create table MLUSER (
 alter table FRIEND_WITH
    add constraint FK_FRIEND_W_FRIEND_MLUSER foreign key (FRIEND_UID)
       references MLUSER (UID)
-      on delete restrict on update restrict;
+      on delete cascade on update cascade;
 
 alter table FRIEND_WITH
    add constraint FK_FRIEND_W_MLUSER_MLUSER foreign key (UID)
       references MLUSER (UID)
-      on delete restrict on update restrict;
+      on delete cascade on update cascade;
 
 alter table GROUPCHAT
    add constraint FK_GROUPCHA_OWNER_OF_MLUSER foreign key (OWNER_UID)
       references MLUSER (UID)
-      on delete restrict on update restrict;
+      on delete cascade on update cascade;
 
 alter table MEMBER_OF
    add constraint FK_MEMBER_O_MEMBER_OF_GROUPCHA foreign key (GID)
       references GROUPCHAT (GID)
-      on delete restrict on update restrict;
+      on delete cascade on update cascade;
 
 alter table MEMBER_OF
    add constraint FK_MEMBER_O_MEMBER_OF_MLUSER foreign key (UID)
       references MLUSER (UID)
-      on delete restrict on update restrict;
+      on delete cascade on update cascade;
 
 alter table MESSAGE
    add constraint FK_MESSAGE_AUTHOR_OF_MLUSER foreign key (AUTHOR_UID)
       references MLUSER (UID)
-      on delete restrict on update restrict;
+      on delete cascade on update cascade;
 
 alter table MESSAGE
    add constraint FK_MESSAGE_SENT_IN_GROUPCHA foreign key (SENT_IN_GID)
       references GROUPCHAT (GID)
-      on delete restrict on update restrict;
+      on delete cascade on update cascade;
 

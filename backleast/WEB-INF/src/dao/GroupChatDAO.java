@@ -7,15 +7,14 @@ import utils.DS;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
 public class GroupChatDAO {
 
     public static void addGroupChat(GroupChat groupChat) {
-        
-        String sql = "insert into groupchat values (?, ?, ?)";
+
+        String sql = "INSERT INTO groupchat VALUES (?, ?, ?)";
 
         try(Connection con = DS.getConnection()) {
             if(con == null) throw new DS.InvalidConnectionException();
@@ -31,8 +30,8 @@ public class GroupChatDAO {
     }
 
     public static GroupChat getGroupChat(String gid) {
-        
-        String sql = "select * from groupchat where gid = ?";
+
+        String sql = "SELECT * FROM groupchat WHERE gid = ?";
 
         try(Connection con = DS.getConnection()) {
             if(con == null) throw new DS.InvalidConnectionException();
@@ -54,8 +53,8 @@ public class GroupChatDAO {
     }
 
     public static void deleteGroupChat(String gid) {
-        
-        String sql = "delete from groupchat where gid = ?";
+
+        String sql = "DELETE FROM groupchat WHERE gid = ?";
 
         try(Connection con = DS.getConnection()) {
             if(con == null) throw new DS.InvalidConnectionException();
@@ -68,15 +67,15 @@ public class GroupChatDAO {
         }
     }
 
-    public static void addMLUserToGroupChat(String gid, String uid) {
-        
-        String sql = "insert into groupchat values (?, ?)"; //TODO les users du group chat sont dans belongs to
+    public static void addMLUserToGroupChat(String uid, String gid) {
+
+        String sql = "INSERT INTO member_of VALUES (?, ?)";
 
         try(Connection con = DS.getConnection()) {
             if(con == null) throw new DS.InvalidConnectionException();
             PreparedStatement stm = con.prepareStatement(sql);
-            stm.setString(1, gid);
-            stm.setString(2, uid);
+            stm.setString(1, uid);
+            stm.setString(2, gid);
 
             stm.executeUpdate();
         } catch (Exception e) {
@@ -84,15 +83,15 @@ public class GroupChatDAO {
         }
     }
 
-    public static void removeMLUserFromGroupChat(String gid, String uid) {
-        
-        String sql = "delete from groupchat where gid = ? and uid = ?"; //TODO la colonne uid dans groupchat c'est juste le owner
+    public static void removeMLUserFROMGroupChat(String uid, String gid) {
+
+        String sql = "DELETE FROM member_of WHERE uid = ? and gid = ?";
 
         try(Connection con = DS.getConnection()) {
             if(con == null) throw new DS.InvalidConnectionException();
             PreparedStatement stm = con.prepareStatement(sql);
-            stm.setString(1, gid);
-            stm.setString(2, uid);
+            stm.setString(1, uid);
+            stm.setString(2, gid);
 
             stm.executeUpdate();
         } catch (Exception e) {
@@ -101,8 +100,8 @@ public class GroupChatDAO {
     }
 
     public static List<User> getAllGroupChatMLUsers(String gid) {
-        
-        String sql = "select * from groupchat where gid = ?"; //TODO wtf c'est quoi ça
+
+        String sql = "SELECT * FROM member_of WHERE gid = ?";
 
         try(Connection con = DS.getConnection()) {
             if(con == null) throw new DS.InvalidConnectionException();
