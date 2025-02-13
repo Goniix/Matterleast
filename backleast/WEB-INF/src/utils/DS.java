@@ -23,7 +23,7 @@ public class DS {
 //        }
 //    }
 
-    /** Imports Properties from ressources folder (does not load to DS, must is further loaded with connect(Properties))
+    /** Loads Properties from ressources folder
      * @param ressourcePath Path to the ressource from src/main/resources
      * @return Properties imported from the ressource file
      * @throws IOException If file is not found
@@ -72,6 +72,11 @@ public class DS {
 //        return instance;
 //    }
 //
+
+    /** Connects to database using the config found in {@link DS#DEFAULT_CONFIG}
+     * @return Connection to database
+     * @throws SQLException Invalid config
+     */
     public static Connection getConnection() throws SQLException {
         try {
             return getConnection(loadConfig(DEFAULT_CONFIG));
@@ -80,6 +85,13 @@ public class DS {
             return null;
         }
     }
+
+
+    /** Connects to database using the config found in param
+     * @param config the config that will be used
+     * @return Connection to database
+     * @throws SQLException Invalid config
+     */
     public static Connection getConnection(Properties config) throws SQLException {
         String url = config.getProperty("url");
         String login = config.getProperty("login");
@@ -88,6 +100,14 @@ public class DS {
         return getConnection(url, login, password, sqlDriver);
     }
 
+    /** Connects to database using the config found in parameters
+     * @param url database url (ex:{@code postgresql://localhost:5432/matterBase})
+     * @param login database user login
+     * @param password database user password
+     * @param sqlDriver database driver artifact (ex:{@code org.postgresql.Driver})
+     * @return Connection to database
+     * @throws SQLException Invalid parameters
+     */
     public static Connection getConnection(String url, String login, String password, String sqlDriver) throws SQLException {
         Connection con;
         try {
