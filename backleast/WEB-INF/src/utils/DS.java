@@ -1,7 +1,5 @@
 package utils;
 
-//import org.json.JSONObject;
-
 import java.io.IOException;
 import java.io.InputStream;
 import java.sql.Connection;
@@ -10,25 +8,24 @@ import java.sql.SQLException;
 import java.util.Properties;
 
 public class DS {
-    public static final String DEFAULT_CONFIG = "config/maisonConfig.postgres.prop";
+    public static final String DEFAULT_CONFIG = "../config/psql_config.properties";
 
     /** Loads config from file to a Properties object
-     * @param ressourcePath Path to the ressource
+     * @param configPath Path to the config from ../config
      * @return Properties imported from the ressource file
      * @throws IOException If file is not found
      */
-    public static Properties loadConfig(String ressourcePath) throws IOException {
+    public static Properties loadConfig(String configPath) throws IOException {
         Properties props = new Properties();
         try (InputStream input = DS.class.getClassLoader()
-                .getResourceAsStream(ressourcePath)) {
+                .getResourceAsStream(configPath)) {
             if (input == null) {
-                throw new IOException("File not found: config/config.prop");
+                throw new IOException("File not found: " + configPath);
             }
             props.load(input);  // Load properties file
         }
         return props;
     }
-
 
     /** Connects to database using the config found in {@link DS#DEFAULT_CONFIG}
      * @return Connection to database
@@ -42,7 +39,6 @@ public class DS {
             return null;
         }
     }
-
 
     /** Connects to database using the config found in param
      * @param config the config that will be used
