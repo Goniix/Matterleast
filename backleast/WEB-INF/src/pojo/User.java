@@ -1,18 +1,58 @@
 package pojo;
 
 
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.Objects;
 
-public record User(String uid, String pseudo,
-                   String email, String password) {
+public class User {
+    private final String uid;
+    private final String pseudo;
+    private final String email;
+    private final String password;
+
+    /** Builds a new user using current ResultSet line
+     * @param set Supplied set
+     * @throws SQLException Invalid Set
+     */
+    public User(ResultSet set) throws SQLException {
+        this(set.getString("uid"),
+                set.getString("pseudo"),
+                set.getString("email"),
+                set.getString("password"));
+    }
+
+    public User(String uid, String pseudo, String email, String password) {
+        this.uid = uid;
+        this.pseudo = pseudo;
+        this.email = email;
+        this.password = password;
+    }
+
+    public String uid() {
+        return uid;
+    }
+
+    public String pseudo() {
+        return pseudo;
+    }
+
+    public String email() {
+        return email;
+    }
+
+    public String password() {
+        return password;
+    }
+
     @Override
     public boolean equals(Object o) {
-        if (!(o instanceof User(String uid1, String pseudo1, String email1, String password1))) return false;
-        return Objects.equals(uid(), uid1) && Objects.equals(email(), email1) && Objects.equals(pseudo(), pseudo1) && Objects.equals(password(), password1);
+        if (!(o instanceof User user)) return false;
+        return Objects.equals(uid, user.uid) && Objects.equals(pseudo, user.pseudo) && Objects.equals(email, user.email) && Objects.equals(password, user.password);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(uid(), pseudo(), email(), password());
+        return Objects.hash(uid, pseudo, email, password);
     }
 }
