@@ -8,7 +8,7 @@ import java.sql.SQLException;
 import java.util.Properties;
 
 public class DS {
-    public static final String DEFAULT_CONFIG = "../config/psql_config.properties";
+    public static final String DEFAULT_CONFIG = "../config/config.postgres.prop";
 
     /** Loads config from file to a Properties object
      * @param configPath Path to the config from ../config

@@ -19,24 +19,26 @@ public class Auth extends HttpServlet {
     public static final String SESSION_KEY = "login";
 
     public static boolean checkSessionIsValid(HttpSession session) {
-        if (session == null) return false;
+        if (session == null)
+            return false;
         User login = (User) session.getAttribute(SESSION_KEY);
         return login != null;
     }
 
     @Override
-    protected void service(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         HttpSession session = request.getSession(true);
         if (!checkSessionIsValid(session)) {
             User userFromParameters = validateParameters(request);
             if (userFromParameters != null) {
                 session.setAttribute(SESSION_KEY, userFromParameters);
-                Paths.redirectTo(request,response,Paths.INDEX);
-            } else {
-                Paths.redirectTo(request,response,Paths.LOGIN);
+                Paths.redirectTo(request, response, Paths.INDEX);
+            }
+            else {
+                Paths.redirectTo(request, response, Paths.LOGIN);
             }
         }
-        Paths.redirectTo(request,response,Paths.INDEX);
+        Paths.redirectTo(request, response, Paths.INDEX);
     }
 
     private User validateParameters(HttpServletRequest request) {
@@ -54,7 +56,8 @@ public class Auth extends HttpServlet {
     }
 
     private boolean checkPassword(User credentials, String password) {
-        if (credentials == null) return false;
+        if (credentials == null)
+            return false;
         return credentials.password().equals(password);
     }
 }

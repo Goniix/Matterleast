@@ -48,7 +48,7 @@ public class UserDao {
 
             ResultSet queryResult = stm.executeQuery();
             if (queryResult.next()) {
-                return new User(queryResult.getString("uid"), queryResult.getString("pseudo"), queryResult.getString("email"), queryResult.getString("password"));
+                return new User(queryResult);
             }
         } catch (Exception e) {
             System.out.println(e.getMessage());
