@@ -12,19 +12,8 @@ import java.util.Properties;
 public class DS {
     public static final String DEFAULT_CONFIG = "config/maisonConfig.postgres.prop";
 
-//    private DS() {
-//        System.out.println("DS: loading DEFAULT_CONFIG...");
-//        try{
-//            Properties config = loadConfig(DEFAULT_CONFIG);
-//            connect(config);
-//        }
-//        catch(IOException e){
-//            System.out.println("DS: invalid default config: " + e.getMessage());
-//        }
-//    }
-
-    /** Loads Properties from ressources folder
-     * @param ressourcePath Path to the ressource from src/main/resources
+    /** Loads config from file to a Properties object
+     * @param ressourcePath Path to the ressource
      * @return Properties imported from the ressource file
      * @throws IOException If file is not found
      */
@@ -40,38 +29,6 @@ public class DS {
         return props;
     }
 
-//    public boolean connect(Properties config) {
-//        String url = config.getProperty("url");
-//        String login = config.getProperty("login");
-//        String password = config.getProperty("password");
-//        String sqlDriver = config.getProperty("driver");
-//        return connect(url, login, password, sqlDriver);
-//    }
-
-
-//    public boolean connect(String url, String login, String password, String driver) {
-//        try {
-//            Class.forName(driver);
-//            this.con = DriverManager.getConnection(url, login, password);
-//            System.out.println("DS: Connected to database!");
-//            return true;
-//        } catch (Exception e) {
-//            System.out.println("DS: could not connect: " + e.getMessage());
-//            return false;
-//        }
-//    }
-
-//    public static DS getInstance() {
-//        try {
-//            if (instance == null || instance.con == null || instance.con.isClosed()) {
-//                instance = new DS();
-//            }
-//        } catch (SQLException e) {
-//            throw new RuntimeException(e);
-//        }
-//        return instance;
-//    }
-//
 
     /** Connects to database using the config found in {@link DS#DEFAULT_CONFIG}
      * @return Connection to database
@@ -119,5 +76,8 @@ public class DS {
             System.out.println("DS: could not find driver: " + e.getMessage());
             return null;
         }
+    }
+    class InvalidConnectionException extends Exception {
+
     }
 }
