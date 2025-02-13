@@ -1,14 +1,14 @@
 -- Sélectionner tous les messages d'un groupe
 SELECT *
 FROM MESSAGE
-WHERE GID = 1
+WHERE sent_in_gid = 1
 ORDER BY DATE DESC;
 
 -- Envoyer un message dans un groupe
 INSERT INTO MESSAGE (
-    UID, GID, DATE, CONTENT
+    author_uid, sent_in_gid, DATE, CONTENT
 ) VALUES (
-    1, 1, '2020-01-01 00:00:00', 'Hello world!'
+    1, 1, '2222-02-22 22:22:22', 'Hello world!'
 );
 
 -- Supprimer un message
@@ -17,22 +17,22 @@ WHERE MID = 1;
 
 -- Sélectionner tous les groupes d'un utilisateur
 SELECT GID
-FROM BELONGS_TO
+FROM member_of
 WHERE UID = 1;
 
 -- Sélectionner tous les amis d'un utilisateur
-SELECT UID2
-FROM FRIENDS
-WHERE UID1 = 1;
+SELECT friend_uid
+FROM friend_with
+WHERE uid = 1;
 
 -- Ajouter un ami
-INSERT INTO FRIENDS (
-    UID1, UID2
+INSERT INTO friend_with (
+    uid, friend_uid
 ) VALUES (
     1, 2
 );
 
 -- Supprimer un ami
-DELETE FROM FRIENDS
-WHERE UID1 = 1 AND UID2 = 2;
+DELETE FROM friend_with
+WHERE uid = 1 AND friend_uid = 2;
 
