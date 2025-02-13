@@ -1,6 +1,7 @@
 package controller;
 
 import dao.UserDao;
+import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -8,9 +9,12 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import pojo.User;
+import utils.DS;
 import utils.Paths;
 
 import java.io.IOException;
+import java.io.PrintWriter;
+import java.sql.Connection;
 import java.sql.SQLException;
 
 @WebServlet(Paths.AUTH)
@@ -23,6 +27,21 @@ public class Auth extends HttpServlet {
             return false;
         User login = (User) session.getAttribute(SESSION_KEY);
         return login != null;
+    }
+
+    @Override
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        resp.setContentType("text/html");
+        PrintWriter out = resp.getWriter();
+//        RequestDispatcher rd = req.getRequestDispatcher("index.jsp");
+//        rd.forward(req, resp);
+        try {
+            Connection con = DS.getConnection();
+        } catch (SQLException e) {
+            System.out.println(e.getMessage());
+        }
+
+        out.println("TEST");
     }
 
     @Override

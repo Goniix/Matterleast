@@ -6,9 +6,10 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.util.Properties;
+import com.jcraft.jsch.*;
 
 public class DS {
-    public static final String DEFAULT_CONFIG = "backleast/WEB-INF/config/config.postgres.properties";
+    public static final String DEFAULT_CONFIG = "config.postgres.properties";
 
     /** Loads config from file to a Properties object
      * @param configPath Path to the config from ../config
