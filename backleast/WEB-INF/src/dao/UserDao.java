@@ -68,6 +68,7 @@ public class UserDao {
         try (Connection con = DS.getConnection()) {
             if(con == null) throw new DS.InvalidConnectionException();
             PreparedStatement stm = con.prepareStatement(sql);
+
             stm.setString(1, uid);
 
             stm.executeUpdate();

@@ -13,10 +13,10 @@ import java.util.List;
 public class MessageDAO {
 
     public static void addMessage(Message message) {
-        DS base = DS.getInstance();
         String sql = "insert into message values (?, ?, ?, ?, ?)";
 
-        try(Connection con = base.getCon()) {
+        try(Connection con = DS.getConnection()) {
+            if(con == null) throw new DS.InvalidConnectionException();
             PreparedStatement stm = con.prepareStatement(sql);
             stm.setString(1, message.content());
             stm.setString(2, message.mid());
@@ -31,11 +31,10 @@ public class MessageDAO {
     }
 
     public static Message getMessage(String mid) {
-
-        DS base = DS.getInstance();
         String sql = "select * from message where mid = ?";
 
-        try(Connection con = base.getCon()) {
+        try(Connection con = DS.getConnection()) {
+            if(con == null) throw new DS.InvalidConnectionException();
             PreparedStatement stm = con.prepareStatement(sql);
             stm.setString(1, mid);
 
@@ -56,10 +55,10 @@ public class MessageDAO {
     }
 
     public static void removeMessageContent(String mid) {
-        DS base = DS.getInstance();
         String sql = "update message set content = '<deleted message>' where mid = ?";
 
-        try(Connection con = base.getCon()) {
+        try(Connection con = DS.getConnection()) {
+            if(con == null) throw new DS.InvalidConnectionException();
             PreparedStatement stm = con.prepareStatement(sql);
             stm.setString(1, mid);
 
@@ -70,11 +69,11 @@ public class MessageDAO {
     }
 
     public static List<Message> getAllMLUserMessages(String uid) {
-        DS base = DS.getInstance();
         String sql = "select * from message where uid = ?";
         List<Message> messages = new ArrayList<>();
 
-        try(Connection con = base.getCon()) {
+        try(Connection con = DS.getConnection()) {
+            if(con == null) throw new DS.InvalidConnectionException();
             PreparedStatement stm = con.prepareStatement(sql);
             stm.setString(1, uid);
             ResultSet queryResult = stm.executeQuery();
@@ -94,11 +93,11 @@ public class MessageDAO {
     }
 
     public static List<Message> getAllGroupChatMessages(String gid) {
-        DS base = DS.getInstance();
         String sql = "select * from message where gid = ?";
         List<Message> messages = new ArrayList<>();
 
-        try(Connection con = base.getCon()) {
+        try(Connection con = DS.getConnection()) {
+            if(con == null) throw new DS.InvalidConnectionException();
             PreparedStatement stm = con.prepareStatement(sql);
             stm.setString(1, gid);
             ResultSet queryResult = stm.executeQuery();
@@ -118,10 +117,10 @@ public class MessageDAO {
     }
 
     public static void deleteMessage(String mid) {
-        DS base = DS.getInstance();
         String sql = "delete from message where mid = ?";
 
-        try(Connection con = base.getCon()) {
+        try(Connection con = DS.getConnection()) {
+            if(con == null) throw new DS.InvalidConnectionException();
             PreparedStatement stm = con.prepareStatement(sql);
             stm.setString(1, mid);
 
