@@ -1,11 +1,10 @@
 package dao;
 
 
+import org.intellij.lang.annotations.Language;
 import pojo.Message;
-import utils.DS;
+import utils.Connector;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.ArrayList;
 import java.util.List;
@@ -13,32 +12,31 @@ import java.util.List;
 public class MessageDAO {
 
     public static void addMessage(Message message) {
+        @Language("SQL")
         String sql = "INSERT INTO message VALUES (?, ?, ?, ?, ?)";
 
-        try(Connection con = DS.getConnection()) {
-            if(con == null) throw new DS.InvalidConnectionException();
-            PreparedStatement stm = con.prepareStatement(sql);
-            stm.setString(1, message.content());
-            stm.setString(2, message.mid());
-            stm.setString(3, message.uid());
-            stm.setString(4, message.gid());
-            stm.setString(5, message.date());
+        try(Connector con = new Connector(sql)) {
 
-            stm.executeUpdate();
+            con.setString(1, message.content());
+            con.setString(2, message.mid());
+            con.setString(3, message.uid());
+            con.setString(4, message.gid());
+            con.setString(5, message.date());
+
+            con.executeUpdate();
         } catch (Exception e) {
             System.out.println("Query failed: " + e.getMessage());
         }
     }
 
     public static Message getMessage(String mid) {
+        @Language("SQL")
         String sql = "SELECT * FROM message WHERE mid = ?";
 
-        try(Connection con = DS.getConnection()) {
-            if(con == null) throw new DS.InvalidConnectionException();
-            PreparedStatement stm = con.prepareStatement(sql);
-            stm.setString(1, mid);
+        try(Connector con = new Connector(sql)) {
+            con.setString(1, mid);
 
-            ResultSet queryResult = stm.executeQuery();
+            ResultSet queryResult = con.executeQuery();
             if (queryResult.next()) {
                 return new Message(
                         queryResult.getString("content"),
@@ -55,28 +53,28 @@ public class MessageDAO {
     }
 
     public static void removeMessageContent(String mid) {
+        @Language("SQL")
         String sql = "UPDATE message SET content = '<deleted message>' WHERE mid = ?";
 
-        try(Connection con = DS.getConnection()) {
-            if(con == null) throw new DS.InvalidConnectionException();
-            PreparedStatement stm = con.prepareStatement(sql);
-            stm.setString(1, mid);
+        try(Connector con = new Connector(sql)) {
+            con.setString(1, mid);
 
-            stm.executeUpdate();
+            con.executeUpdate();
         } catch (Exception e) {
             System.out.println("Query failed: " + e.getMessage());
         }
     }
 
     public static List<Message> getAllMLUserMessages(String uid) {
+        @Language("SQL")
         String sql = "SELECT * FROM message WHERE author_uid = ?";
+
         List<Message> messages = new ArrayList<>();
 
-        try(Connection con = DS.getConnection()) {
-            if(con == null) throw new DS.InvalidConnectionException();
-            PreparedStatement stm = con.prepareStatement(sql);
-            stm.setString(1, uid);
-            ResultSet queryResult = stm.executeQuery();
+        try(Connector con = new Connector(sql)) {
+            con.setString(1, uid);
+            ResultSet queryResult = con.executeQuery();
+
             while (queryResult.next()) {
                 messages.add(new Message(
                         queryResult.getString("content"),
@@ -93,14 +91,15 @@ public class MessageDAO {
     }
 
     public static List<Message> getAllGroupChatMessages(String gid) {
+        @Language("SQL")
         String sql = "SELECT * FROM message WHERE sent_in_gid = ?";
+
         List<Message> messages = new ArrayList<>();
 
-        try(Connection con = DS.getConnection()) {
-            if(con == null) throw new DS.InvalidConnectionException();
-            PreparedStatement stm = con.prepareStatement(sql);
-            stm.setString(1, gid);
-            ResultSet queryResult = stm.executeQuery();
+        try(Connector con = new Connector(sql)) {
+            con.setString(1, gid);
+            ResultSet queryResult = con.executeQuery();
+
             while (queryResult.next()) {
                 messages.add(new Message(
                         queryResult.getString("content"),
@@ -117,14 +116,12 @@ public class MessageDAO {
     }
 
     public static void deleteMessage(String mid) {
+        @Language("SQL")
         String sql = "delete FROM message WHERE mid = ?";
 
-        try(Connection con = DS.getConnection()) {
-            if(con == null) throw new DS.InvalidConnectionException();
-            PreparedStatement stm = con.prepareStatement(sql);
-            stm.setString(1, mid);
-
-            stm.executeUpdate();
+        try(Connector con = new Connector(sql)) {
+            con.setString(1, mid);
+            con.executeUpdate();
         } catch (Exception e) {
             System.out.println("Query failed: " + e.getMessage());
         }

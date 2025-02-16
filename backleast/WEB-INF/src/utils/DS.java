@@ -49,7 +49,7 @@ public class DS {
      *
      * @return Connection to database
      */
-    public static Connection getConnection() {
+    protected static Connection getConnection() {
         try {
             return getConnection(loadConfig(USED_DRIVER_CONFIG));
         } catch (IOException e) {
@@ -64,7 +64,7 @@ public class DS {
      * @param config the config that will be used
      * @return Connection to database
      */
-    public static Connection getConnection(Properties config) {
+    protected static Connection getConnection(Properties config) {
         String url = config.getProperty("url");
         String login = config.getProperty("login");
         String password = config.getProperty("password");
@@ -81,7 +81,7 @@ public class DS {
      * @param sqlDriver database driver artifact (ex:{@code org.postgresql.Driver})
      * @return Connection to database
      */
-    public static Connection getConnection(String url, String login, String password, String sqlDriver) {
+    protected static Connection getConnection(String url, String login, String password, String sqlDriver) {
         Connection con;
 
         try {
