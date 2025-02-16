@@ -14,16 +14,15 @@ import java.sql.SQLException;
 import java.util.Properties;
 
 public class DS {
-    //NE PAS MODIFIER
-    public static final String DEFAULT_DRIVER_CONFIG = "config.postgres.properties";
-    public static final String SSH_DRIVER_CONFIG = "config.postgresSSH.properties";
+    public static final String DEFAULT_DRIVER_CONFIG = "config.postgres.properties"; //NE PAS MODIFIER
+    public static final String SSH_DRIVER_CONFIG = "config.postgresSSH.properties"; //NE PAS MODIFIER
     public static final String SSH_USER = "gabriel.redouin-innecco.etu";
     public static final String SSH_HOST = "tp.iutinfo.fr";
     public static final int DB_PORT = 5432;
     public static final String DB_HOST = "psqlserv.iut-infobio.priv.univ-lille1.fr";
     public static final int SSH_PORT = 22;
     //POUR SE CO EN SSH OU PAS
-    public static String USED_DRIVER_CONFIG = SSH_DRIVER_CONFIG;
+    public static final String USED_DRIVER_CONFIG = SSH_DRIVER_CONFIG;
     public static Session savedsession = null;
 
     /**
@@ -49,7 +48,7 @@ public class DS {
      *
      * @return Connection to database
      */
-    public static Connection getConnection() {
+    protected static Connection getConnection() {
         try {
             return getConnection(loadConfig(USED_DRIVER_CONFIG));
         } catch (IOException e) {
@@ -64,7 +63,7 @@ public class DS {
      * @param config the config that will be used
      * @return Connection to database
      */
-    public static Connection getConnection(Properties config) {
+    protected static Connection getConnection(Properties config) {
         String url = config.getProperty("url");
         String login = config.getProperty("login");
         String password = config.getProperty("password");
@@ -81,7 +80,7 @@ public class DS {
      * @param sqlDriver database driver artifact (ex:{@code org.postgresql.Driver})
      * @return Connection to database
      */
-    public static Connection getConnection(String url, String login, String password, String sqlDriver) {
+    protected static Connection getConnection(String url, String login, String password, String sqlDriver) {
         Connection con;
 
         try {

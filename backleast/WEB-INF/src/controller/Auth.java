@@ -36,7 +36,7 @@ public class Auth extends HttpServlet {
         PrintWriter out = resp.getWriter();
 //        RequestDispatcher rd = req.getRequestDispatcher("index.jsp");
 //        rd.forward(req, resp);
-        try(Connector con = new Connector("")) {
+        try (Connector con = new Connector("")) {
 
         } catch (DS.InvalidConnectionException e) {
         }
@@ -52,8 +52,7 @@ public class Auth extends HttpServlet {
             if (userFromParameters != null) {
                 session.setAttribute(SESSION_KEY, userFromParameters);
                 Paths.redirectTo(request, response, Paths.INDEX);
-            }
-            else {
+            } else {
                 Paths.redirectTo(request, response, Paths.LOGIN);
             }
         }

@@ -1,6 +1,7 @@
 package dao;
 
 
+import org.intellij.lang.annotations.Language;
 import pojo.User;
 import utils.Connector;
 import utils.DS;
@@ -17,6 +18,7 @@ public class UserDao {
     }
 
     public static boolean addUser(User user) {
+        @Language("SQL")
         String sql = "INSERT INTO mluser VALUES (?, ?, ?, ?)";
 
         try (Connector con = new Connector(sql)) {
@@ -35,7 +37,7 @@ public class UserDao {
     }
 
     public static User findById(String uid) throws SQLException {
-
+        @Language("SQL")
         String sql = "SELECT * FROM mluser WHERE uid = ?";
 
         try (Connector con = new Connector(sql)) {
@@ -53,6 +55,7 @@ public class UserDao {
     }
 
     public static void deleteById(String uid) {
+        @Language("SQL")
         String sql = "DELETE FROM mluser WHERE uid = ?";
 
         try (Connector con = new Connector(sql)) {
@@ -66,7 +69,9 @@ public class UserDao {
     }
 
     public static List<User> findAll(String uid) {
+        @Language("SQL")
         String sql = "SELECT * FROM mluser WHERE mluser.uid in (SELECT friend_uid FROM friend_with WHERE friend_with.uid = ?)";
+
         List<User> friend_with = new ArrayList<>();
 
         try (Connector con = new Connector(sql)) {
@@ -83,6 +88,7 @@ public class UserDao {
     }
 
     public static void addFriend(String uid, String friend_uid) {
+        @Language("SQL")
         String sql = "INSERT INTO friend_with VALUES (?, ?)";
 
         try (Connector con = new Connector(sql)) {
@@ -96,16 +102,14 @@ public class UserDao {
     }
 
     public static void unFriend(String uid, String friend_uid) {
+        @Language("SQL")
         String sql = "DELETE FROM friend_with WHERE uid = ? AND friend_uid = ?";
 
-        try (Connection con = DS.getConnection()) {
-            if (con == null)
-                throw new DS.InvalidConnectionException();
-            PreparedStatement stm = con.prepareStatement(sql);
-            stm.setString(1, uid);
-            stm.setString(2, friend_uid);
+        try (Connector con = new Connector(sql)) {
+            con.setString(1, uid);
+            con.setString(2, friend_uid);
 
-            stm.executeUpdate();
+            con.executeUpdate();
         } catch (Exception e) {
             System.out.println("Query failed: " + e.getMessage());
         }
