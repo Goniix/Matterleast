@@ -1,0 +1,45 @@
+package utils;
+
+import org.intellij.lang.annotations.Language;
+
+import java.sql.*;
+
+public class Connector implements AutoCloseable{
+    private final Connection connection;
+    private  PreparedStatement statement;
+
+    public Connector(@Language("SQL") String sql) {
+        this.connection = DS.getConnection();
+        try {
+            if (this.connection == null) throw new DS.InvalidConnectionException("Invalid connection");
+            this.statement = connection.prepareStatement(sql);
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+    }
+
+    public ResultSet executeQuery() throws SQLException {
+        return statement.executeQuery();
+    }
+
+    public int executeUpdate() throws SQLException {
+        return statement.executeUpdate();
+    }
+
+    public void setString(int parameterIndex, String x) throws SQLException {
+        statement.setString(parameterIndex,x);
+    }
+    public void setInt(int parameterIndex, int x) throws SQLException {
+        statement.setInt(parameterIndex,x);
+    }
+
+    @Override
+    public void close() throws DS.InvalidConnectionException {
+        if (connection == null) throw new DS.InvalidConnectionException("Invalid connection");
+        try {
+            connection.close();
+        } catch (SQLException e) {
+            System.out.println("Could not close connection: "+e.getMessage());
+        }
+    }
+}

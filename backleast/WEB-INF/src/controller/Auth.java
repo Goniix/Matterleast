@@ -9,6 +9,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import pojo.User;
+import utils.Connector;
 import utils.DS;
 import utils.Paths;
 
@@ -35,10 +36,9 @@ public class Auth extends HttpServlet {
         PrintWriter out = resp.getWriter();
 //        RequestDispatcher rd = req.getRequestDispatcher("index.jsp");
 //        rd.forward(req, resp);
-        try {
-            Connection con = DS.getConnection();
-        } catch (SQLException e) {
-            System.out.println(e.getMessage());
+        try(Connector con = new Connector("")) {
+
+        } catch (DS.InvalidConnectionException e) {
         }
 
         out.println("TEST");
@@ -78,5 +78,11 @@ public class Auth extends HttpServlet {
         if (credentials == null)
             return false;
         return credentials.password().equals(password);
+    }
+
+    @Override
+    public void destroy() {
+        DS.savedsession.disconnect();
+        super.destroy();
     }
 }

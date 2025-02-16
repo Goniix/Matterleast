@@ -24,6 +24,7 @@
     <orderEntry type="sourceFolder" forTests="false" />
     <orderEntry type="library" exported="" name="lib" level="project" />
     <orderEntry type="library" exported="" name="sodeac.dbschema.driver.postgresql" level="project" />
-    <orderEntry type="library" name="openengsb.wrapped.jcraft.jsch.all" level="project" />
+    <orderEntry type="library" exported="" name="github.mwiede.jsch" level="project" />
+    <orderEntry type="library" exported="" name="jetbrains.annotations" level="project" />
   </component>
 </module>
