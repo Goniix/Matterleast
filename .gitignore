@@ -1,4 +1,4 @@
 .idea/
-backleast/WEB-INF/classes
+src/main/webapp/META-INF/classes
 out/
 target/
