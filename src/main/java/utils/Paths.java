@@ -9,7 +9,7 @@ import java.io.IOException;
 public class Paths {
     public static final String AUTH = "/auth";
     public static final String INDEX = "/index";
-    public static final String LOGINJSP = "WEB-INF/classes/views/login.jsp";
+    public static final String LOGIN_JSP = "/WEB-INF/login.jsp";
 
     public static void redirectTo(HttpServletRequest request, HttpServletResponse response, String path) throws IOException {
         String fullPath = request.getContextPath() + path;

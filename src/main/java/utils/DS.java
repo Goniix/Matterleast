@@ -86,7 +86,9 @@ public class DS {
         try {
             if (savedsession == null || !savedsession.isConnected()) {
                 DS.savedsession = createTunnel();
+                System.out.println("DS: Tunnel not found, creating tunnel");
             }
+            else System.out.println("DS: Tunnel found");
             Class.forName(sqlDriver);
             con = DriverManager.getConnection(url, login, password);
             System.out.println("DS: Connected to database!");
