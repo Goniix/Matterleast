@@ -3,9 +3,6 @@
   <component name="FacetManager">
     <facet type="web" name="Web">
       <configuration>
-        <descriptors>
-          <deploymentDescriptor name="web.xml" url="file://$MODULE_DIR$/backleast/META-INF/web.xml" />
-        </descriptors>
         <webroots>
           <root url="file://$MODULE_DIR$/backleast/WEB-INF/ressources" relative="/" />
         </webroots>
@@ -17,7 +14,6 @@
     <output-test url="file://$MODULE_DIR$/backleast/WEB-INF/classes" />
     <exclude-output />
     <content url="file://$MODULE_DIR$">
-      <sourceFolder url="file://$MODULE_DIR$/backleast/WEB-INF/ressources" type="java-resource" />
       <sourceFolder url="file://$MODULE_DIR$/backleast/WEB-INF/src" isTestSource="false" />
     </content>
     <orderEntry type="jdk" jdkName="21" jdkType="JavaSDK" />

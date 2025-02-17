@@ -52,7 +52,7 @@ public class DS {
         try {
             return getConnection(loadConfig(USED_DRIVER_CONFIG));
         } catch (IOException e) {
-            System.out.printf("Connection error: %s", e.getMessage());
+            System.out.println("Connection error: " + e.getMessage());
             return null;
         }
     }

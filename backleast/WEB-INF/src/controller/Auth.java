@@ -9,13 +9,10 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import pojo.User;
-import utils.Connector;
 import utils.DS;
 import utils.Paths;
 
 import java.io.IOException;
-import java.io.PrintWriter;
-import java.sql.Connection;
 import java.sql.SQLException;
 
 @WebServlet(Paths.AUTH)
@@ -32,31 +29,28 @@ public class Auth extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        resp.setContentType("text/html");
-        PrintWriter out = resp.getWriter();
-//        RequestDispatcher rd = req.getRequestDispatcher("index.jsp");
-//        rd.forward(req, resp);
-        try (Connector con = new Connector("")) {
-
-        } catch (DS.InvalidConnectionException e) {
+        HttpSession session = req.getSession(true);
+        if (checkSessionIsValid(session)) {
+            Paths.redirectTo(req, resp, Paths.INDEX);
+        } else {
+            RequestDispatcher rd = req.getRequestDispatcher(Paths.LOGINJSP);
+            rd.forward(req, resp);
         }
-
-        out.println("TEST");
     }
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         HttpSession session = request.getSession(true);
-        if (!checkSessionIsValid(session)) {
+        if (checkSessionIsValid(session)) {
+            Paths.redirectTo(request, response, Paths.INDEX);
+        } else {
             User userFromParameters = validateParameters(request);
-            if (userFromParameters != null) {
+            if (userFromParameters != null) { //credentials are valid
                 session.setAttribute(SESSION_KEY, userFromParameters);
                 Paths.redirectTo(request, response, Paths.INDEX);
-            } else {
-                Paths.redirectTo(request, response, Paths.LOGIN);
-            }
+            } else
+                Paths.redirectTo(request, response, Paths.AUTH);
         }
-        Paths.redirectTo(request, response, Paths.INDEX);
     }
 
     private User validateParameters(HttpServletRequest request) {
