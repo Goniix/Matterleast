@@ -33,7 +33,7 @@ public class Auth extends HttpServlet {
         if (checkSessionIsValid(session)) {
             Paths.redirectTo(req, resp, Paths.INDEX);
         } else {
-            RequestDispatcher rd = req.getRequestDispatcher(Paths.LOGINJSP);
+            RequestDispatcher rd = req.getRequestDispatcher(Paths.AUTHJSP);
             rd.forward(req, resp);
         }
     }
