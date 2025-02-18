@@ -1,6 +1,8 @@
 package utils;
 
 
+import jakarta.servlet.RequestDispatcher;
+import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
@@ -15,5 +17,9 @@ public class Paths {
         String fullPath = request.getContextPath() + path;
         System.out.println("redirecting to " + fullPath);
         response.sendRedirect(fullPath);
+    }
+
+    public static void forwardTo(HttpServletRequest request, HttpServletResponse response, String path) throws IOException, ServletException {
+        request.getRequestDispatcher(path).forward(request, response);
     }
 }

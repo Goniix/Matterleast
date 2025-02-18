@@ -141,7 +141,6 @@ public class DS {
             return session;
         } catch (JSchException e) {
             System.out.println("JSchException: " + e.getMessage());
-            e.printStackTrace();
         }
         return null;
     }
