@@ -1,3 +1,4 @@
+<%@ page import="utils.Paths" %>
 <!DOCTYPE html>
 <html>
 <head>
@@ -5,7 +6,7 @@
 </head>
 <body>
 
-<form action="${pageContext.request.contextPath}/auth" method="post">
+<form action="${pageContext.request.contextPath}${Paths.AUTH}" method="post">
     <h1>Login</h1>
 
     <label for="uid">Username</label>
@@ -16,6 +17,7 @@
 
     <input type="submit" value="Login">
 </form>
+<a href="${pageContext.request.contextPath}${Paths.SIGNUP}">New user?</a>
 
 </body>
 </html>

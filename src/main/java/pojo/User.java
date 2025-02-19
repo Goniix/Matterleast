@@ -11,7 +11,9 @@ public class User {
     private final String email;
     private final String password;
 
-    /** Builds a new user using current ResultSet line
+    /**
+     * Builds a new user using current ResultSet line
+     *
      * @param set Supplied set
      * @throws SQLException Invalid Set
      */
@@ -43,6 +45,13 @@ public class User {
 
     public String password() {
         return password;
+    }
+
+    public boolean anyFieldEmpty() {
+        return (uid == null || uid.isEmpty()) ||
+                (pseudo == null || pseudo.isEmpty()) ||
+                (email == null || email.isEmpty()) ||
+                (password == null || password.isEmpty());
     }
 
     @Override
