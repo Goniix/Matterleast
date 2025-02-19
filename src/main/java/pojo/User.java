@@ -31,19 +31,19 @@ public class User {
         this.password = password;
     }
 
-    public String uid() {
+    public String getUid() {
         return uid;
     }
 
-    public String pseudo() {
+    public String getPseudo() {
         return pseudo;
     }
 
-    public String email() {
+    public String getEmail() {
         return email;
     }
 
-    public String password() {
+    public String getPassword() {
         return password;
     }
 

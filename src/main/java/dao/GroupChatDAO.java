@@ -19,9 +19,9 @@ public class GroupChatDAO {
         String sql = "INSERT INTO groupchat VALUES (?, ?, ?)";
 
         try(Connector con = new Connector(sql)) {
-            con.setString(1, groupChat.gid());
-            con.setString(2, groupChat.uid());
-            con.setString(3, groupChat.name());
+            con.setString(1, groupChat.getGid());
+            con.setString(2, groupChat.getOwnerUid());
+            con.setString(3, groupChat.getGroupName());
 
             con.executeUpdate();
         } catch (Exception e) {
@@ -38,11 +38,7 @@ public class GroupChatDAO {
 
             ResultSet queryResult = con.executeQuery();
             if (queryResult.next()) {
-                return new GroupChat(
-                        queryResult.getString("gid"),
-                        queryResult.getString("uid"),
-                        queryResult.getString("name")
-                );
+                return new GroupChat(queryResult);
             }
         } catch (Exception e) {
             System.out.println("Query failed: " + e.getMessage());
@@ -63,7 +59,7 @@ public class GroupChatDAO {
         }
     }
 
-    public static void addMLUserToGroupChat(String uid, String gid) {
+    public static void addUserToGroupChat(String uid, String gid) {
         @Language("SQL")
         String sql = "INSERT INTO member_of VALUES (?, ?)";
 
@@ -77,7 +73,7 @@ public class GroupChatDAO {
         }
     }
 
-    public static void removeMLUserFROMGroupChat(String uid, String gid) {
+    public static void removeUserFROMGroupChat(String uid, String gid) {
         @Language("SQL")
         String sql = "DELETE FROM member_of WHERE uid = ? and gid = ?";
 
@@ -92,7 +88,7 @@ public class GroupChatDAO {
         }
     }
 
-    public static List<User> getAllGroupChatMLUsers(String gid) {
+    public static List<User> getAllGroupChatUsers(String gid) {
         @Language("SQL")
         String sql = "SELECT * FROM member_of WHERE gid = ?";
 
@@ -108,8 +104,28 @@ public class GroupChatDAO {
             return users;
         } catch (Exception e) {
             System.out.println("Query failed: " + e.getMessage());
+            return null;
         }
-        return null;
+
+    }
+
+    public static List<GroupChat> getAllThisUsersGroupChats(String uid) {
+        @Language("SQL")
+        String sql = "SELECT g.gid, g.owner_uid, g.group_name FROM member_of AS m INNER JOIN groupchat AS g ON g.gid = m.gid WHERE uid = ?";
+
+        try(Connector con = new Connector(sql)) {
+            con.setString(1, uid);
+
+            ResultSet queryResult = con.executeQuery();
+            List<GroupChat> groupChats = new ArrayList<>();
+            while (queryResult.next()) {
+                groupChats.add(new GroupChat(queryResult));
+            }
+            return groupChats;
+        } catch (Exception e) {
+            System.out.println("Query failed: " + e.getMessage());
+            return null;
+        }
     }
 
 }

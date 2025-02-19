@@ -11,13 +11,12 @@ import utils.Paths;
 
 import java.io.IOException;
 import java.io.PrintWriter;
-import java.sql.SQLException;
 
 @WebServlet(Paths.SIGNUP)
 public class Signup extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        Paths.forwardTo(req, resp, Paths.SIGNUP_JSP);
+        Paths.forwardTo(req, resp, "/WEB-INF/signup.jsp");
     }
 
     @Override
@@ -44,9 +43,9 @@ public class Signup extends HttpServlet {
 
     private boolean checkNewUserValidity(User user) {
         try {
-            User newUser = UserDao.findById(user.uid());
+            User newUser = UserDao.findById(user.getUid());
             if (newUser == null || newUser.anyFieldEmpty()) return false;
-            if (newUser.password().length() < 8) return false;
+            if (newUser.getPassword().length() < 8) return false;
             return true;
         } catch (Exception e) {
             return false;
@@ -59,10 +58,10 @@ public class Signup extends HttpServlet {
         out.println("<html>");
         out.println("<body onload='document.forms[0].submit()'>");
         out.println("<form method='POST' action='/auth'>");
-        out.println("<input type='hidden' name='uid' value='" + user.uid() + "'>");
-        out.println("<input type='hidden' name='pseudo' value='" + user.pseudo() + "'>");
-        out.println("<input type='hidden' name='email' value='" + user.email() + "'>");
-        out.println("<input type='hidden' name='password' value='" + user.password() + "'>");
+        out.println("<input type='hidden' name='uid' value='" + user.getUid() + "'>");
+        out.println("<input type='hidden' name='pseudo' value='" + user.getPseudo() + "'>");
+        out.println("<input type='hidden' name='email' value='" + user.getEmail() + "'>");
+        out.println("<input type='hidden' name='password' value='" + user.getPassword() + "'>");
         out.println("</form>");
         out.println("</body>");
         out.println("</html>");

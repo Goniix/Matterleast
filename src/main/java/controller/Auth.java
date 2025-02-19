@@ -22,7 +22,7 @@ public class Auth extends HttpServlet {
     public static boolean checkSessionIsValid(HttpSession session) {
         if (session == null)
             return false;
-        User login = (User) session.getAttribute(SESSION_KEY);
+        User login = getUserFromSession(session);
         return login != null;
     }
 
@@ -32,7 +32,7 @@ public class Auth extends HttpServlet {
         if (checkSessionIsValid(session)) {
             Paths.redirectTo(req, resp, Paths.INDEX);
         } else {
-            Paths.forwardTo(req, resp, Paths.LOGIN_JSP);
+            Paths.forwardTo(req, resp, "/WEB-INF/login.jsp");
         }
     }
 
@@ -68,7 +68,11 @@ public class Auth extends HttpServlet {
     private boolean checkPassword(User credentials, String password) {
         if (credentials == null)
             return false;
-        return credentials.password().equals(password);
+        return credentials.getPassword().equals(password);
+    }
+
+    public static User getUserFromSession(HttpSession session) {
+        return (User) session.getAttribute(SESSION_KEY);
     }
 
     @Override

@@ -1,0 +1,50 @@
+package controller;
+
+import dao.GroupChatDAO;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+import pojo.GroupChat;
+import pojo.User;
+import utils.Paths;
+
+import java.io.IOException;
+import java.util.List;
+
+@WebServlet(Paths.INDEX)
+public class AppFrame extends HttpServlet {
+    @Override
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        HttpSession session = req.getSession(false);
+        if (!Auth.checkSessionIsValid(session)) {
+            Paths.redirectTo(req, resp, Paths.AUTH);
+        } else {
+            Paths.forwardTo(req, resp, "/WEB-INF/main_frame.jsp");
+        }
+
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        super.doPost(req, resp);
+    }
+
+    public static String getGroupChatsHTML(HttpSession session) {
+        User user = Auth.getUserFromSession(session);
+        StringBuilder html = new StringBuilder();
+
+        List<GroupChat> usersGroups = GroupChatDAO.getAllThisUsersGroupChats(user.getUid());
+        if (usersGroups != null) {
+            for (GroupChat groupChat : usersGroups) {
+                html.append("<li><a>").append(groupChat.getGroupName()).append("</a></li>");
+            }
+        } else {
+            System.out.println("Couldn't fetch " + user.getUid() + " groupChats");
+            return "FETCH_ERROR";
+        }
+        return html.toString();
+    }
+}

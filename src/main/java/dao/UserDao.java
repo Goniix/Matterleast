@@ -4,10 +4,7 @@ package dao;
 import org.intellij.lang.annotations.Language;
 import pojo.User;
 import utils.Connector;
-import utils.DS;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -22,10 +19,10 @@ public class UserDao {
         String sql = "INSERT INTO mluser VALUES (?, ?, ?, ?)";
 
         try (Connector con = new Connector(sql)) {
-            con.setString(1, user.uid());
-            con.setString(2, user.pseudo());
-            con.setString(3, user.email());
-            con.setString(4, user.password());
+            con.setString(1, user.getUid());
+            con.setString(2, user.getPseudo());
+            con.setString(3, user.getEmail());
+            con.setString(4, user.getPassword());
 
             con.executeUpdate();
             return true;
