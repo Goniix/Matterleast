@@ -4,9 +4,9 @@ import org.intellij.lang.annotations.Language;
 
 import java.sql.*;
 
-public class Connector implements AutoCloseable{
+public class Connector implements AutoCloseable {
     private final Connection connection;
-    private  PreparedStatement statement;
+    private PreparedStatement statement;
 
     public Connector(@Language("SQL") String sql) {
         this.connection = DS.getConnection();
@@ -19,18 +19,21 @@ public class Connector implements AutoCloseable{
     }
 
     public ResultSet executeQuery() throws SQLException {
+        System.out.println("Query: " + statement.toString());
         return statement.executeQuery();
     }
 
     public int executeUpdate() throws SQLException {
+        System.out.println("Update: " + statement.toString());
         return statement.executeUpdate();
     }
 
     public void setString(int parameterIndex, String x) throws SQLException {
-        statement.setString(parameterIndex,x);
+        statement.setString(parameterIndex, x);
     }
+
     public void setInt(int parameterIndex, int x) throws SQLException {
-        statement.setInt(parameterIndex,x);
+        statement.setInt(parameterIndex, x);
     }
 
     @Override
@@ -38,8 +41,9 @@ public class Connector implements AutoCloseable{
         if (connection == null) throw new DS.InvalidConnectionException("Invalid connection");
         try {
             connection.close();
+            System.out.println("Connection closed");
         } catch (SQLException e) {
-            System.out.println("Could not close connection: "+e.getMessage());
+            System.out.println("Could not close connection: " + e.getMessage());
         }
     }
 }

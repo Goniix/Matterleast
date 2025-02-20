@@ -10,6 +10,7 @@ public class Paths {
     public static final String AUTH = "/auth";
     public static final String INDEX = "/index";
     public static final String SIGNUP= "/signup";
+    public static final String MESSAGES_BOX = "/messages_box";
 
     public static void redirectTo(HttpServletRequest request, HttpServletResponse response, String path) throws IOException {
         String fullPath = request.getContextPath() + path;

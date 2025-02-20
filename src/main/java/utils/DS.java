@@ -85,13 +85,13 @@ public class DS {
 
         try {
             if (savedsession == null || !savedsession.isConnected()) {
-                DS.savedsession = createTunnel();
                 System.out.println("DS: Tunnel not found, creating tunnel");
+                DS.savedsession = createTunnel();
             }
-            else System.out.println("DS: Tunnel found");
+            else System.out.print("(Using existing tunnel) ");
             Class.forName(sqlDriver);
             con = DriverManager.getConnection(url, login, password);
-            System.out.println("DS: Connected to database!");
+            System.out.println("Connection successful");
             return con;
         } catch (ClassNotFoundException e) {
             System.out.println("DS: could not find driver: " + e.getMessage());
@@ -140,7 +140,7 @@ public class DS {
             session.setPortForwardingL(3333, DB_HOST, DB_PORT);
             return session;
         } catch (JSchException e) {
-            System.out.println("JSchException: " + e.getMessage());
+            System.out.println("Could not create tunnel : " + e.getMessage());
         }
         return null;
     }

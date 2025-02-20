@@ -12,10 +12,9 @@ import java.util.List;
 public class MessageDAO {
 
     public static void addMessage(Message message) {
-        @Language("SQL")
-        String sql = "INSERT INTO message VALUES (?, ?, ?, ?, ?)";
+        @Language("SQL") String sql = "INSERT INTO message VALUES (?, ?, ?, ?, ?)";
 
-        try(Connector con = new Connector(sql)) {
+        try (Connector con = new Connector(sql)) {
 
             con.setString(1, message.content());
             con.setString(2, message.mid());
@@ -29,34 +28,33 @@ public class MessageDAO {
         }
     }
 
-    public static Message getMessage(String mid) {
-        @Language("SQL")
-        String sql = "SELECT * FROM message WHERE mid = ?";
-
-        try(Connector con = new Connector(sql)) {
-            con.setString(1, mid);
-
-            ResultSet queryResult = con.executeQuery();
-            if (queryResult.next()) {
-                return new Message(
-                        queryResult.getString("content"),
-                        queryResult.getString("mid"),
-                        queryResult.getString("author_uid"),
-                        queryResult.getString("sent_in_gid"),
-                        queryResult.getString("date")
-                );
-            }
-        } catch (Exception e) {
-            System.out.println("Query failed: " + e.getMessage());
-        }
-        return null;
-    }
+//    public static Message getMessage(String mid) {
+//        @Language("SQL")
+//        String sql = "SELECT * FROM message WHERE mid = ?";
+//
+//        try(Connector con = new Connector(sql)) {
+//            con.setString(1, mid);
+//
+//            ResultSet queryResult = con.executeQuery();
+//            if (queryResult.next()) {
+//                return new Message(
+//                        queryResult.getString("content"),
+//                        queryResult.getString("mid"),
+//                        queryResult.getString("author_uid"),
+//                        queryResult.getString("sent_in_gid"),
+//                        queryResult.getString("date")
+//                );
+//            }
+//        } catch (Exception e) {
+//            System.out.println("Query failed: " + e.getMessage());
+//        }
+//        return null;
+//    }
 
     public static void removeMessageContent(String mid) {
-        @Language("SQL")
-        String sql = "UPDATE message SET content = '<deleted message>' WHERE mid = ?";
+        @Language("SQL") String sql = "UPDATE message SET content = '<deleted message>' WHERE mid = ?";
 
-        try(Connector con = new Connector(sql)) {
+        try (Connector con = new Connector(sql)) {
             con.setString(1, mid);
 
             con.executeUpdate();
@@ -65,49 +63,45 @@ public class MessageDAO {
         }
     }
 
-    public static List<Message> getAllMLUserMessages(String uid) {
+//    public static List<Message> getAllMLUserMessages(String uid) {
+//        @Language("SQL")
+//        String sql = "SELECT * FROM message WHERE author_uid = ?";
+//
+//        List<Message> messages = new ArrayList<>();
+//
+//        try(Connector con = new Connector(sql)) {
+//            con.setString(1, uid);
+//            ResultSet queryResult = con.executeQuery();
+//
+//            while (queryResult.next()) {
+//                messages.add(new Message(
+//                        queryResult.getString("content"),
+//                        queryResult.getString("mid"),
+//                        queryResult.getString("author_uid"),
+//                        queryResult.getString("sent_in_gid"),
+//                        queryResult.getString("date")
+//                ));
+//            }
+//        } catch (Exception e) {
+//            System.out.println("Query failed: " + e.getMessage());
+//        }
+//        return messages;
+//    }
+
+    public static List<Message> getAllGroupChatMessages(int gid) {
         @Language("SQL")
-        String sql = "SELECT * FROM message WHERE author_uid = ?";
+        String sql = "SELECT mid, author_uid, sent_in_gid, content, date, mluser.pseudo AS author_pseudo " +
+                "FROM message INNER JOIN mluser ON message.author_uid = mluser.uid " +
+                "WHERE sent_in_gid = ?";
 
         List<Message> messages = new ArrayList<>();
 
-        try(Connector con = new Connector(sql)) {
-            con.setString(1, uid);
+        try (Connector con = new Connector(sql)) {
+            con.setInt(1, gid);
             ResultSet queryResult = con.executeQuery();
 
             while (queryResult.next()) {
-                messages.add(new Message(
-                        queryResult.getString("content"),
-                        queryResult.getString("mid"),
-                        queryResult.getString("author_uid"),
-                        queryResult.getString("sent_in_gid"),
-                        queryResult.getString("date")
-                ));
-            }
-        } catch (Exception e) {
-            System.out.println("Query failed: " + e.getMessage());
-        }
-        return messages;
-    }
-
-    public static List<Message> getAllGroupChatMessages(String gid) {
-        @Language("SQL")
-        String sql = "SELECT * FROM message WHERE sent_in_gid = ?";
-
-        List<Message> messages = new ArrayList<>();
-
-        try(Connector con = new Connector(sql)) {
-            con.setString(1, gid);
-            ResultSet queryResult = con.executeQuery();
-
-            while (queryResult.next()) {
-                messages.add(new Message(
-                        queryResult.getString("content"),
-                        queryResult.getString("mid"),
-                        queryResult.getString("author_uid"),
-                        queryResult.getString("sent_in_gid"),
-                        queryResult.getString("date")
-                ));
+                messages.add(new Message(queryResult));
             }
         } catch (Exception e) {
             System.out.println("Query failed: " + e.getMessage());
@@ -116,10 +110,9 @@ public class MessageDAO {
     }
 
     public static void deleteMessage(String mid) {
-        @Language("SQL")
-        String sql = "delete FROM message WHERE mid = ?";
+        @Language("SQL") String sql = "delete FROM message WHERE mid = ?";
 
-        try(Connector con = new Connector(sql)) {
+        try (Connector con = new Connector(sql)) {
             con.setString(1, mid);
             con.executeUpdate();
         } catch (Exception e) {

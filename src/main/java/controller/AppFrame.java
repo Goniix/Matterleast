@@ -32,19 +32,19 @@ public class AppFrame extends HttpServlet {
         super.doPost(req, resp);
     }
 
-    public static String getGroupChatsHTML(HttpSession session) {
+    public static String getGroupChatsHTML(HttpSession session, HttpServletRequest req) {
         User user = Auth.getUserFromSession(session);
-        StringBuilder html = new StringBuilder();
+        String html = "";
 
         List<GroupChat> usersGroups = GroupChatDAO.getAllThisUsersGroupChats(user.getUid());
         if (usersGroups != null) {
             for (GroupChat groupChat : usersGroups) {
-                html.append("<li><a>").append(groupChat.getGroupName()).append("</a></li>");
+                html+="<li><a href='"+req.getContextPath()+Paths.INDEX+"?gid="+groupChat.getGid()+"'>"+groupChat.getGroupName()+"</a></li>";
             }
         } else {
             System.out.println("Couldn't fetch " + user.getUid() + " groupChats");
             return "FETCH_ERROR";
         }
-        return html.toString();
+        return html;
     }
 }
