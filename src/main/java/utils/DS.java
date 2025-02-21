@@ -23,6 +23,7 @@ public class DS {
     public static final int SSH_PORT = 22;
     //POUR SE CO EN SSH OU PAS
     public static final String USED_DRIVER_CONFIG = SSH_DRIVER_CONFIG;
+    public static final boolean USE_TUNNEL = true;
     public static Session savedsession = null;
 
     /**
@@ -84,11 +85,16 @@ public class DS {
         Connection con;
 
         try {
-            if (savedsession == null || !savedsession.isConnected()) {
-                System.out.println("DS: Tunnel not found, creating tunnel");
-                DS.savedsession = createTunnel();
+            if (USE_TUNNEL) {
+                if (savedsession == null || !savedsession.isConnected()) {
+                    System.out.println("DS: Tunnel not found, creating tunnel");
+                    DS.savedsession = createTunnel();
+                }
+                else
+                    System.out.print("(Using existing tunnel) ");
             }
-            else System.out.print("(Using existing tunnel) ");
+            else
+                System.out.println("Tunnel is not enabled");
             Class.forName(sqlDriver);
             con = DriverManager.getConnection(url, login, password);
             System.out.println("Connection successful");

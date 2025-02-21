@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
 :root {
     --md-sys-color-primary: rgb(223 184 247);
     --md-sys-color-surface-tint: rgb(223 184 247);
@@ -56,8 +58,21 @@ body {
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    height: 100vh;
+    margin: 0;
+    color: var(--md-sys-color-primary);
+
+    font-family: "Roboto", serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-variation-settings: "wdth" 100;
 }
 
-h1 {
-    color: var(--md-sys-color-primary);
+label {
+    color: var(--md-sys-color-secondary);
+}
+
+.pure-button-primary {
+    background: var(--md-sys-color-primary-container);
 }

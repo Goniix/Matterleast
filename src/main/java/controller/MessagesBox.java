@@ -8,6 +8,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import org.intellij.lang.annotations.Language;
 import pojo.Message;
 import pojo.User;
 import utils.Paths;
@@ -35,9 +36,9 @@ public class MessagesBox extends HttpServlet {
             return;
         }
         int gid;
-        try{
+        try {
             gid = Integer.parseInt(gidParam);
-        }catch(NumberFormatException e){
+        } catch (NumberFormatException e) {
             out.println("<h1>invalid gid</h1>");
             return;
         }
@@ -49,12 +50,20 @@ public class MessagesBox extends HttpServlet {
                 out.println(message.html());
             }
         }
-
-
+        @Language("html") String inputBar = """
+                <div class="inputBar">
+                    <form action="/backleast/%s" method='post' id='inputBar'>
+                        <input type='text' name='message-content'>
+                        <button type="submit" class="pure-button pure-button-primary">Send</button>
+                    </form>
+                </div>
+                """;
+        out.println(inputBar.formatted(Paths.MESSAGES_BOX));
     }
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        super.doPost(req, resp);
+        String content = req.getParameter("message-content");
+        System.out.println("Got message content: " + content);
     }
 }
