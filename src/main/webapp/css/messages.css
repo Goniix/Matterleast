@@ -1,0 +1,30 @@
+:root {
+    margin: 0;
+    padding: 0;
+    color: whitesmoke;
+    --primary-color: #502470;
+    --primary-background: #1b0527;
+    --primary-highlighted: #70246a;
+    --primary-hover: #2a2470;
+    --border-radius: 38px;
+    --default-margin: 9px;
+}
+
+#input-bar {
+    width: 100%;
+}
+
+#input-bar input[type="text"] {
+    outline: none;
+    border: none;
+    background-color: var(--primary-color);
+    height: 2.2em;
+}
+
+#input-bar button[type="submit"] {
+    outline: none;
+    border: none;
+    background-color: var(--primary-hover);
+    height: 2.2em;
+    border-radius: 50px;
+}
