@@ -1,0 +1,36 @@
+:root{
+    margin: 0;
+    padding: 0;
+    color: whitesmoke;
+    --primary-color: #502470;
+    --primary-background: #1b0527;
+    --primary-highlighted: #70246a;
+    --primary-hover: #2a2470;
+    --border-radius: 38px;
+    --default-margin: 9px;
+}
+
+body {
+    background-color: #502470;
+    width: 100vw;
+    height: 100vh;
+}
+/* 
+.main-container, .main-row {
+    width: 100%;
+    margin: 0;
+
+} */
+.round-box {
+background-color: var(--primary-background);
+border-radius: var(--border-radius);
+}
+
+#title-container {
+    margin-bottom: var(--default-margin);
+}
+
+#main-container {
+    padding: 26px;
+}
+
