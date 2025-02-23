@@ -1,6 +1,7 @@
 :root {
     margin: 0;
     padding: 0;
+    height: 100%;
     color: whitesmoke;
     --primary-color: #502470;
     --primary-background: #1b0527;
@@ -10,21 +11,9 @@
     --default-margin: 9px;
 }
 
-#input-bar {
-    width: 100%;
+body {
+    display: flex;
+    flex-direction: column-reverse;
+    height: 90%;
 }
 
-#input-bar input[type="text"] {
-    outline: none;
-    border: none;
-    background-color: var(--primary-color);
-    height: 2.2em;
-}
-
-#input-bar button[type="submit"] {
-    outline: none;
-    border: none;
-    background-color: var(--primary-hover);
-    height: 2.2em;
-    border-radius: 50px;
-}

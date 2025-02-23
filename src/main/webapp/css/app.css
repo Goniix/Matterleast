@@ -24,25 +24,16 @@ body {
     height: 100vh;
 }
 
-/*
-.main-container, .main-row {
-    width: 100%;
-    margin: 0;
-
-} */
 .round-box {
     background-color: var(--primary-background);
     border-radius: var(--border-radius);
 }
 
-#title-container {
-    margin-bottom: var(--default-margin);
-    font-family: "Hammersmith";
-    font-size: 35px;
-    color: whitesmoke;
-    max-height: 2.8em;
-    padding: 10px 25px;
+.highlight-hover:hover {
+    background-color: var(--primary-hover);
 }
+
+
 
 #main-container {
     padding: 20px;
@@ -50,5 +41,60 @@ body {
 
 #main-row {
     height: 100%;
+    margin: 0;
+}
+
+#contacts-col {
+    padding: 0;
+}
+#messages-col {
+    padding-left: var(--default-margin);
+    padding-right: 0;
+}
+
+#title-container {
+    margin-bottom: var(--default-margin);
+    font-family: "Hammersmith", serif;
+    font-size: 35px;
+    color: whitesmoke;
+    max-height: 2.8em;
+    padding: 10px 25px;
+}
+
+#message-bar-container {
+    width: 94%;
+    margin: var(--default-margin) 3%;
+}
+
+#text-input {
+    border: none;
+    background-color: var(--primary-color);
+    height: 2.35em;
+    width: 50%;
+    padding-left: 22px;
+    color: whitesmoke;
+}
+
+#text-input:focus{
+    outline: none;
+}
+
+#file-button, #text-send {
+    padding: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 2.35em;
+    width: 4em;
+}
+
+#file-button {
+    margin-right: -15px;
+}
+
+#text-send {
+    margin-left: -15px;
+    outline: none;
+    border: none;
 }
 
