@@ -1,3 +1,11 @@
+@font-face {
+    font-family: 'Hammersmith';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url(./HammersmithOne-Regular.ttf) format('woff2');
+  }
+
 :root{
     margin: 0;
     padding: 0;
@@ -28,9 +36,17 @@ border-radius: var(--border-radius);
 
 #title-container {
     margin-bottom: var(--default-margin);
+    font-family: "Hammersmith";
+    font-size: 35px;
+    color: whitesmoke;
+    max-height: 2.8em;
+    padding: 10px 25px; 
 }
 
 #main-container {
-    padding: 26px;
+    padding: 20px;
 }
 
+#main-row {
+    height: 100%;
+}
