@@ -16,12 +16,32 @@ import java.util.List;
 
 @WebServlet(Paths.INDEX)
 public class AppFrame extends HttpServlet {
+    public static String getGroupChatsHTML(HttpSession session, HttpServletRequest req) {
+        User user = Auth.getUserFromSession(session);
+        String html = "";
+
+        List<GroupChat> usersGroups = GroupChatDAO.getAllThisUsersGroupChats(user.getUid());
+        if (usersGroups != null) {
+            for (GroupChat groupChat : usersGroups) {
+                html += "<a href='" + req.getContextPath() + Paths.INDEX + "?gid=" + groupChat.getGid() + "' class='btn contact-container round-box highlight-hover'>";
+                html += "<p class='contact-name'>" + groupChat.getGroupName() + "</p>";
+                html += "</a>";
+            }
+        }
+        else {
+            System.out.println("Couldn't fetch " + user.getUid() + " groupChats");
+            return "FETCH_ERROR";
+        }
+        return html;
+    }
+
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         HttpSession session = req.getSession(false);
         if (!Auth.checkSessionIsValid(session)) {
             Paths.redirectTo(req, resp, Paths.AUTH);
-        } else {
+        }
+        else {
             Paths.forwardTo(req, resp, "/WEB-INF/main_frame.jsp");
         }
 
@@ -30,21 +50,5 @@ public class AppFrame extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         super.doPost(req, resp);
-    }
-
-    public static String getGroupChatsHTML(HttpSession session, HttpServletRequest req) {
-        User user = Auth.getUserFromSession(session);
-        String html = "";
-
-        List<GroupChat> usersGroups = GroupChatDAO.getAllThisUsersGroupChats(user.getUid());
-        if (usersGroups != null) {
-            for (GroupChat groupChat : usersGroups) {
-                html+="<li><a href='"+req.getContextPath()+Paths.INDEX+"?gid="+groupChat.getGid()+"'>"+groupChat.getGroupName()+"</a></li>";
-            }
-        } else {
-            System.out.println("Couldn't fetch " + user.getUid() + " groupChats");
-            return "FETCH_ERROR";
-        }
-        return html;
     }
 }

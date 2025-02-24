@@ -8,7 +8,7 @@ import java.util.Objects;
 public final class Message {
     private final String content;
     private final String mid;
-    private final String uid;
+    private final String authorUid;
     private final String gid;
     private final String date;
     private final String authorPseudo;
@@ -16,20 +16,14 @@ public final class Message {
     private Message(String content, String mid, String uid, String gid, String date, String authorPseudo) {
         this.content = content;
         this.mid = mid;
-        this.uid = uid;
+        this.authorUid = uid;
         this.gid = gid;
         this.date = date;
         this.authorPseudo = authorPseudo;
     }
 
     public Message(ResultSet rs) throws SQLException {
-        this(rs.getString("content"),
-                rs.getString("mid"),
-                rs.getString("author_uid"),
-                rs.getString("sent_in_gid"),
-                rs.getString("date"),
-                rs.getString("author_pseudo")
-        );
+        this(rs.getString("content"), rs.getString("mid"), rs.getString("author_uid"), rs.getString("sent_in_gid"), rs.getString("date"), rs.getString("author_pseudo"));
     }
 
     public String content() {
@@ -41,7 +35,7 @@ public final class Message {
     }
 
     public String uid() {
-        return uid;
+        return authorUid;
     }
 
     public String gid() {
@@ -52,30 +46,38 @@ public final class Message {
         return date;
     }
 
-    public String html() {
-        return String.format(
-                "<div class='message'>" +
-                        "<div class='messageAuthor'>%s</div>" +
-                        "<div class='messageContent'>%s</div>" +
-                        "</div>",this.authorPseudo,this.content);
+    public String html(String authUserUid) {
+
+        System.out.println(this.authorUid + "!=" + authUserUid);
+        String messageOwnerClass = (this.authorUid.equals(authUserUid)) ? "yours" : "others";
+
+        String html = """
+                <div class="message-container %s">
+                    <p class="message-Author">%s</p>
+                    <p class="message-content">%s</p>
+                </div>
+                """;
+        return String.format(html, messageOwnerClass, this.authorPseudo, this.content);
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (obj == this) return true;
-        if (obj == null || obj.getClass() != this.getClass()) return false;
+        if (obj == this)
+            return true;
+        if (obj == null || obj.getClass() != this.getClass())
+            return false;
         var that = (Message) obj;
-        return Objects.equals(this.content, that.content) && Objects.equals(this.mid, that.mid) && Objects.equals(this.uid, that.uid) && Objects.equals(this.gid, that.gid) && Objects.equals(this.date, that.date);
+        return Objects.equals(this.content, that.content) && Objects.equals(this.mid, that.mid) && Objects.equals(this.authorUid, that.authorUid) && Objects.equals(this.gid, that.gid) && Objects.equals(this.date, that.date);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(content, mid, uid, gid, date);
+        return Objects.hash(content, mid, authorUid, gid, date);
     }
 
     @Override
     public String toString() {
-        return "Message[" + "content=" + content + ", " + "mid=" + mid + ", " + "uid=" + uid + ", " + "gid=" + gid + ", " + "date=" + date + ']';
+        return "Message[" + "content=" + content + ", " + "mid=" + mid + ", " + "uid=" + authorUid + ", " + "gid=" + gid + ", " + "date=" + date + ']';
     }
 
 }

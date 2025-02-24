@@ -43,16 +43,25 @@ public class MessagesBox extends HttpServlet {
             return;
         }
 
-        User user = Auth.getUserFromSession(session);
-        if (GroupChatDAO.userBelongsToGroupChat(user.getUid(), gid)) {
-            List<Message> messages = MessageDAO.getAllGroupChatMessages(gid);
-            for (Message message : messages) {
-                out.println(message.html());
-            }
+        User authUser = Auth.getUserFromSession(session);
+        if (GroupChatDAO.userBelongsToGroupChat(authUser.getUid(), gid)) {
+            Paths.forwardTo(req, resp, "/WEB-INF/message_box.jsp");
         } else {
             out.println("<h1>You are not allowed to see this group chat</h1>");
         }
     }
+
+    public static String generateMessagesHTML(HttpServletRequest request, HttpSession session){
+        int gid = Integer.parseInt(request.getParameter("gid"));
+        String authUserUid = Auth.getUserFromSession(session).getUid();
+        String resp = "";
+        List<Message> messages = MessageDAO.getAllGroupChatMessages(gid);
+        for (Message message : messages) {
+            resp += message.html(authUserUid);
+        }
+        return resp;
+    }
+
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
