@@ -49,21 +49,21 @@ public class MessagesBox extends HttpServlet {
             for (Message message : messages) {
                 out.println(message.html());
             }
+        } else {
+            out.println("<h1>You are not allowed to see this group chat</h1>");
         }
-        @Language("html") String inputBar = """
-                <div class="inputBar">
-                    <form action="/backleast/%s" method='post' id='inputBar'>
-                        <input type='text' name='message-content'>
-                        <button type="submit" class="pure-button pure-button-primary">Send</button>
-                    </form>
-                </div>
-                """;
-        out.println(inputBar.formatted(Paths.MESSAGES_BOX));
     }
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         String content = req.getParameter("message-content");
         System.out.println("Got message content: " + content);
+        System.out.println("Got gid: " + req.getParameter("gid"));
+        MessageDAO.addMessage(
+                Auth.getUserFromSession(req.getSession()).getUid(),
+                Integer.parseInt(req.getParameter("gid")),
+                content
+        );
+        Paths.redirectTo(req, resp, Paths.INDEX+"?gid="+req.getParameter("gid"));
     }
 }

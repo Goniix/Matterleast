@@ -11,16 +11,14 @@ import java.util.List;
 
 public class MessageDAO {
 
-    public static void addMessage(Message message) {
-        @Language("SQL") String sql = "INSERT INTO message VALUES (?, ?, ?, ?, ?)";
+    public static void addMessage(String uid, Integer gid, String content) {
+        @Language("SQL") String sql = "INSERT INTO message(author_uid, sent_in_gid, content, date) VALUES (?, ?, ?, CURRENT_DATE)";
 
         try (Connector con = new Connector(sql)) {
 
-            con.setString(1, message.content());
-            con.setString(2, message.mid());
-            con.setString(3, message.uid());
-            con.setString(4, message.gid());
-            con.setString(5, message.date());
+            con.setString(1, uid);
+            con.setInt(2, gid);
+            con.setString(3, content);
 
             con.executeUpdate();
         } catch (Exception e) {
