@@ -18,10 +18,12 @@
     --default-margin: 9px;
 }
 
-body {
+body#main-container {
     background-color: #502470;
     width: 100vw;
     height: 100vh;
+    font-family: "Hammersmith", serif;
+
 }
 
 .round-box {
@@ -52,9 +54,14 @@ body {
     padding-right: 0;
 }
 
+#iframe-container {
+    margin-bottom: var(--default-margin);
+    overflow: scroll;
+    border-radius: var(--border-radius);
+}
+
 #title-container {
     margin-bottom: var(--default-margin);
-    font-family: "Hammersmith", serif;
     font-size: 35px;
     color: whitesmoke;
     max-height: 2.8em;
@@ -98,3 +105,16 @@ body {
     border: none;
 }
 
+.contact-container {
+    margin-bottom: var(--default-margin);
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    padding: 9px;
+}
+
+.contact-name {
+    margin: 0;
+    color: white;
+}

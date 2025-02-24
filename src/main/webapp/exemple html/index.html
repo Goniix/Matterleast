@@ -1,64 +1,68 @@
 <!DOCTYPE html>
-<html>
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<link href="../css/bootstrap.css" rel="stylesheet" />
-		<script src="../js/bootstrap.bundle.js" defer></script>
-		<link href="../css/app.css" rel="stylesheet" />
-		<title>Matterleast</title>
-	</head>
-	<body id="main-container" class="container-fluid text-left">
-		<div id="main-row" class="row">
-			<div id="contacts-col" class="col-3 d-flex flex-column">
-				<div id="contacts-list" class="d-flex flex-column round-box flex-grow-1"></div>
-			</div>
-			<div id="messages-col" class="col-9 d-flex flex-column">
-				<div
-					id="title-container"
-					class="round-box d-flex flex-row align-items-center"
-				>
-					Nom du Groupe/Ami
-				</div>
-				<div
-					id="messages-container"
-					class="round-box flex-grow-1 d-flex flex-column"
-				>
-					<div id="iframe-container" class="flex-grow-1">
-						<iframe src="messages.html" width="100%" height="100%"></iframe>
-					</div>
+<html >
+<head >
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<link href="../css/bootstrap.css" rel="stylesheet" />
+	<script src="../js/bootstrap.bundle.js" defer ></script >
+	<link href="../css/app.css" rel="stylesheet" />
+	<title >Matterleast</title >
+</head >
+<body id="main-container" class="container-fluid text-left" >
+<div id="main-row" class="row" >
 
-					<form
-						action="#"
-						method="post"
-						id="message-bar-container"
-						class="d-flex flex-row align-items-center"
-					>
-						<input type="file" id="file-input" style="display: none" />
-						<label for="file-input" id="file-button" class="btn round-box z-1 highlight-hover">
-							<img
-								src="../assets/attach_file_24dp_E8EAED_FILL0_wght400_GRAD0_opsz24.svg"
-								alt="Attach file"
-							/>
-						</label>
+	<div id="contacts-col" class="col-3 d-flex flex-column" >
+		<div id="contacts-list"
+				 class="d-flex flex-column flex-grow-1 overflow-auto" >
+			<!--///////////DYNAMIC/////////////-->
+			<div class="btn contact-container round-box highlight-hover" >
+				<p class="contact-name" >First</p >
+			</div >
 
-						<input
-							type="text"
-							name="message-content"
-							id="text-input"
-							class="flex-grow-1"
-							placeholder="Écrivez un message"
-						/>
+			<div class="btn contact-container round-box highlight-hover" >
+				<p class="contact-name" >Second</p >
+			</div >
+			<!--///////////////////////////////-->
+		</div >
+	</div >
 
-						<button type="submit" class="btn round-box highlight-hover" id="text-send">
-							<img
-								src="../assets/send_24dp_E8EAED_FILL0_wght400_GRAD0_opsz24.svg"
-								alt="send button"
-							/>
-						</button>
-					</form>
-				</div>
-			</div>
-		</div>
-	</body>
-</html>
+	<div id="messages-col" class="col-9 d-flex flex-column" >
+		<div id="title-container"
+				 class="round-box d-flex flex-row align-items-center" >
+			Nom du Groupe/Ami
+		</div >
+		<div id="messages-container"
+				 class="round-box flex-grow-1 d-flex flex-column" >
+			<div id="iframe-container" class="flex-grow-1 position-relative" >
+				<iframe id="messages-iframe" src="messages.html"
+								style="height: 100%; width: 100%; position: absolute;" ></iframe >
+			</div >
+
+			<!--Message Bar-->
+			<form action="#" method="post" id="message-bar-container"
+						class="d-flex flex-row align-items-center" target="messages-iframe">
+				<!--Attach file button-->
+				<input type="file" id="file-input" style="display: none" />
+				<label for="file-input" id="file-button"
+							 class="btn round-box z-1 highlight-hover" >
+					<img src="../assets/attach_file_24dp_E8EAED_FILL0_wght400_GRAD0_opsz24.svg"
+							 alt="Attach file" />
+				</label >
+
+				<!--Message input-->
+				<input type="text" name="message-content" id="text-input"
+							 class="flex-grow-1" placeholder="Écrivez un message" />
+
+				<!--Send button-->
+				<button type="submit" class="btn round-box highlight-hover"
+								id="text-send" >
+					<img src="../assets/send_24dp_E8EAED_FILL0_wght400_GRAD0_opsz24.svg"
+							 alt="send button" />
+				</button >
+
+			</form >
+		</div >
+	</div >
+</div >
+</body >
+</html >
