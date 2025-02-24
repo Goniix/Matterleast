@@ -38,6 +38,11 @@
 <div id="main-row" class="row">
 
     <div id="contacts-col" class="col-3 d-flex flex-column">
+        <div>
+            <form action="${pageContext.request.contextPath}${Paths.LOGOUT}" method="post">
+                <button type="submit" class="btn round-box highlight-hover">Logout</button>
+            </form>
+        </div>
         <div id="contacts-list" class="d-flex flex-column flex-grow-1 overflow-auto">
             <!--///////////DYNAMIC/////////////-->
 <%--            <div class="btn contact-container round-box highlight-hover">--%>
