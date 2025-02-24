@@ -27,6 +27,12 @@
 </div>
 <div class="messageBox">
     <iframe src="${pageContext.request.contextPath}${Paths.MESSAGES_BOX}?gid=${param.get("gid")}" width="600" height="400"></iframe>
+    <div class="inputBar">
+        <form action="${pageContext.request.contextPath}${Paths.MESSAGES_BOX}?gid=${param.get("gid")}" method='post' id='inputBar'>
+            <input type='text' name='message-content'>
+            <button type="submit" class="pure-button pure-button-primary">Send</button>
+        </form>
+    </div>
 </div>
 </body>
 </html>
