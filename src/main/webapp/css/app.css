@@ -120,3 +120,24 @@ p {
     margin: 0;
     color: white;
 }
+
+#user-portrait {
+    padding: 0;
+    border-radius: var(--border-radius);
+    border-width: 2px;
+    margin-bottom: 7px;
+}
+
+#user-portrait:hover {
+    border-color: gray;
+}
+
+#user-portrait:active, #user-portrait:focus {
+    border-color: white;
+}
+
+#user-portrait img {
+    height: 72px;
+    width: 72px;
+    border-radius: var(--border-radius);
+}

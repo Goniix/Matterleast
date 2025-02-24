@@ -5,6 +5,8 @@ import com.jcraft.jsch.JSch;
 import com.jcraft.jsch.JSchException;
 import com.jcraft.jsch.Logger;
 import com.jcraft.jsch.Session;
+import jakarta.servlet.ServletContextEvent;
+import jakarta.servlet.ServletContextListener;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -13,7 +15,7 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.util.Properties;
 
-public class DS {
+public class DS implements ServletContextListener {
     public static final String DEFAULT_DRIVER_CONFIG = "config.postgres.properties"; //NE PAS MODIFIER
     public static final String SSH_DRIVER_CONFIG = "config.postgresSSH.properties"; //NE PAS MODIFIER
     public static final String SSH_USER = "gabriel.redouin-innecco.etu";
@@ -149,6 +151,13 @@ public class DS {
             System.out.println("Could not create tunnel : " + e.getMessage());
         }
         return null;
+    }
+
+    @Override
+    public void contextDestroyed(ServletContextEvent sce) {
+        if (savedsession != null)
+            savedsession.disconnect();
+        ServletContextListener.super.contextDestroyed(sce);
     }
 
     public static class InvalidConnectionException extends Exception {

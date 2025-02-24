@@ -48,7 +48,7 @@ public final class Message {
 
     public String html(String authUserUid) {
 
-        System.out.println(this.authorUid + "!=" + authUserUid);
+//        System.out.println(this.authorUid + "!=" + authUserUid);
         String messageOwnerClass = (this.authorUid.equals(authUserUid)) ? "yours" : "others";
 
         String html = """

@@ -44,15 +44,9 @@
             </form>
         </div>
         <div id="contacts-list" class="d-flex flex-column flex-grow-1 overflow-auto">
-            <!--///////////DYNAMIC/////////////-->
-<%--            <div class="btn contact-container round-box highlight-hover">--%>
-<%--                <p class="contact-name">First</p>--%>
-<%--            </div>--%>
+            <!--///////////DYNAMIC/////////////--><%--            <div class="btn contact-container round-box highlight-hover">--%> <%--                <p class="contact-name">First</p>--%> <%--            </div>--%>
 
-<%--            <div class="btn contact-container round-box highlight-hover">--%>
-<%--                <p class="contact-name">Second</p>--%>
-<%--            </div>--%>
-            <%=AppFrame.getGroupChatsHTML(session,request)%>
+            <%--            <div class="btn contact-container round-box highlight-hover">--%> <%--                <p class="contact-name">Second</p>--%> <%--            </div>--%><%=AppFrame.getGroupChatsHTML(session, request)%>
             <!--///////////////////////////////-->
         </div>
     </div>
@@ -61,7 +55,8 @@
         <div id="title-container" class="round-box d-flex flex-row align-items-center justify-content-between">
             <p>Nom du Groupe/Ami</p>
             <button type="button" class="btn round-box highlight-hover">
-                <img src="${pageContext.request.contextPath}/assets/more_vert_24dp_E8EAED_FILL0_wght400_GRAD0_opsz24.svg" alt="more">
+                <img src="${pageContext.request.contextPath}/assets/more_vert_24dp_E8EAED_FILL0_wght400_GRAD0_opsz24.svg"
+                     alt="more">
             </button>
         </div>
         <div id="messages-container" class="round-box flex-grow-1 d-flex flex-column">
@@ -77,7 +72,8 @@
                 <!--Attach file button-->
                 <input type="file" id="file-input" style="display: none" />
                 <label for="file-input" id="file-button" class="btn round-box z-1 highlight-hover">
-                    <img src="${pageContext.request.contextPath}/assets/attach_file_24dp_E8EAED_FILL0_wght400_GRAD0_opsz24.svg" alt="Attach file" />
+                    <img src="${pageContext.request.contextPath}/assets/attach_file_24dp_E8EAED_FILL0_wght400_GRAD0_opsz24.svg"
+                         alt="Attach file" />
                 </label>
 
                 <!--Message input-->
@@ -86,7 +82,8 @@
 
                 <!--Send button-->
                 <button type="submit" class="btn round-box highlight-hover" id="text-send">
-                    <img src="${pageContext.request.contextPath}/assets/send_24dp_E8EAED_FILL0_wght400_GRAD0_opsz24.svg" alt="send button" />
+                    <img src="${pageContext.request.contextPath}/assets/send_24dp_E8EAED_FILL0_wght400_GRAD0_opsz24.svg"
+                         alt="send button" />
                 </button>
 
             </form>

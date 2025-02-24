@@ -8,7 +8,6 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
-import org.intellij.lang.annotations.Language;
 import pojo.Message;
 import pojo.User;
 import utils.Paths;
@@ -19,6 +18,17 @@ import java.util.List;
 
 @WebServlet(Paths.MESSAGES_BOX)
 public class MessagesBox extends HttpServlet {
+    public static String generateMessagesHTML(HttpServletRequest request, HttpSession session) {
+        int gid = Integer.parseInt(request.getParameter("gid"));
+        String authUserUid = Auth.getUserFromSession(session).getUid();
+        String resp = "";
+        List<Message> messages = MessageDAO.getAllGroupChatMessages(gid);
+        for (Message message : messages) {
+            resp += message.html(authUserUid);
+        }
+        return resp;
+    }
+
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         PrintWriter out = resp.getWriter();
@@ -46,33 +56,20 @@ public class MessagesBox extends HttpServlet {
         User authUser = Auth.getUserFromSession(session);
         if (GroupChatDAO.userBelongsToGroupChat(authUser.getUid(), gid)) {
             Paths.forwardTo(req, resp, "/WEB-INF/message_box.jsp");
-        } else {
+        }
+        else {
             out.println("<h1>You are not allowed to see this group chat</h1>");
         }
     }
 
-    public static String generateMessagesHTML(HttpServletRequest request, HttpSession session){
-        int gid = Integer.parseInt(request.getParameter("gid"));
-        String authUserUid = Auth.getUserFromSession(session).getUid();
-        String resp = "";
-        List<Message> messages = MessageDAO.getAllGroupChatMessages(gid);
-        for (Message message : messages) {
-            resp += message.html(authUserUid);
-        }
-        return resp;
-    }
-
-
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         String content = req.getParameter("message-content");
+        int gid = Integer.parseInt(req.getParameter("gid"));
+        String authorUid = Auth.getUserFromSession(req.getSession()).getUid();
         System.out.println("Got message content: " + content);
-        System.out.println("Got gid: " + req.getParameter("gid"));
-        MessageDAO.addMessage(
-                Auth.getUserFromSession(req.getSession()).getUid(),
-                Integer.parseInt(req.getParameter("gid")),
-                content
-        );
-        Paths.redirectTo(req, resp, Paths.INDEX+"?gid="+req.getParameter("gid"));
+        System.out.println("Got gid: " + gid);
+        MessageDAO.addMessage(authorUid, gid, content);
+        Paths.forwardTo(req, resp, Paths.MESSAGES_BOX + "?gid=" + gid);
     }
 }
