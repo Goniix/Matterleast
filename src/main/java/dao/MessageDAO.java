@@ -12,7 +12,7 @@ import java.util.List;
 public class MessageDAO {
 
     public static void addMessage(String uid, Integer gid, String content) {
-        @Language("SQL") String sql = "INSERT INTO message(author_uid, sent_in_gid, content, date) VALUES (?, ?, ?, CURRENT_DATE)";
+        @Language("SQL") String sql = "INSERT INTO message(author_uid, sent_in_gid, content, date) VALUES (?, ?, ?, NOW())";
 
         try (Connector con = new Connector(sql)) {
 
@@ -90,7 +90,8 @@ public class MessageDAO {
         @Language("SQL")
         String sql = "SELECT mid, author_uid, sent_in_gid, content, date, mluser.pseudo AS author_pseudo " +
                 "FROM message INNER JOIN mluser ON message.author_uid = mluser.uid " +
-                "WHERE sent_in_gid = ?";
+                "WHERE sent_in_gid = ? " +
+                "ORDER BY date ";
 
         List<Message> messages = new ArrayList<>();
 
