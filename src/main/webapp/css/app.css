@@ -26,6 +26,10 @@ body#main-container {
 
 }
 
+p {
+    margin: 0;
+}
+
 .round-box {
     background-color: var(--primary-background);
     border-radius: var(--border-radius);
@@ -34,8 +38,6 @@ body#main-container {
 .highlight-hover:hover {
     background-color: var(--primary-hover);
 }
-
-
 
 #main-container {
     padding: 20px;
