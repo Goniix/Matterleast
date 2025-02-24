@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?PowerDesigner AppLocale="UTF16" ID="{3E3510A9-2D48-4C04-9EEE-F031C7449237}" Label="" LastModificationDate="1739365857" Name="Matterleast" Objects="47" Symbols="18" Type="{1E597170-9350-11D1-AB3C-0020AF71E433}" signature="CDM_DATA_MODEL_XML" version="15.1.0.2850"?>
+<?PowerDesigner AppLocale="UTF16" ID="{3E3510A9-2D48-4C04-9EEE-F031C7449237}" Label="" LastModificationDate="1739365867" Name="Matterleast" Objects="47" Symbols="18" Type="{1E597170-9350-11D1-AB3C-0020AF71E433}" signature="CDM_DATA_MODEL_XML" version="15.1.0.2850"?>
 <!-- Veuillez ne pas modifier ce fichier -->
 
 <Model xmlns:a="attribute" xmlns:c="collection" xmlns:o="object">
@@ -1875,11 +1875,11 @@ LABL 0 Arial,8,N</a:FontList>
 </o:Association>
 <o:Association Id="o40">
 <a:ObjectID>BA47C15B-ED21-426F-AF73-AD787C2CBF20</a:ObjectID>
-<a:Name>sent_on</a:Name>
-<a:Code>SENT_ON</a:Code>
+<a:Name>sent_in</a:Name>
+<a:Code>SENT_IN</a:Code>
 <a:CreationDate>1739177143</a:CreationDate>
 <a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1739365458</a:ModificationDate>
+<a:ModificationDate>1739365867</a:ModificationDate>
 <a:Modifier>sun28</a:Modifier>
 </o:Association>
 <o:Association Id="o41">
