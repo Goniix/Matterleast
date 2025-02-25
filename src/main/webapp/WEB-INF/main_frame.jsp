@@ -32,6 +32,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link href="${pageContext.request.contextPath}/css/bootstrap.css" rel="stylesheet" />
     <script src="${pageContext.request.contextPath}/js/bootstrap.bundle.js" defer></script>
+    <script src="${pageContext.request.contextPath}/js/app_frame.js" defer></script>
     <link href="${pageContext.request.contextPath}/css/app.css" rel="stylesheet" />
     <title>Matterleast</title>
 </head>
@@ -107,7 +108,7 @@
 
             <!--Message Bar-->
             <form action="${pageContext.request.contextPath}${Paths.MESSAGES_BOX}?gid=${param.get("gid")}" method="post"
-                  id="message-bar-container" class="d-flex flex-row align-items-center" target="messages-iframe">
+                  id="message-bar-container" class="d-flex flex-row align-items-center" target="messages-iframe" autocomplete="off">
                 <!--Attach file button-->
                 <input type="file" id="file-input" style="display: none" />
                 <label for="file-input" id="file-button" class="btn round-box z-1 highlight-hover">
