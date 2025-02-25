@@ -1,5 +1,10 @@
 document.addEventListener("DOMContentLoaded", (e) => {
     const messageContainer = document.querySelector("#messages-scroll-container");
-    messageContainer.firstElementChild.scrollIntoView();
+
+    document.documentElement.style.scrollBehavior = 'auto';
+
+    messageContainer.firstElementChild.scrollIntoView({ behavior: 'auto' });
+
+    document.documentElement.style.scrollBehavior = '';
 });
 
