@@ -64,4 +64,14 @@ public class User {
     public int hashCode() {
         return Objects.hash(uid, pseudo, email, password);
     }
+
+    @Override
+    public String toString() {
+        return "User{" +
+                "uid='" + uid + '\'' +
+                ", pseudo='" + pseudo + '\'' +
+                ", email='" + email + '\'' +
+                ", password='" + password + '\'' +
+                '}';
+    }
 }

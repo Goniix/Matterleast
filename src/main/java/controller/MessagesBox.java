@@ -67,8 +67,6 @@ public class MessagesBox extends HttpServlet {
         String content = req.getParameter("message-content");
         int gid = Integer.parseInt(req.getParameter("gid"));
         String authorUid = Auth.getUserFromSession(req.getSession()).getUid();
-        System.out.println("Got message content: " + content);
-        System.out.println("Got gid: " + gid);
         MessageDAO.addMessage(authorUid, gid, content);
         Paths.redirectTo(req, resp, Paths.MESSAGES_BOX + "?gid=" + gid);
     }
