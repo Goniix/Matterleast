@@ -33,7 +33,7 @@ public class UserDao {
 
     }
 
-    public static User findById(String uid) throws SQLException {
+    public static User findById(String uid) {
         @Language("SQL")
         String sql = "SELECT * FROM mluser WHERE uid = ?";
 
@@ -105,6 +105,23 @@ public class UserDao {
         try (Connector con = new Connector(sql)) {
             con.setString(1, uid);
             con.setString(2, friend_uid);
+
+            con.executeUpdate();
+        } catch (Exception e) {
+            System.out.println("Query failed: " + e.getMessage());
+        }
+    }
+
+    public static void ModifyUser(String oldUid, String newUid, String pseudo, String email, String password) {
+        @Language("SQL")
+        String sql = "UPDATE mluser SET uid = ?, pseudo = ?, email = ?, password = ? WHERE uid = ?";
+
+        try (Connector con = new Connector(sql)) {
+            con.setString(1, newUid);
+            con.setString(2, pseudo);
+            con.setString(3, email);
+            con.setString(4, password);
+            con.setString(5, oldUid);
 
             con.executeUpdate();
         } catch (Exception e) {

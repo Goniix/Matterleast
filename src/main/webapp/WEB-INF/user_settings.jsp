@@ -7,6 +7,7 @@
 --%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ page import="utils.Paths" %>
+<%@ page import="pojo.User" %>
 <html>
 <head>
     <meta charset="utf-8" />
@@ -27,8 +28,19 @@
 
         <form action="${pageContext.request.contextPath}${Paths.USER_SETTINGS}" method="post" class="pure-form pure-form-stacked login-form">
             <fieldset>
+                <%User currentUser = (User) (request.getAttribute("user"));%>
 
-                <input id="uid" name="uid" placeholder="New Username" type="text"/>
+                <label for="uid">UID :</label>
+                <input id="uid" name="uid" value="<%=currentUser.getUid()%>" type="text"/>
+
+                <label for="pseudo">Pseudo :</label>
+                <input id="pseudo" name="pseudo" value="<%=currentUser.getPseudo()%>" type="text"/>
+
+                <label for="email">Email :</label>
+                <input id="email" name="email" value="<%=currentUser.getEmail()%>" type="text"/>
+
+                <label for="password">Password :</label>
+                <input id="password" name="password" value="<%=currentUser.getPassword()%>" type="text"/>
 
                 <button type="submit" class="pure-button pure-button-primary" id="confirm-button">Confirm</button>
             </fieldset>
