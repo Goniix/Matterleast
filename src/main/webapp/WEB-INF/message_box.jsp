@@ -1,4 +1,4 @@
-<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ page contentType="text/html;charset=UTF-8" %>
 <%@ page import="controller.MessagesBox" %>
 
 <!DOCTYPE html>
@@ -8,6 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link href="${pageContext.request.contextPath}/css/bootstrap.css" rel="stylesheet" />
     <script src="${pageContext.request.contextPath}/js/bootstrap.bundle.js" defer></script>
+    <script src="${pageContext.request.contextPath}/js/messageBox.js" defer></script>
 
     <link href="${pageContext.request.contextPath}/css/messages.css" rel="stylesheet" />
     <title>Messages</title>

@@ -41,7 +41,8 @@
     <div id="contacts-col" class="col-3 d-flex flex-column">
         <div class="dropdown">
             <button id="user-portrait" class="btn" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                <img src="${pageContext.request.contextPath}/assets/jmlp.png" alt="lui"> <!-- TODO portrait dynamique -->
+                <img src="${pageContext.request.contextPath}/assets/jmlp.png" alt="lui">
+                <!-- TODO portrait dynamique -->
             </button>
             <ul class="dropdown-menu">
                 <li><a class="dropdown-item" href="#">
@@ -63,10 +64,39 @@
     <div id="messages-col" class="col-9 d-flex flex-column">
         <div id="title-container" class="round-box d-flex flex-row align-items-center justify-content-between">
             <p>Nom du Groupe/Ami</p>
+            <%--
             <button type="button" class="btn round-box highlight-hover">
                 <img src="${pageContext.request.contextPath}/assets/more_vert_24dp_E8EAED_FILL0_wght400_GRAD0_opsz24.svg"
                      alt="more">
             </button>
+            --%>
+
+            <div class="dropdown">
+                <button type="button" class="btn round-box highlight-hover" data-bs-toggle="dropdown"
+                        aria-expanded="false">
+                    <img src="${pageContext.request.contextPath}/assets/more_vert_24dp_E8EAED_FILL0_wght400_GRAD0_opsz24.svg"
+                         alt="more">
+                </button>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="#">
+                        <img src="${pageContext.request.contextPath}/assets/icons/black/person_add_24dp_000000_FILL0_wght400_GRAD0_opsz24.svg"
+                             alt="add friend icon">
+                        Add friend</a></li>
+                    <li><a class="dropdown-item" href="#">
+                        <img src="${pageContext.request.contextPath}/assets/icons/black/edit_24dp_000000_FILL0_wght400_GRAD0_opsz24.svg"
+                             alt="edit group icon">
+                        Edit group</a></li>
+                    <li><a class="dropdown-item" href="#">
+                        <img src="${pageContext.request.contextPath}/assets/icons/black/hardware_24dp_000000_FILL0_wght400_GRAD0_opsz24.svg"
+                             alt="ban user icon">
+                        Ban user</a></li>
+                    <li><a class="dropdown-item" href="#">
+                        <img src="${pageContext.request.contextPath}/assets/icons/black/logout_24dp_000000_FILL0_wght400_GRAD0_opsz24.svg"
+                             alt="quit group icon">
+                        Quit group</a></li>
+                </ul>
+            </div>
+
         </div>
         <div id="messages-container" class="round-box flex-grow-1 d-flex flex-column">
             <div id="iframe-container" class="flex-grow-1 position-relative">

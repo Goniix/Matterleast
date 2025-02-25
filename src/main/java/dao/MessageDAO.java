@@ -91,7 +91,7 @@ public class MessageDAO {
         String sql = "SELECT mid, author_uid, sent_in_gid, content, date, mluser.pseudo AS author_pseudo " +
                 "FROM message INNER JOIN mluser ON message.author_uid = mluser.uid " +
                 "WHERE sent_in_gid = ? " +
-                "ORDER BY date ";
+                "ORDER BY date DESC ";
 
         List<Message> messages = new ArrayList<>();
 

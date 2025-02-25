@@ -70,6 +70,6 @@ public class MessagesBox extends HttpServlet {
         System.out.println("Got message content: " + content);
         System.out.println("Got gid: " + gid);
         MessageDAO.addMessage(authorUid, gid, content);
-        Paths.forwardTo(req, resp, Paths.MESSAGES_BOX + "?gid=" + gid);
+        Paths.redirectTo(req, resp, Paths.MESSAGES_BOX + "?gid=" + gid);
     }
 }
