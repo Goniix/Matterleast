@@ -50,7 +50,9 @@ p {
 
 #contacts-col {
     padding: 0;
+    /*min-height: fit-content;*/
 }
+
 #messages-col {
     padding-left: var(--default-margin);
     padding-right: 0;
@@ -58,7 +60,7 @@ p {
 
 #iframe-container {
     margin-bottom: var(--default-margin);
-    overflow: scroll;
+    overflow: hidden;
     border-radius: var(--border-radius);
 }
 

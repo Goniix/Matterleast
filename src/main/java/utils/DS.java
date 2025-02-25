@@ -99,7 +99,7 @@ public class DS implements ServletContextListener {
                 System.out.println("Tunnel is not enabled");
             Class.forName(sqlDriver);
             con = DriverManager.getConnection(url, login, password);
-            System.out.println("Connection successful");
+            System.out.println("[Connection successful]");
             return con;
         } catch (ClassNotFoundException e) {
             System.out.println("DS: could not find driver: " + e.getMessage());

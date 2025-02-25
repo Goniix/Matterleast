@@ -65,12 +65,6 @@
     <div id="messages-col" class="col-9 d-flex flex-column">
         <div id="title-container" class="round-box d-flex flex-row align-items-center justify-content-between">
             <p>Nom du Groupe/Ami</p>
-            <%--
-            <button type="button" class="btn round-box highlight-hover">
-                <img src="${pageContext.request.contextPath}/assets/more_vert_24dp_E8EAED_FILL0_wght400_GRAD0_opsz24.svg"
-                     alt="more">
-            </button>
-            --%>
 
             <div class="dropdown">
                 <button type="button" class="btn round-box highlight-hover" data-bs-toggle="dropdown"
