@@ -45,7 +45,7 @@
                 <!-- TODO portrait dynamique -->
             </button>
             <ul class="dropdown-menu">
-                <li><a class="dropdown-item" href="#">
+                <li><a class="dropdown-item" href="${pageContext.request.contextPath}${Paths.USER_SETTINGS}">
                     <img src="${pageContext.request.contextPath}/assets/icons/black/settings_24dp_000000_FILL0_wght400_GRAD0_opsz24.svg"
                          alt="settings icon">
                     Settings</a></li>
