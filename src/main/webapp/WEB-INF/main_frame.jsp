@@ -1,6 +1,7 @@
 <%@ page import="controller.AppFrame" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ page import="utils.Paths" %>
+<%@ page import="controller.Logout" %>
 <%--<!DOCTYPE html>--%>
 <%--<html>--%>
 <%--<head>--%>
@@ -38,16 +39,24 @@
 <div id="main-row" class="row">
 
     <div id="contacts-col" class="col-3 d-flex flex-column">
-        <div>
-            <form action="${pageContext.request.contextPath}${Paths.LOGOUT}" method="post">
-                <button type="submit" class="btn round-box highlight-hover">Logout</button>
-            </form>
+        <div class="dropdown">
+            <button id="user-portrait" class="btn" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <img src="${pageContext.request.contextPath}/assets/jmlp.png" alt="lui"> <!-- TODO portrait dynamique -->
+            </button>
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#">
+                    <img src="${pageContext.request.contextPath}/assets/icons/black/settings_24dp_000000_FILL0_wght400_GRAD0_opsz24.svg"
+                         alt="settings icon">
+                    Settings</a></li>
+                <li><a class="dropdown-item" href="${pageContext.request.contextPath}${Paths.LOGOUT}">
+                    <img src="${pageContext.request.contextPath}/assets/icons/black/logout_24dp_000000_FILL0_wght400_GRAD0_opsz24.svg"
+                         alt="logout icon">
+                    Logout</a></li>
+            </ul>
         </div>
-        <div id="contacts-list" class="d-flex flex-column flex-grow-1 overflow-auto">
-            <!--///////////DYNAMIC/////////////--><%--            <div class="btn contact-container round-box highlight-hover">--%> <%--                <p class="contact-name">First</p>--%> <%--            </div>--%>
 
-            <%--            <div class="btn contact-container round-box highlight-hover">--%> <%--                <p class="contact-name">Second</p>--%> <%--            </div>--%><%=AppFrame.getGroupChatsHTML(session, request)%>
-            <!--///////////////////////////////-->
+        <div id="contacts-list" class="d-flex flex-column flex-grow-1 overflow-auto">
+            <%=AppFrame.getGroupChatsHTML(session, request)%>
         </div>
     </div>
 

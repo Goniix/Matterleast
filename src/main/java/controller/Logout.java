@@ -9,13 +9,11 @@ import utils.Paths;
 
 import java.io.IOException;
 
-import static utils.Paths.redirectTo;
-
 @WebServlet(Paths.LOGOUT)
 public class Logout extends HttpServlet {
     @Override
-    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         req.getSession().invalidate();
-        redirectTo(req, resp, Paths.AUTH);
+        Paths.redirectTo(req, resp, Paths.AUTH);
     }
 }
