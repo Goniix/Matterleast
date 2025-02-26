@@ -42,9 +42,16 @@ public class AppFrame extends HttpServlet {
             Paths.redirectTo(req, resp, Paths.AUTH);
         }
         else {
+            String view = req.getParameter("view");
+            if (view != null && view.equals("friends")) {
+                req.setAttribute("view", "friends");
+            }
+            else {
+                req.setAttribute("view", "groups");
+            }
             Paths.forwardTo(req, resp, "/WEB-INF/main_frame.jsp");
-        }
 
+        }
     }
 
     @Override

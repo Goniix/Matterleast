@@ -2,8 +2,33 @@ const messageBarForm = document.querySelector('#message-bar-container');
 messageBarForm.addEventListener('submit', (event) => {
     event.preventDefault();
     const message = messageBarForm.querySelector('#text-input');
-    if(message.value.length > 0) {
+    if (message.value.length > 0) {
         messageBarForm.submit();
     }
     messageBarForm.reset();
 })
+
+const viewSwitch = document.querySelector('#view-switch');
+viewSwitch.addEventListener('click', (event) => {
+    event.preventDefault();
+    const viewGroups = document.querySelector('#view-groups');
+    const viewFriends = document.querySelector('#view-friends');
+    if (viewSwitch.classList.contains('left')) {
+        switchViewToFriends(viewGroups, viewFriends)
+    } else if (viewSwitch.classList.contains('right')) {
+        switchViewToGroup(viewGroups, viewFriends)
+    }
+
+})
+
+function switchViewToGroup(viewGroups,viewFriends) {
+    viewSwitch.classList.replace('right','left');
+    viewFriends.classList.add('d-none');
+    viewGroups.classList.remove('d-none');
+}
+
+function switchViewToFriends(viewGroups,viewFriends) {
+    viewSwitch.classList.replace('left','right');
+    viewGroups.classList.add('d-none');
+    viewFriends.classList.remove('d-none');
+}

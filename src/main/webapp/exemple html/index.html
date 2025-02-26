@@ -6,6 +6,7 @@
 	<link href="../css/bootstrap.css" rel="stylesheet" />
 	<script src="../js/bootstrap.bundle.js" defer></script>
 	<link href="../css/app.css" rel="stylesheet" />
+	<script src="../js/app_frame.js" defer></script>
 	<title>Matterleast</title>
 </head>
 <body id="main-container" class="container-fluid text-left">
@@ -13,8 +14,8 @@
 
 	<div id="contacts-col" class="col-sm-2 col-lg-1 col-4 d-flex flex-column">
 
-		<div class="dropdown">
-			<button id="user-portrait" class="btn" type="button" data-bs-toggle="dropdown"
+		<div class="dropdown-center d-flex flex-row justify-content-center">
+			<button id="user-portrait" class="btn highlight-hover" type="button" data-bs-toggle="dropdown"
 							aria-expanded="false">
 				<img src="../assets/jmlp.png" alt="lui">
 			</button>
@@ -30,16 +31,44 @@
 			</ul>
 		</div>
 
-		<div id="contacts-list" class="d-flex flex-column flex-grow-1 overflow-auto">
-			<!--///////////DYNAMIC/////////////-->
-			<a href="index.html" class="btn contact-container round-box highlight-hover">
-				<p class="contact-name">First</p>
-			</a>
+		<button id="view-switch" class="btn round-box d-flex justify-content-around left" type="button">
+			<img src="../assets/group_24dp_E8EAED_FILL0_wght400_GRAD0_opsz24.svg" alt="group button"
+					 class="left-icon">
+			<img src="../assets/person_24dp_E8EAED_FILL0_wght400_GRAD0_opsz24.svg" alt="group button"
+					 class="right-icon">
+		</button>
 
-			<a href="index.html" class="btn contact-container round-box highlight-hover">
-				<p class="contact-name">Second</p>
-			</a>
-			<!--///////////////////////////////-->
+		<div id="add-contact"
+				 class="btn d-flex flex-direction-row justify-content-between align-items-center round-box highlight-hover">
+			<img src="../assets/group_add_24dp_E8EAED_FILL0_wght400_GRAD0_opsz24.svg"
+					 alt="add contact button" width="24" height="24">
+			<p>New group</p>
+		</div>
+
+		<div id="contacts-list" class="d-flex flex-column flex-grow-1 overflow-auto">
+			<div id="view-groups">
+				<!--///////////DYNAMIC/////////////-->
+				<a href="index.html" class="btn contact-container round-box highlight-hover">
+					<p class="contact-name">First Group</p>
+				</a>
+
+				<a href="index.html" class="btn contact-container round-box highlight-hover">
+					<p class="contact-name">Second Group</p>
+				</a>
+				<!--///////////////////////////////-->
+			</div>
+			<div id="view-friends" class="d-none">
+				<!--///////////DYNAMIC/////////////-->
+				<a href="index.html" class="btn contact-container round-box highlight-hover">
+					<p class="contact-name">First Friend</p>
+				</a>
+
+				<a href="index.html" class="btn contact-container round-box highlight-hover">
+					<p class="contact-name">Second Friend</p>
+				</a>
+				<!--///////////////////////////////-->
+			</div>
+
 		</div>
 	</div>
 

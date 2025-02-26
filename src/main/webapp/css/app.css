@@ -35,8 +35,13 @@ p {
     border-radius: var(--border-radius);
 }
 
-.highlight-hover:hover {
+.highlight-hover {
+    border-width: 2px;
+}
+
+.highlight-hover:hover , .highlight-hover:active {
     background-color: var(--primary-hover);
+    border-color: white;
 }
 
 #main-container {
@@ -106,7 +111,6 @@ p {
 #text-send {
     margin-left: -15px;
     outline: none;
-    border: none;
 }
 
 .contact-container {
@@ -116,6 +120,7 @@ p {
     align-items: center;
     justify-content: center;
     padding: 9px;
+    background-color: var(--primary-highlighted);
 }
 
 .contact-name {
@@ -126,16 +131,7 @@ p {
 #user-portrait {
     padding: 0;
     border-radius: var(--border-radius);
-    border-width: 2px;
     margin-bottom: 7px;
-}
-
-#user-portrait:hover {
-    border-color: gray;
-}
-
-#user-portrait:active, #user-portrait:focus {
-    border-color: white;
 }
 
 #user-portrait img {
@@ -143,3 +139,73 @@ p {
     width: 72px;
     border-radius: var(--border-radius);
 }
+
+#contacts-list {
+    border-radius: 25px;
+    background-color: var(--primary-background);
+    padding: 6px;
+}
+
+#view-switch {
+    margin-bottom: var(--default-margin);
+    padding: var(--default-margin);
+}
+
+#add-contact {
+    margin-bottom: var(--default-margin);
+    padding: var(--default-margin);
+    padding-left: 20px;
+    padding-right: 20px;
+    background-color: var(--primary-highlighted);
+
+}
+
+#add-contact:hover {
+    background-color: var(--primary-hover);
+}
+
+#add-contact p {
+    margin: 0;
+    color: white;
+}
+
+/*TOGGLE MACHINE*/
+
+
+#view-switch {
+    background-color: var(--primary-background);
+    position: relative;
+}
+
+#view-switch img {
+    position: relative;
+    z-index: 1;
+}
+#view-switch::before{
+    position: absolute;
+    content: "";
+    background-color: var(--primary-highlighted);
+    border-radius: 20px;
+    border-width: 2px;
+    border-style: solid; /* Required for border to show */
+    border-color: var(--primary-background); /* Match parent background or use custom color */
+    top: 3px;
+    bottom: 3px;
+    width: 51.75%;
+    left: 3px;
+
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+#view-switch:hover::before {
+    background-color: var(--primary-hover);
+    border-color: white;
+}
+
+#view-switch.right::before {
+    transform: translateX(calc(100% - 11px)); /* 100% of pseudo-element width - 3px*2 */
+}
+
+
