@@ -1,8 +1,12 @@
+INSERT INTO PICTURES (IID, IMAGE, IMAGE_TYPE) VALUES
+                                  (0, 'pleindebytesomguneimage', 'png'),
+                                  (1, 'pleindebytesomguneimage', 'png');
+
 -- Utilisateurs simplifiés
-INSERT INTO MLUSER (UID, PSEUDO, EMAIL, PASSWORD) VALUES
-                                                      ('U1', 'Alice', 'alice@example.com', 'pass123'),
-                                                      ('U2', 'Bob', 'bob@example.com', 'pass456'),
-                                                      ('U3', 'Charlie', 'charlie@example.com', 'pass789');
+INSERT INTO MLUSER (UID, IID, PSEUDO, EMAIL, PASSWORD) VALUES
+                                                      ('U1', 0, 'Alice', 'alice@example.com', 'pass123'),
+                                                      ('U2', 0, 'Bob', 'bob@example.com', 'pass456'),
+                                                      ('U3', 0, 'Charlie', 'charlie@example.com', 'pass789');
 
 -- Amitiés (relations bidirectionnelles)
 INSERT INTO FRIEND_WITH (UID, FRIEND_UID) VALUES
@@ -11,9 +15,9 @@ INSERT INTO FRIEND_WITH (UID, FRIEND_UID) VALUES
                                               ('U2', 'U3'), ('U3', 'U2');
 
 -- Groupes
-INSERT INTO GROUPCHAT (OWNER_UID, GROUP_NAME) VALUES
-                                                  ('U1', 'Projet X'),
-                                                  ('U2', 'Amis');
+INSERT INTO GROUPCHAT (OWNER_UID, IID, GROUP_NAME) VALUES
+                                                  ('U1', 1, 'Projet X'),
+                                                  ('U2', 1, 'Amis');
 
 -- Membres des groupes (GID 1 et 2)
 INSERT INTO MEMBER_OF (UID, GID) VALUES
