@@ -16,14 +16,14 @@ import java.util.List;
 
 @WebServlet(Paths.INDEX)
 public class AppFrame extends HttpServlet {
-    public static String getGroupChatsHTML(HttpSession session, HttpServletRequest req) {
-        User user = Auth.getUserFromSession(session);
+    public static String getGroupChatsHTML(HttpServletRequest req) {
+        User user = Auth.getUserFromSession(req.getSession(false));
         String html = "";
 
         List<GroupChat> usersGroups = GroupChatDAO.getAllThisUsersGroupChats(user.getUid());
         if (usersGroups != null) {
             for (GroupChat groupChat : usersGroups) {
-                html += "<a href='" + req.getContextPath() + Paths.INDEX + "?gid=" + groupChat.getGid() + "' class='btn contact-container round-box highlight-hover'>";
+                html += "<a href='" + req.getContextPath() + Paths.INDEX + "?gid=" + groupChat.getGid() + "&gname="+groupChat.getGroupName()+"' class='btn contact-container round-box highlight-hover'>";
                 html += "<p class='contact-name'>" + groupChat.getGroupName() + "</p>";
                 html += "</a>";
             }
@@ -49,7 +49,7 @@ public class AppFrame extends HttpServlet {
             else {
                 req.setAttribute("view", "groups");
             }
-            Paths.forwardTo(req, resp, "/WEB-INF/main_frame.jsp");
+            Paths.forwardTo(req, resp, "/WEB-INF/app.jsp");
 
         }
     }

@@ -8,6 +8,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import org.intellij.lang.annotations.Language;
 import pojo.Message;
 import pojo.User;
 import utils.Paths;
@@ -42,7 +43,7 @@ public class MessagesBox extends HttpServlet {
 
         String gidParam = req.getParameter("gid");
         if (gidParam == null || gidParam.isEmpty()) {
-            out.println("<h1>You need to select a group</h1>");
+            Paths.forwardTo(req, resp, "/WEB-INF/no_thread.jsp");
             return;
         }
         int gid;
@@ -65,9 +66,15 @@ public class MessagesBox extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         String content = req.getParameter("message-content");
-        int gid = Integer.parseInt(req.getParameter("gid"));
-        String authorUid = Auth.getUserFromSession(req.getSession()).getUid();
-        MessageDAO.addMessage(authorUid, gid, content);
-        Paths.redirectTo(req, resp, Paths.MESSAGES_BOX + "?gid=" + gid);
+//        Integer gid = null;
+        try {
+            Integer gid = Integer.parseInt(req.getParameter("gid"));
+            String authorUid = Auth.getUserFromSession(req.getSession()).getUid();
+            MessageDAO.addMessage(authorUid, gid, content);
+            Paths.redirectTo(req, resp, Paths.MESSAGES_BOX + "?gid=" + gid);
+        }catch (NumberFormatException e) {
+            Paths.redirectTo(req, resp, "/WEB-INF/no_thread.jsp");
+        }
+
     }
 }

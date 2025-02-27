@@ -24,7 +24,6 @@ public class Auth extends HttpServlet {
         if (session == null)
             return false;
         User login = getUserFromSession(session);
-        System.out.println("login: " + login);
         return login != null;
     }
 
