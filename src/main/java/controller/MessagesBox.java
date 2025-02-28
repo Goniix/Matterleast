@@ -3,12 +3,9 @@ package controller;
 import dao.GroupChatDAO;
 import dao.MessageDAO;
 import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.MultipartConfig;
 import jakarta.servlet.annotation.WebServlet;
-import jakarta.servlet.http.HttpServlet;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.HttpSession;
-import org.intellij.lang.annotations.Language;
+import jakarta.servlet.http.*;
 import pojo.Message;
 import pojo.User;
 import utils.Paths;
@@ -18,6 +15,7 @@ import java.io.PrintWriter;
 import java.util.List;
 
 @WebServlet(Paths.MESSAGES_BOX)
+@MultipartConfig
 public class MessagesBox extends HttpServlet {
     public static String generateMessagesHTML(HttpServletRequest request, HttpSession session) {
         int gid = Integer.parseInt(request.getParameter("gid"));
@@ -57,8 +55,7 @@ public class MessagesBox extends HttpServlet {
         User authUser = Auth.getUserFromSession(session);
         if (GroupChatDAO.userBelongsToGroupChat(authUser.getUid(), gid)) {
             Paths.forwardTo(req, resp, "/WEB-INF/message_box.jsp");
-        }
-        else {
+        } else {
             out.println("<h1>You are not allowed to see this group chat</h1>");
         }
     }
@@ -66,13 +63,29 @@ public class MessagesBox extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         String content = req.getParameter("message-content");
-//        Integer gid = null;
+
         try {
             Integer gid = Integer.parseInt(req.getParameter("gid"));
             String authorUid = Auth.getUserFromSession(req.getSession()).getUid();
-            MessageDAO.addMessage(authorUid, gid, content);
+
+            Part imagePart = req.getPart("file-input");
+
+            if (imagePart != null && imagePart.getSize() > 0) {
+                // #1 Etape : upload l'image dans la database
+                byte[] imageData = null;
+                imageData = imagePart.getInputStream().readAllBytes();
+                String image_type = imagePart.getContentType();
+                Integer iid = MessageDAO.addPicture(imageData, image_type);
+                imagePart.getInputStream().close();
+
+                // #2 Etape : ajouter le message dans la database avec l'iid de l'image
+                MessageDAO.addMessage(authorUid, gid, iid, content);
+            }else{
+                MessageDAO.addMessage(authorUid, gid, content);
+            }
+
             Paths.redirectTo(req, resp, Paths.MESSAGES_BOX + "?gid=" + gid);
-        }catch (NumberFormatException e) {
+        } catch (NumberFormatException e) {
             Paths.redirectTo(req, resp, "/WEB-INF/no_thread.jsp");
         }
 

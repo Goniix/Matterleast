@@ -103,7 +103,7 @@
 
             <!--Message Bar-->
             <form action="${pageContext.request.contextPath}${Paths.MESSAGES_BOX}?gid=${param.get("gid")}" method="post"
-                  id="message-bar-container" class="d-flex flex-row align-items-center" target="messages-iframe"
+                  enctype="multipart/form-data" accept="image/*" id="message-bar-container" class="d-flex flex-row align-items-center" target="messages-iframe"
                   autocomplete="off">
                 <!--Attach file button-->
                 <input type="file" id="file-input" style="display: none" />

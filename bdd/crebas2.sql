@@ -14,7 +14,7 @@ drop table if exists MESSAGE cascade;
 
 drop table if exists MLUSER cascade;
 
-drop table if exists PICTURES cascade;
+drop table if exists PICTURE cascade;
 
 /*==============================================================*/
 /* Table : FRIEND_WITH                                          */
@@ -71,13 +71,13 @@ create table MLUSER (
 );
 
 /*==============================================================*/
-/* Table : PICTURES                                             */
+/* Table : PICTURE                                             */
 /*==============================================================*/
-create table PICTURES (
+create table PICTURE (
    IID                  SERIAL               not null,
-   IMAGE                CHAR(64000)          null,
+   IMAGE                BYTEA          null,
    IMAGE_TYPE           VARCHAR(4)           null,
-   constraint PK_PICTURES primary key (IID)
+   constraint PK_PICTURE primary key (IID)
 );
 
 alter table FRIEND_WITH
@@ -91,8 +91,8 @@ alter table FRIEND_WITH
       on delete cascade on update cascade;
 
 alter table GROUPCHAT
-   add constraint FK_GROUPCHA_HAS_GROUP_PICTURES foreign key (IID)
-      references PICTURES (IID)
+   add constraint FK_GROUPCHA_HAS_GROUP_PICTURE foreign key (IID)
+      references PICTURE (IID)
       on delete cascade on update cascade;
 
 alter table GROUPCHAT
@@ -116,8 +116,8 @@ alter table MESSAGE
       on delete cascade on update cascade;
 
 alter table MESSAGE
-   add constraint FK_MESSAGE_MAY_CONTA_PICTURES foreign key (IID)
-      references PICTURES (IID)
+   add constraint FK_MESSAGE_MAY_CONTA_PICTURE foreign key (IID)
+      references PICTURE (IID)
       on delete cascade on update cascade;
 
 alter table MESSAGE
@@ -126,7 +126,7 @@ alter table MESSAGE
       on delete cascade on update cascade;
 
 alter table MLUSER
-   add constraint FK_MLUSER_HAS_PROFI_PICTURES foreign key (IID)
-      references PICTURES (IID)
+   add constraint FK_MLUSER_HAS_PROFI_PICTURE foreign key (IID)
+      references PICTURE (IID)
       on delete cascade on update cascade;
 
