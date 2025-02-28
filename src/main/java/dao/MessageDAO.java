@@ -27,7 +27,7 @@ public class MessageDAO {
     }
 
     public static void addMessage(String uid, Integer gid, Integer iid, String content) {
-        @Language("SQL") String sql = "INSERT INTO message(author_uid, sent_in_gid, iid, content, date) VALUES (?, ?, ?, NOW())";
+        @Language("SQL") String sql = "INSERT INTO message(author_uid, sent_in_gid, iid, content, date) VALUES (?, ?, ?, ?, NOW())";
 
         try (Connector con = new Connector(sql)) {
 

@@ -69,6 +69,7 @@ public class MessagesBox extends HttpServlet {
             String authorUid = Auth.getUserFromSession(req.getSession()).getUid();
 
             Part imagePart = req.getPart("file-input");
+            System.out.println("\n\nimagePart = " + imagePart + "\n\n");
 
             if (imagePart != null && imagePart.getSize() > 0) {
                 // #1 Etape : upload l'image dans la database

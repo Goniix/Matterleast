@@ -76,7 +76,7 @@ create table MLUSER (
 create table PICTURE (
    IID                  SERIAL               not null,
    IMAGE                BYTEA          null,
-   IMAGE_TYPE           VARCHAR(4)           null,
+   IMAGE_TYPE           VARCHAR(13)           null,
    constraint PK_PICTURE primary key (IID)
 );
 

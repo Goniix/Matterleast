@@ -106,7 +106,7 @@
                   enctype="multipart/form-data" accept="image/*" id="message-bar-container" class="d-flex flex-row align-items-center" target="messages-iframe"
                   autocomplete="off">
                 <!--Attach file button-->
-                <input type="file" id="file-input" style="display: none" />
+                <input type="file" id="file-input" name="file-input" style="display: none" />
                 <label for="file-input" id="file-button" class="btn round-box z-1 highlight-hover">
                     <img src="${pageContext.request.contextPath}/assets/attach_file_24dp_E8EAED_FILL0_wght400_GRAD0_opsz24.svg"
                          alt="Attach file" />
