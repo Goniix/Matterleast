@@ -2,8 +2,10 @@ package dao;
 
 
 import org.intellij.lang.annotations.Language;
+import pojo.Image;
 import pojo.User;
 import utils.Connector;
+import utils.DS;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -65,23 +67,23 @@ public class UserDao {
         }
     }
 
-    public static List<User> findAll(String uid) {
+    public static List<User> getAllFriends(String uid) {
         @Language("SQL")
-        String sql = "SELECT * FROM mluser WHERE mluser.uid in (SELECT friend_uid FROM friend_with WHERE friend_with.uid = ?)";
-
-        List<User> friend_with = new ArrayList<>();
+        String sql = "SELECT mluser.uid AS uid, iid, pseudo, email, password FROM mluser INNER JOIN friend_with ON mluser.uid = friend_with.friend_uid WHERE friend_with.uid = ?";
 
         try (Connector con = new Connector(sql)) {
+            List<User> friend_with = new ArrayList<>();
             con.setString(1, uid);
 
             ResultSet queryResult = con.executeQuery();
             while (queryResult.next()) {
                 friend_with.add(new User(queryResult));
             }
+            return friend_with;
         } catch (Exception e) {
             System.out.println("Query failed: " + e.getMessage());
+            return null;
         }
-        return friend_with;
     }
 
     public static void addFriend(String uid, String friend_uid) {
@@ -129,4 +131,27 @@ public class UserDao {
         }
     }
 
+    public static Image getUserPP(String uid) {
+        Image image = new Image();
+        @Language("SQL")
+        String sql = "SELECT image, image FROM mluser INNER JOIN picture ON mluser.iid = picture.iid WHERE ? = mluser.uid;";
+
+        try (Connector con = new Connector(sql)) {
+
+            con.setString(1, uid);
+            ResultSet rs = con.executeQuery();
+
+            if (rs.next()) {
+                byte[] data = rs.getBytes("image");
+                image.setData(data);
+                image.setContentType(rs.getString("content_type"));
+            }
+            else {
+                System.out.println("Couldn't find image for uid: " + uid);
+            }
+        } catch (Exception e) {
+            System.out.println("Query failed: " + e.getMessage());
+        }
+        return image;
+    }
 }

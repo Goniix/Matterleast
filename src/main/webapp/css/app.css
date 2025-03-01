@@ -141,6 +141,7 @@ p {
     height: 72px;
     width: 72px;
     border-radius: var(--border-radius);
+    object-fit: cover;
 }
 
 #contacts-list {

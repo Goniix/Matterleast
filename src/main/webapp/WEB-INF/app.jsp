@@ -75,8 +75,10 @@
         <div class="dropdown-center d-flex flex-row justify-content-center">
             <button id="user-portrait" class="btn highlight-hover" type="button" data-bs-toggle="dropdown"
                     aria-expanded="false">
-                <img src="${pageContext.request.contextPath}/assets/jmlp.png" alt="lui">
-                <!-- TODO portrait dynamique -->
+                <%
+                    String imageUri = (String) request.getAttribute("imageUri");
+                %>
+                <img src="<%=imageUri%>" alt="lui">
             </button>
             <ul class="dropdown-menu">
                 <li><a class="dropdown-item" href="${pageContext.request.contextPath}${Paths.USER_SETTINGS}">
@@ -123,7 +125,11 @@
     </div>
 
     <div id="messages-col" class="col-sm-10 col-lg-11 col-8 d-flex flex-column">
-        <div id="title-container" class="round-box d-flex flex-row align-items-center justify-content-between">
+        <%
+            String gid = request.getParameter("gid");
+            String hide_title = (gid == null || gid.isEmpty()) ? "d-none" : "";
+        %>
+        <div id="title-container" class="round-box d-flex flex-row align-items-center justify-content-between <%=hide_title%>">
             <p><%=request.getParameter("gname")%>
             </p>
 
