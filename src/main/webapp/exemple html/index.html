@@ -12,7 +12,7 @@
 <body id="main-container" class="container-fluid text-left">
 
 <!-- ///////////MODALS///////// -->
-<!-- Modal -->
+<!-- Groups Modal -->
 <div class="modal fade" id="newGroupModal" tabindex="-1" aria-labelledby="newGroupLabel"
      aria-hidden="true">
     <div class="modal-dialog">
@@ -41,7 +41,7 @@
         </div>
     </div>
 </div>
-<!-- Modal -->
+<!-- Friends Modal -->
 <div class="modal fade" id="addFriendModal" tabindex="-1" aria-labelledby="addFriendLabel"
      aria-hidden="true">
     <div class="modal-dialog">
@@ -64,6 +64,41 @@
         </div>
     </div>
 </div>
+<!-- Settings Modal -->
+<div class="modal fade" id="settingsModal" tabindex="-1" aria-labelledby="settingsLabel"
+     aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form id="settings-form" method="post" action="#">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="settingsLabel">Settings</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <label for="uid" class="form-label">UID :</label>
+                    <input id="uid" class="form-control" name="uid" value="<%=currentUser.getUid()%>" type="text"/>
+
+                    <label for="pseudo" class="form-label">Pseudo :</label>
+                    <input id="pseudo" class="form-control" name="pseudo" value="<%=currentUser.getPseudo()%>"
+                           type="text"/>
+
+                    <label for="email" class="form-label">Email :</label>
+                    <input id="email" class="form-control" name="email" value="<%=currentUser.getEmail()%>"
+                           type="text"/>
+
+                    <label for="password" class="form-label">Password :</label>
+                    <input id="password" class="form-control" name="password" value="<%=currentUser.getPassword()%>"
+                           type="text"/>
+                </div>
+                <div class="modal-footer">
+                    <!--					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>-->
+                    <button type="submit" class="btn btn-primary round-box highlight-hover">Confirm</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
 
 <div id="main-row" class="row">
 
@@ -72,13 +107,14 @@
         <div class="dropdown-center d-flex flex-row justify-content-center">
             <button id="user-portrait" class="btn highlight-hover" type="button" data-bs-toggle="dropdown"
                     aria-expanded="false">
-                <img src="https://ds.static.rtbf.be/article/image/1920x1080/0/5/8/c7b3f097f4810cbb3c4b18c09ab893bc-1740741440.jpg" alt="lui">
+                <img src="https://ds.static.rtbf.be/article/image/1920x1080/0/5/8/c7b3f097f4810cbb3c4b18c09ab893bc-1740741440.jpg"
+                     alt="lui">
             </button>
             <ul class="dropdown-menu">
-                <li><a class="dropdown-item" href="#">
+                <li><button type="button" class="dropdown-item" data-bs-toggle="modal" data-bs-target="#settingsModal">
                     <img src="../assets/icons/black/settings_24dp_000000_FILL0_wght400_GRAD0_opsz24.svg"
                          alt="settings icon">
-                    Settings</a></li>
+                    Settings</button></li>
                 <li><a class="dropdown-item" href="#">
                     <img src="../assets/icons/black/logout_24dp_000000_FILL0_wght400_GRAD0_opsz24.svg"
                          alt="settings icon">

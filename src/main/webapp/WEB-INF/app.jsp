@@ -1,6 +1,7 @@
 <%@ page import="controller.AppFrame" %>
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%@ page import="utils.Paths" %>
+<%@ page import="pojo.User" %>
 
 <!DOCTYPE html>
 <html>
@@ -16,7 +17,7 @@
 <body id="main-container" class="container-fluid text-left">
 
 <!-- ///////////MODALS///////// -->
-<!-- Modal -->
+<!-- Groups Modal -->
 <div class="modal fade" id="newGroupModal" tabindex="-1" aria-labelledby="newGroupLabel"
      aria-hidden="true">
     <div class="modal-dialog">
@@ -46,7 +47,7 @@
         </div>
     </div>
 </div>
-<!-- Modal -->
+<!-- Friends Modal -->
 <div class="modal fade" id="addFriendModal" tabindex="-1" aria-labelledby="addFriendLabel"
      aria-hidden="true">
     <div class="modal-dialog">
@@ -68,6 +69,42 @@
         </div>
     </div>
 </div>
+<!-- Settings Modal -->
+<%User currentUser = (User) (request.getAttribute("user"));%>
+<div class="modal fade" id="settingsModal" tabindex="-1" aria-labelledby="settingsLabel"
+     aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form id="settings-form" method="post" action="${pageContext.request.contextPath}${Paths.USER_SETTINGS}">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="settingsLabel">Settings</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <label for="uid" class="form-label">UID :</label>
+                    <input id="uid" class="form-control" name="uid" value="<%=currentUser.getUid()%>" type="text"/>
+
+                    <label for="pseudo" class="form-label">Pseudo :</label>
+                    <input id="pseudo" class="form-control" name="pseudo" value="<%=currentUser.getPseudo()%>"
+                           type="text"/>
+
+                    <label for="email" class="form-label">Email :</label>
+                    <input id="email" class="form-control" name="email" value="<%=currentUser.getEmail()%>"
+                           type="text"/>
+
+                    <label for="password" class="form-label">Password :</label>
+                    <input id="password" class="form-control" name="password" value="<%=currentUser.getPassword()%>"
+                           type="text"/>
+                </div>
+                <div class="modal-footer">
+                    <!--					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>-->
+                    <button type="submit" class="btn btn-primary round-box highlight-hover">Confirm</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
 
 <div id="main-row" class="row">
 
@@ -81,10 +118,15 @@
                 <img src="<%=imageUri%>" alt="lui">
             </button>
             <ul class="dropdown-menu">
-                <li><a class="dropdown-item" href="${pageContext.request.contextPath}${Paths.USER_SETTINGS}">
-                    <img src="${pageContext.request.contextPath}/assets/icons/black/settings_24dp_000000_FILL0_wght400_GRAD0_opsz24.svg"
-                         alt="settings icon">
-                    Settings</a></li>
+                <li>
+                    <button type="button" class="dropdown-item"
+                            href="${pageContext.request.contextPath}${Paths.USER_SETTINGS}" data-bs-toggle="modal"
+                            data-bs-target="#settingsModal">
+                        <img src="${pageContext.request.contextPath}/assets/icons/black/settings_24dp_000000_FILL0_wght400_GRAD0_opsz24.svg"
+                             alt="settings icon">
+                        Settings
+                    </button>
+                </li>
                 <li><a class="dropdown-item" href="${pageContext.request.contextPath}${Paths.LOGOUT}">
                     <img src="${pageContext.request.contextPath}/assets/icons/black/logout_24dp_000000_FILL0_wght400_GRAD0_opsz24.svg"
                          alt="logout icon">
@@ -129,7 +171,8 @@
             String gid = request.getParameter("gid");
             String hide_title = (gid == null || gid.isEmpty()) ? "d-none" : "";
         %>
-        <div id="title-container" class="round-box d-flex flex-row align-items-center justify-content-between <%=hide_title%>">
+        <div id="title-container"
+             class="round-box d-flex flex-row align-items-center justify-content-between <%=hide_title%>">
             <p><%=request.getParameter("gname")%>
             </p>
 
