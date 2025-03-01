@@ -235,4 +235,13 @@ p {
 .modal-content .form-control {
     background-color: var(--primary-background);
     color: white;
+    border-color: var(--primary-background);
+}
+
+.modal-header {
+    border-bottom: var(--primary-background);
+}
+
+.modal-footer {
+    border-top: var(--primary-background);
 }
