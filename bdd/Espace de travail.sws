@@ -5,8 +5,8 @@
 <Workspace>
 	<Local Expanded="Yes">
 		<Model Expanded="Yes" ID="{3E3510A9-2D48-4C04-9EEE-F031C7449237}" Name="Matterleast" Type="{1E597170-9350-11D1-AB3C-0020AF71E433}" URL="Matterleast.mcd"/>
-		<Model Expanded="Yes" ID="{C8D02070-DD14-46F9-9E38-78C3018768E3}" Name="Matterleast" Type="{5F45F978-C4F3-4E35-A3FC-AF3318663A0F}" URL="Matterleast.mld"/>
-		<Model Expanded="Yes" ID="{78CE6703-B04D-48D5-B80E-5EC5515C9FA9}" Name="Matterleast" Type="{CDE44E21-9669-11D1-9914-006097355D9B}" URL="Matterleast.mpd"/>
+		<Model Expanded="Yes" ID="{87EA58CB-3E2F-4AAE-A132-8211B5DA49E4}" Name="Matterleast" Type="{CDE44E21-9669-11D1-9914-006097355D9B}" URL="Matterleast.mpd"/>
+		<Model Expanded="Yes" ID="{C8D02070-DD14-46F9-9E38-78C3018768E3}" Name="Matterleast" Selected="Yes" Type="{5F45F978-C4F3-4E35-A3FC-AF3318663A0F}" URL="Matterleast.mld"/>
 	</Local>
 	<BrowserModule Name="Référentiel"/>
 </Workspace>

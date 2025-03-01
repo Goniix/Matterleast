@@ -1,6 +1,6 @@
-INSERT INTO PICTURES (IID, IMAGE, IMAGE_TYPE) VALUES
-                                  (0, 'pleindebytesomguneimage', 'png'),
-                                  (1, 'pleindebytesomguneimage', 'png');
+INSERT INTO PICTURE (IID, IMAGE, IMAGE_TYPE) VALUES
+                                  (0, 'pp_de_base', 'png'),
+                                  (1, 'image_de_groupe_de_base', 'png');
 
 -- Utilisateurs simplifiés
 INSERT INTO MLUSER (UID, IID, PSEUDO, EMAIL, PASSWORD) VALUES
