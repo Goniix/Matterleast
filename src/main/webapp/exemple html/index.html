@@ -10,6 +10,55 @@
 	<title>Matterleast</title>
 </head>
 <body id="main-container" class="container-fluid text-left">
+
+<!-- ///////////MODALS///////// -->
+<!-- Modal -->
+<div class="modal fade" id="newGroupModal" tabindex="-1" aria-labelledby="newGroupLabel"
+		 aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<form id="new-group-form" method="post" action="#">
+				<div class="modal-header">
+					<h1 class="modal-title fs-5" id="newGroupLabel">Create a group</h1>
+					<button type="button" class="btn-close" data-bs-dismiss="modal"
+									aria-label="Close"></button>
+				</div>
+				<div class="modal-body">
+					<label for="groupInputName" class="form-label">Group name</label>
+					<input type="text" name="group-name" class="form-control" id="groupInputName">
+				</div>
+				<div class="modal-footer">
+					<!--					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>-->
+					<button type="submit" class="btn btn-primary round-box highlight-hover">Create</button>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
+<!-- Modal -->
+<div class="modal fade" id="addFriendModal" tabindex="-1" aria-labelledby="addFriendLabel"
+		 aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<form id="add-friend-form" method="post" action="#">
+				<div class="modal-header">
+					<h1 class="modal-title fs-5" id="addFriendLabel">Add a friend</h1>
+					<button type="button" class="btn-close" data-bs-dismiss="modal"
+									aria-label="Close"></button>
+				</div>
+				<div class="modal-body">
+					<label for="friendNameInput" class="form-label">Friend uid</label>
+					<input type="text" name="friend-uid" class="form-control" id="friendNameInput">
+				</div>
+				<div class="modal-footer">
+					<!--					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>-->
+					<button type="submit" class="btn btn-primary">Add</button>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
+
 <div id="main-row" class="row">
 
 	<div id="contacts-col" class="col-sm-2 col-lg-1 col-4 d-flex flex-column">
@@ -44,14 +93,44 @@
 				<!--///////////DYNAMIC/////////////-->
 				<a href="index.html" class="btn contact-container round-box highlight-hover">
 					<p class="contact-name">First Group</p>
-				</a>
+				</a><a href="index.html" class="btn contact-container round-box highlight-hover">
+				<p class="contact-name">First Group</p>
+			</a><a href="index.html" class="btn contact-container round-box highlight-hover">
+				<p class="contact-name">First Group</p>
+			</a><a href="index.html" class="btn contact-container round-box highlight-hover">
+				<p class="contact-name">First Group</p>
+			</a><a href="index.html" class="btn contact-container round-box highlight-hover">
+				<p class="contact-name">First Group</p>
+			</a><a href="index.html" class="btn contact-container round-box highlight-hover">
+				<p class="contact-name">First Group</p>
+			</a><a href="index.html" class="btn contact-container round-box highlight-hover">
+				<p class="contact-name">First Group</p>
+			</a><a href="index.html" class="btn contact-container round-box highlight-hover">
+				<p class="contact-name">First Group</p>
+			</a><a href="index.html" class="btn contact-container round-box highlight-hover">
+				<p class="contact-name">First Group</p>
+			</a><a href="index.html" class="btn contact-container round-box highlight-hover">
+				<p class="contact-name">First Group</p>
+			</a><a href="index.html" class="btn contact-container round-box highlight-hover">
+				<p class="contact-name">First Group</p>
+			</a><a href="index.html" class="btn contact-container round-box highlight-hover">
+				<p class="contact-name">First Group</p>
+			</a><a href="index.html" class="btn contact-container round-box highlight-hover">
+				<p class="contact-name">First Group</p>
+			</a><a href="index.html" class="btn contact-container round-box highlight-hover">
+				<p class="contact-name">First Group</p>
+			</a><a href="index.html" class="btn contact-container round-box highlight-hover">
+				<p class="contact-name">First Group</p>
+			</a>
 				<!--///////////////////////////////-->
 
-				<div class="add-contact btn d-flex flex-direction-row justify-content-center align-items-center round-box highlight-hover">
+				<button type="button"
+								class="add-contact btn d-flex flex-direction-row justify-content-center align-items-center round-box highlight-hover"
+								data-bs-toggle="modal" data-bs-target="#newGroupModal">
 					<img src="../assets/group_add_24dp_E8EAED_FILL0_wght400_GRAD0_opsz24.svg"
 							 alt="add contact button" width="24" height="24">
 					<p>Create</p>
-				</div>
+				</button>
 			</div>
 			<div id="view-friends" class="d-none">
 				<!--///////////DYNAMIC/////////////-->
@@ -63,11 +142,13 @@
 					<p class="contact-name">Second Friend</p>
 				</a>
 				<!--///////////////////////////////-->
-				<div class="add-contact btn d-flex flex-direction-row justify-content-center align-items-center round-box highlight-hover">
+				<button type="button"
+								class="add-contact btn d-flex flex-direction-row justify-content-center align-items-center round-box highlight-hover"
+								data-bs-toggle="modal" data-bs-target="#addFriendModal">
 					<img src="../assets/person_add_24dp_E8EAED_FILL0_wght400_GRAD0_opsz24.svg"
 							 alt="add contact button" width="24" height="24">
 					<p>Add</p>
-				</div>
+				</button>
 			</div>
 
 		</div>

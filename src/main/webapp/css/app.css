@@ -163,7 +163,7 @@ p {
     padding-left: 20px;
     padding-right: 20px;
     background-color: #70246a;
-
+    width: 100%;
 }
 
 .add-contact:hover {
@@ -214,4 +214,25 @@ p {
     transform: translateX(calc(100% - 11px)); /* 100% of pseudo-element width - 3px*2 */
 }
 
+#contacts-list::-webkit-scrollbar {
+    display: none;
+}
 
+.btn-primary {
+    background-color: var(--primary-highlighted);
+    border-color: var(--primary-highlighted);
+}
+
+.btn-primary:focus {
+    background-color: var(--primary-highlighted);
+}
+
+.modal-content {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.modal-content .form-control {
+    background-color: var(--primary-background);
+    color: white;
+}
