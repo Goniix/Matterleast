@@ -12,6 +12,7 @@ import pojo.User;
 import utils.Paths;
 
 import java.io.IOException;
+import java.io.PrintWriter;
 import java.util.List;
 
 @WebServlet(Paths.INDEX)
@@ -56,6 +57,16 @@ public class AppFrame extends HttpServlet {
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        super.doPost(req, resp);
+        PrintWriter out = resp.getWriter();
+        out.println("tom");
+        /*
+        TODO check discord
+        params:
+        - type -> "group" ou "friend" en fonction du type de form envoyé
+        - index ->
+            - pour les groupes : -1 pour ajouter un nouveau groupe, un index >= 0 pour modifier un groupe existant (vérifier si l'user est bien l'owner du groupe
+            - pour les amis : un uid, ajoute en amis si pas déjà amis, sinon l'enlève
+        - group-image -> l'image du groupe (tu sais quoi faire bébou)
+         */
     }
 }

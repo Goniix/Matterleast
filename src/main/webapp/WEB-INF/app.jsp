@@ -5,15 +5,70 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link href="${pageContext.request.contextPath}/css/bootstrap.css" rel="stylesheet" />
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <link href="${pageContext.request.contextPath}/css/bootstrap.css" rel="stylesheet"/>
     <script src="${pageContext.request.contextPath}/js/bootstrap.bundle.js" defer></script>
     <script src="${pageContext.request.contextPath}/js/app_frame.js" defer></script>
-    <link href="${pageContext.request.contextPath}/css/app.css" rel="stylesheet" />
+    <link href="${pageContext.request.contextPath}/css/app.css" rel="stylesheet"/>
     <title>Matterleast</title>
 </head>
 <body id="main-container" class="container-fluid text-left">
+
+<!-- ///////////MODALS///////// -->
+<!-- Modal -->
+<div class="modal fade" id="newGroupModal" tabindex="-1" aria-labelledby="newGroupLabel"
+     aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form id="new-group-form" method="post" action="${Paths.INDEX}">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="newGroupLabel">Create a group</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <label for="groupInputName" class="form-label">Group name</label>
+                    <input type="text" name="group-name" class="form-control" id="groupInputName">
+
+
+                    <label for="groupImageInput">Miniature du groupe</label><br>
+                    <input type="file" id="groupImageInput" name="group-image" accept="image/*"/>
+
+                    <input type="hidden" name="type" value="group"/>
+                    <input type="hidden" name="index" value="-1"/>
+                </div>
+                <div class="modal-footer">
+                    <!--					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>-->
+                    <button type="submit" class="btn btn-primary round-box highlight-hover">Create</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<!-- Modal -->
+<div class="modal fade" id="addFriendModal" tabindex="-1" aria-labelledby="addFriendLabel"
+     aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form id="add-friend-form" method="post" action="#">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="addFriendLabel">Add a friend</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <label for="friendNameInput" class="form-label">Friend uid</label>
+                    <input type="text" name="index" class="form-control" id="friendNameInput">
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Add</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
 <div id="main-row" class="row">
 
     <div id="contacts-col" class="col-sm-2 col-lg-1 col-4 d-flex flex-column">
@@ -45,19 +100,24 @@
         <div id="contacts-list" class="d-flex flex-column flex-grow-1">
             <div id="view-groups">
                 <%=AppFrame.getGroupChatsHTML(request)%>
-                <div class="add-contact btn d-flex flex-direction-row justify-content-center align-items-center round-box highlight-hover">
+                <button type="button"
+                        class="add-contact btn d-flex flex-direction-row justify-content-center align-items-center round-box highlight-hover"
+                        data-bs-toggle="modal" data-bs-target="#newGroupModal">
                     <img src="${pageContext.request.contextPath}/assets/group_add_24dp_E8EAED_FILL0_wght400_GRAD0_opsz24.svg"
                          alt="add contact button" width="24" height="24">
                     <p>Create</p>
-                </div>
+                </button>
             </div>
             <div id="view-friends" class="d-none">
                 <%--                TODO Friends Import--%>
-                <div class="add-contact btn d-flex flex-direction-row justify-content-center align-items-center round-box highlight-hover">
-                    <img src="${pageContext.request.contextPath}/assets/person_add_24dp_E8EAED_FILL0_wght400_GRAD0_opsz24.svg" alt="add contact button"
+                <button type="button"
+                        class="add-contact btn d-flex flex-direction-row justify-content-center align-items-center round-box highlight-hover"
+                        data-bs-toggle="modal" data-bs-target="#addFriendModal">
+                    <img src="${pageContext.request.contextPath}/assets/person_add_24dp_E8EAED_FILL0_wght400_GRAD0_opsz24.svg"
+                         alt="add contact button"
                          width="24" height="24">
                     <p>Add</p>
-                </div>
+                </button>
             </div>
         </div>
     </div>
@@ -103,23 +163,24 @@
 
             <!--Message Bar-->
             <form action="${pageContext.request.contextPath}${Paths.MESSAGES_BOX}?gid=${param.get("gid")}" method="post"
-                  enctype="multipart/form-data" accept="image/*" id="message-bar-container" class="d-flex flex-row align-items-center" target="messages-iframe"
+                  enctype="multipart/form-data" accept="image/*" id="message-bar-container"
+                  class="d-flex flex-row align-items-center" target="messages-iframe"
                   autocomplete="off">
                 <!--Attach file button-->
-                <input type="file" id="file-input" name="file-input" style="display: none" />
+                <input type="file" id="file-input" name="file-input" style="display: none"/>
                 <label for="file-input" id="file-button" class="btn round-box z-1 highlight-hover">
                     <img src="${pageContext.request.contextPath}/assets/attach_file_24dp_E8EAED_FILL0_wght400_GRAD0_opsz24.svg"
-                         alt="Attach file" />
+                         alt="Attach file"/>
                 </label>
 
                 <!--Message input-->
                 <input type="text" name="message-content" id="text-input" class="flex-grow-1"
-                       placeholder="Écrivez un message" />
+                       placeholder="Écrivez un message"/>
 
                 <!--Send button-->
                 <button type="submit" class="btn round-box highlight-hover" id="text-send">
                     <img src="${pageContext.request.contextPath}/assets/send_24dp_E8EAED_FILL0_wght400_GRAD0_opsz24.svg"
-                         alt="send button" />
+                         alt="send button"/>
                 </button>
 
             </form>
