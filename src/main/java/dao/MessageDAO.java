@@ -69,6 +69,36 @@ public class MessageDAO {
         return -1;
     }
 
+    public static byte[] getImage(int iid) {
+        @Language("SQL") String sql = "SELECT image FROM picture WHERE iid = ?";
+
+        try (Connector con = new Connector(sql)) {
+            con.setInt(1, iid);
+            ResultSet queryResult = con.executeQuery();
+            if (queryResult.next()) {
+                return queryResult.getBytes("image");
+            }
+        } catch (Exception e) {
+            System.out.println("Query failed: " + e.getMessage());
+        }
+        return null;
+    }
+
+    public static String getImageType(int iid) {
+        @Language("SQL") String sql = "SELECT image_type FROM picture WHERE iid = ?";
+
+        try (Connector con = new Connector(sql)) {
+            con.setInt(1, iid);
+            ResultSet queryResult = con.executeQuery();
+            if (queryResult.next()) {
+                return queryResult.getString("image_type");
+            }
+        } catch (Exception e) {
+            System.out.println("Query failed: " + e.getMessage());
+        }
+        return null;
+    }
+
 //    public static Message getMessage(String mid) {
 //        @Language("SQL")
 //        String sql = "SELECT * FROM message WHERE mid = ?";
@@ -131,7 +161,7 @@ public class MessageDAO {
 
     public static List<Message> getAllGroupChatMessages(int gid) {
         @Language("SQL")
-        String sql = "SELECT mid, author_uid, sent_in_gid, content, date, mluser.pseudo AS author_pseudo " +
+        String sql = "SELECT mid, author_uid, sent_in_gid, content, date, mluser.pseudo AS author_pseudo, message.iid " +
                 "FROM message INNER JOIN mluser ON message.author_uid = mluser.uid " +
                 "WHERE sent_in_gid = ? " +
                 "ORDER BY date DESC ";

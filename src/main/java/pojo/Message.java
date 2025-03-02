@@ -6,24 +6,27 @@ import java.sql.SQLException;
 import java.util.Objects;
 
 public final class Message {
+
     private final String content;
     private final String mid;
     private final String authorUid;
     private final String gid;
     private final String date;
     private final String authorPseudo;
+    private final String iid;
 
-    private Message(String content, String mid, String uid, String gid, String date, String authorPseudo) {
+    private Message(String content, String mid, String uid, String gid, String date, String authorPseudo, String iid) {
         this.content = content;
         this.mid = mid;
         this.authorUid = uid;
         this.gid = gid;
         this.date = date;
         this.authorPseudo = authorPseudo;
+        this.iid = iid;
     }
 
     public Message(ResultSet rs) throws SQLException {
-        this(rs.getString("content"), rs.getString("mid"), rs.getString("author_uid"), rs.getString("sent_in_gid"), rs.getString("date"), rs.getString("author_pseudo"));
+        this(rs.getString("content"), rs.getString("mid"), rs.getString("author_uid"), rs.getString("sent_in_gid"), rs.getString("date"), rs.getString("author_pseudo"), rs.getString("iid"));
     }
 
     public String content() {
@@ -46,10 +49,25 @@ public final class Message {
         return date;
     }
 
+    public String iid() {
+        return iid;
+    }
+
     public String html(String authUserUid) {
 
 //        System.out.println(this.authorUid + "!=" + authUserUid);
         String messageOwnerClass = (this.authorUid.equals(authUserUid)) ? "yours" : "others";
+
+        if (this.iid != null) {
+            String html = """
+                <div class="message-container %s">
+                    <img src="/backleast/image?iid=%s" alt="image">
+                    <p class="message-Author">%s</p>
+                    <p class="message-content">%s</p>
+                </div>
+                """;
+            return String.format(html, messageOwnerClass, this.iid, this.authorPseudo, this.content);
+        }
 
         String html = """
                 <div class="message-container %s">
