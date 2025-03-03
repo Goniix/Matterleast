@@ -18,12 +18,13 @@ public class GroupChatDAO {
 
     public static void addGroupChat(GroupChat groupChat) {
         @Language("SQL")
-        String sql = "INSERT INTO groupchat VALUES (?, ?, ?)";
+        String sql = "INSERT INTO groupchat(owner_uid, iid, group_name, isdm) VALUES (?, ?, ?, ?)";
 
         try (Connector con = new Connector(sql)) {
-            con.setString(1, groupChat.getGid());
-            con.setString(2, groupChat.getOwnerUid());
+            con.setString(1, groupChat.getOwnerUid());
+            con.setString(2, groupChat.getiid());
             con.setString(3, groupChat.getGroupName());
+            con.setBoolean(4, groupChat.getIsDM());
 
             con.executeUpdate();
         } catch (Exception e) {
@@ -157,7 +158,7 @@ public class GroupChatDAO {
 
     public static List<GroupChat> getAllThisUsersGroupChats(String uid) {
         @Language("SQL")
-        String sql = "SELECT g.gid, g.owner_uid, g.group_name " +
+        String sql = "SELECT g.gid, g.owner_uid, g.iid, g.group_name, g.isdm " +
                 "FROM member_of AS m INNER JOIN groupchat AS g ON g.gid = m.gid " +
                 "WHERE uid = ?";
 

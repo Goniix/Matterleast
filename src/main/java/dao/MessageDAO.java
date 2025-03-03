@@ -42,63 +42,6 @@ public class MessageDAO {
         }
     }
 
-    public static int addPicture(byte[] image, String image_type) {
-        @Language("SQL") String sql = "INSERT INTO picture(image, image_type) VALUES (?, ?)";
-
-        try (Connector con = new Connector(sql)) {
-            con.setBytes(1, image);
-            con.setString(2, image_type);
-
-            con.executeUpdate();
-
-            @Language("SQL") String sql2 = "SELECT iid FROM picture WHERE image = ? AND image_type = ?";
-            try (Connector con2 = new Connector(sql2)) {
-                con2.setBytes(1, image);
-                con2.setString(2, image_type);
-                ResultSet queryResult = con2.executeQuery();
-                if (queryResult.next()) {
-                    return queryResult.getInt("iid");
-                }
-            } catch (Exception e) {
-                System.out.println("Query failed: " + e.getMessage());
-            }
-
-        } catch (Exception e) {
-            System.out.println("Query failed: " + e.getMessage());
-        }
-        return -1;
-    }
-
-    public static byte[] getImage(int iid) {
-        @Language("SQL") String sql = "SELECT image FROM picture WHERE iid = ?";
-
-        try (Connector con = new Connector(sql)) {
-            con.setInt(1, iid);
-            ResultSet queryResult = con.executeQuery();
-            if (queryResult.next()) {
-                return queryResult.getBytes("image");
-            }
-        } catch (Exception e) {
-            System.out.println("Query failed: " + e.getMessage());
-        }
-        return null;
-    }
-
-    public static String getImageType(int iid) {
-        @Language("SQL") String sql = "SELECT image_type FROM picture WHERE iid = ?";
-
-        try (Connector con = new Connector(sql)) {
-            con.setInt(1, iid);
-            ResultSet queryResult = con.executeQuery();
-            if (queryResult.next()) {
-                return queryResult.getString("image_type");
-            }
-        } catch (Exception e) {
-            System.out.println("Query failed: " + e.getMessage());
-        }
-        return null;
-    }
-
 //    public static Message getMessage(String mid) {
 //        @Language("SQL")
 //        String sql = "SELECT * FROM message WHERE mid = ?";

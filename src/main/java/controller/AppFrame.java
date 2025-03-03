@@ -19,6 +19,8 @@ import java.io.PrintWriter;
 import java.util.Base64;
 import java.util.List;
 
+import static controller.Image.image_type;
+
 @WebServlet(Paths.INDEX)
 public class AppFrame extends HttpServlet {
     public static String getGroupChatsHTML(HttpServletRequest req) {
@@ -68,7 +70,7 @@ public class AppFrame extends HttpServlet {
             Image userImage = UserDao.getUserPP(user.getUid());
             if (userImage.getData() != null) {
                 String base64Image = Base64.getEncoder().encodeToString(userImage.getData());
-                String imageUri = "data:" + userImage.getContentType() + ";base64," + base64Image;
+                String imageUri = "data:" + image_type + ";base64," + base64Image;
                 req.setAttribute("imageUri", imageUri);
 
             } else {

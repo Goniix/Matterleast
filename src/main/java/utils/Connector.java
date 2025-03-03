@@ -40,6 +40,10 @@ public class Connector implements AutoCloseable {
         statement.setBytes(parameterIndex, x);
     }
 
+    public void setBoolean(int parameterIndex, boolean x) throws SQLException {
+        statement.setBoolean(parameterIndex, x);
+    }
+
     @Override
     public void close() throws DS.InvalidConnectionException {
         if (connection == null) throw new DS.InvalidConnectionException("Invalid connection");

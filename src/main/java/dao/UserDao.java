@@ -144,7 +144,6 @@ public class UserDao {
             if (rs.next()) {
                 byte[] data = rs.getBytes("image");
                 image.setData(data);
-                image.setContentType(rs.getString("content_type"));
             }
             else {
                 System.out.println("Couldn't find image for uid: " + uid);
