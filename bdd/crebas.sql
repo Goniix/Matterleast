@@ -1,6 +1,6 @@
 /*==============================================================*/
 /* Nom de SGBD :  PostgreSQL 8                                  */
-/* Date de création :  03/03/2025 10:11:28                      */
+/* Date de création :  03/03/2025 10:32:58                      */
 /*==============================================================*/
 
 
@@ -31,7 +31,7 @@ create table FRIEND_WITH (
 create table GROUPCHAT (
    GID                  SERIAL               not null,
    OWNER_UID            VARCHAR(16)          not null,
-   IID                  INT4                 not null,
+   IID                  INT4                 null,
    GROUP_NAME           VARCHAR(16)          null,
    ISDM                 BOOL                 null,
    constraint PK_GROUPCHAT primary key (GID)
@@ -64,7 +64,7 @@ create table MESSAGE (
 /*==============================================================*/
 create table MLUSER (
    UID                  VARCHAR(16)          not null,
-   IID                  INT4                 not null,
+   IID                  INT4                 null,
    PSEUDO               VARCHAR(16)          not null,
    EMAIL                VARCHAR(32)          not null,
    PASSWORD             VARCHAR(32)          null,
