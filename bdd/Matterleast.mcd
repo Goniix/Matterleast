@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?PowerDesigner AppLocale="UTF16" ID="{3E3510A9-2D48-4C04-9EEE-F031C7449237}" Label="" LastModificationDate="1740992743" Name="Matterleast" Objects="70" Symbols="31" Type="{1E597170-9350-11D1-AB3C-0020AF71E433}" signature="CDM_DATA_MODEL_XML" version="15.1.0.2850"?>
+<?PowerDesigner AppLocale="UTF16" ID="{3E3510A9-2D48-4C04-9EEE-F031C7449237}" Label="" LastModificationDate="1740997116" Name="Matterleast" Objects="67" Symbols="28" Type="{1E597170-9350-11D1-AB3C-0020AF71E433}" signature="CDM_DATA_MODEL_XML" version="15.1.0.2850"?>
 <!-- Veuillez ne pas modifier ce fichier -->
 
 <Model xmlns:a="attribute" xmlns:c="collection" xmlns:o="object">
@@ -1796,7 +1796,7 @@ LABL 0 Arial,8,N</a:FontList>
 <a:Code>MLUSER</a:Code>
 <a:CreationDate>1739176519</a:CreationDate>
 <a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1740599089</a:ModificationDate>
+<a:ModificationDate>1740997116</a:ModificationDate>
 <a:Modifier>sun28</a:Modifier>
 <c:Identifiers>
 <o:Identifier Id="o64">
@@ -1867,7 +1867,7 @@ LABL 0 Arial,8,N</a:FontList>
 <a:Code>GROUPCHAT</a:Code>
 <a:CreationDate>1739176851</a:CreationDate>
 <a:Creator>iutinfo</a:Creator>
-<a:ModificationDate>1740990471</a:ModificationDate>
+<a:ModificationDate>1740997105</a:ModificationDate>
 <a:Modifier>sun28</a:Modifier>
 <c:Identifiers>
 <o:Identifier Id="o73">
@@ -2219,7 +2219,7 @@ LABL 0 Arial,8,N</a:FontList>
 <a:Code>HAS_PROFILE_PICTURE</a:Code>
 <a:CreationDate>1740598932</a:CreationDate>
 <a:Creator>sun28</a:Creator>
-<a:ModificationDate>1740599089</a:ModificationDate>
+<a:ModificationDate>1740997116</a:ModificationDate>
 <a:Modifier>sun28</a:Modifier>
 </o:Association>
 <o:Association Id="o62">
@@ -2228,7 +2228,7 @@ LABL 0 Arial,8,N</a:FontList>
 <a:Code>HAS_GROUP_PICTURE</a:Code>
 <a:CreationDate>1740598934</a:CreationDate>
 <a:Creator>sun28</a:Creator>
-<a:ModificationDate>1740599079</a:ModificationDate>
+<a:ModificationDate>1740997105</a:ModificationDate>
 <a:Modifier>sun28</a:Modifier>
 </o:Association>
 <o:Association Id="o63">
@@ -2400,7 +2400,7 @@ LABL 0 Arial,8,N</a:FontList>
 <a:ObjectID>7B83152C-32F0-49FD-A9E9-2B7FCEA5C94B</a:ObjectID>
 <a:CreationDate>1740599034</a:CreationDate>
 <a:Creator>sun28</a:Creator>
-<a:ModificationDate>1740599089</a:ModificationDate>
+<a:ModificationDate>1740997116</a:ModificationDate>
 <a:Modifier>sun28</a:Modifier>
 <a:Cardinality>1,1</a:Cardinality>
 <c:Object1>
@@ -2428,7 +2428,7 @@ LABL 0 Arial,8,N</a:FontList>
 <a:ObjectID>EEC7FBD2-372B-467B-B33B-2F64887557FD</a:ObjectID>
 <a:CreationDate>1740599040</a:CreationDate>
 <a:Creator>sun28</a:Creator>
-<a:ModificationDate>1740599079</a:ModificationDate>
+<a:ModificationDate>1740997105</a:ModificationDate>
 <a:Modifier>sun28</a:Modifier>
 <a:Cardinality>1,1</a:Cardinality>
 <c:Object1>
