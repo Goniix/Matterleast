@@ -5,15 +5,13 @@ import org.intellij.lang.annotations.Language;
 import pojo.Image;
 import pojo.User;
 import utils.Connector;
-import utils.DS;
 
 import java.sql.ResultSet;
-import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-public class UserDao {
-    private UserDao() {
+public class UserDAO {
+    private UserDAO() {
     }
 
     public static boolean addUser(User user) {

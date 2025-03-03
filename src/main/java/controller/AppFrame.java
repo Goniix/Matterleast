@@ -1,7 +1,7 @@
 package controller;
 
 import dao.GroupChatDAO;
-import dao.UserDao;
+import dao.UserDAO;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -44,7 +44,7 @@ public class AppFrame extends HttpServlet {
         String html = "";
 
         User user = Auth.getUserFromSession(req.getSession(false));
-        List<User> friends = UserDao.getAllFriends(user.getUid());
+        List<User> friends = UserDAO.getAllFriends(user.getUid());
         if (friends != null) {
             for (User friend : friends) {
                 //TODO un moyen pour trouver l'id du groupe DM avec l'uid de friend
@@ -68,7 +68,7 @@ public class AppFrame extends HttpServlet {
         }
         else {
             User user = Auth.getUserFromSession(session);
-            Image userImage = UserDao.getUserPP(user.getUid());
+            Image userImage = UserDAO.getUserPP(user.getUid());
             if (userImage.getData() != null) {
                 String base64Image = Base64.getEncoder().encodeToString(userImage.getData());
                 String imageUri = "data:" + image_type + ";base64," + base64Image;
