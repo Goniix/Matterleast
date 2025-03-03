@@ -23,9 +23,14 @@ public class Image extends HttpServlet {
         int imageId = Integer.parseInt(req.getParameter("iid"));
 
         HttpSession session = req.getSession(false);
-        User currentUser = Auth.getUserFromSession(session);
-        if (!Auth.checkSessionIsValid(session) || currentUser == null || ImageDAO.userCanSeeImage(imageId, currentUser.getUid())) {
+        if (!Auth.checkSessionIsValid(session)) {
             Paths.redirectTo(req, resp, Paths.AUTH);
+            return;
+        }
+
+        User currentUser = Auth.getUserFromSession(session);
+        if (currentUser == null || ImageDAO.userCanSeeImage(imageId, currentUser.getUid())) {
+            resp.sendError(HttpServletResponse.SC_UNAUTHORIZED, "User unauthorized to view image");
             return;
         }
 
