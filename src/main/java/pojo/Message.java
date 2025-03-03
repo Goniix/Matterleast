@@ -61,7 +61,7 @@ public final class Message {
         if (this.iid != null) {
             String html = """
                 <div class="message-container %s">
-                    <img src="/backleast/image?iid=%s" alt="image" style="max-width: 100%%;">
+                    <img class="message-image" src="/backleast/image?iid=%s" alt="image" style="max-width: 100%%;">
                     <p class="message-Author">%s</p>
                     <p class="message-content">%s</p>
                 </div>

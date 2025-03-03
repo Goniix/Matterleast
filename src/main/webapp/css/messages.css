@@ -62,12 +62,18 @@ body {
 .message-content {
     margin: 0;
     font-family: 'Hammersmith', serif;
+    overflow-wrap: break-word;
 }
 
-.message-container.yours .message-container {
-    color: color-contrast(var(--yours-color) contrast(black 4.5) contrast(white));
+.message-image {
+    max-width: 500px;
+    max-height: 500px;
 }
 
-.message-container.others .message-container {
-    color: color-contrast(var(--others-color) contrast(black 4.5) contrast(white));
-}
+/*.message-container.yours .message-container {*/
+/*    color: color-contrast(var(--yours-color) contrast(black 4.5) contrast(white));*/
+/*}*/
+
+/*.message-container.others .message-container {*/
+/*    color: color-contrast(var(--others-color) contrast(black 4.5) contrast(white));*/
+/*}*/
