@@ -1,6 +1,6 @@
 package controller;
 
-import dao.UserDao;
+import dao.UserDAO;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -39,8 +39,8 @@ public class UserSettings extends HttpServlet {
             String newPseudo = req.getParameter("pseudo");
             String newEmail = req.getParameter("email");
             String newPassword = req.getParameter("password");
-            UserDao.ModifyUser(Auth.getUserFromSession(session).getUid(), newUid, newPseudo, newEmail, newPassword);
-            User updatedUser = UserDao.findById(newUid);
+            UserDAO.ModifyUser(Auth.getUserFromSession(session).getUid(), newUid, newPseudo, newEmail, newPassword);
+            User updatedUser = UserDAO.findById(newUid);
             Auth.updateUserFromSession(req.getSession(), updatedUser);
             Paths.redirectTo(req, resp, Paths.USER_SETTINGS);
         }

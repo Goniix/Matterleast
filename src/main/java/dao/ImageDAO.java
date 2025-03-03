@@ -47,4 +47,18 @@ public class ImageDAO {
         return null;
     }
 
+    public static boolean userCanSeeImage(int iid, String uid) {
+        @Language("SQL") String sql = "SELECT iid FROM message WHERE sent_in_gid IN (SELECT gid FROM member_of WHERE uid = ?) AND iid = ?";
+
+        try (Connector con = new Connector(sql)) {
+            con.setInt(1, iid);
+            con.setString(2, uid);
+            ResultSet queryResult = con.executeQuery();
+            return queryResult.next();
+        } catch (Exception e) {
+            System.out.println("Query failed: " + e.getMessage());
+        }
+        return false;
+    }
+
 }
