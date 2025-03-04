@@ -1,6 +1,6 @@
 package controller;
 
-import dao.UserDao;
+import dao.UserDAO;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -28,7 +28,7 @@ public class Signup extends HttpServlet {
                 req.getParameter("password"));
 
         if (checkNewUserValidity(user)) {
-            if (UserDao.addUser(user)) {
+            if (UserDAO.addUser(user)) {
                 try {
                     sendAutoRedirectToLoginForm(resp, user);
                     return;
@@ -43,7 +43,7 @@ public class Signup extends HttpServlet {
 
     private boolean checkNewUserValidity(User user) {
         try {
-            User newUser = UserDao.findById(user.getUid());
+            User newUser = UserDAO.findById(user.getUid());
             if (newUser == null || newUser.anyFieldEmpty()) return false;
             if (newUser.getPassword().length() < 8) return false;
             return true;

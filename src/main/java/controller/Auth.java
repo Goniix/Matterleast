@@ -1,6 +1,6 @@
 package controller;
 
-import dao.UserDao;
+import dao.UserDAO;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -69,7 +69,7 @@ public class Auth extends HttpServlet {
             }
         }
 
-        User fetchedUser = UserDao.findById(uid);
+        User fetchedUser = UserDAO.findById(uid);
         if (checkPassword(fetchedUser, password))
             return fetchedUser;
         else

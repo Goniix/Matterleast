@@ -1,22 +1,31 @@
 package controller;
 
 import dao.GroupChatDAO;
+import dao.ImageDAO;
 import dao.MessageDAO;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.MultipartConfig;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.*;
+import net.coobird.thumbnailator.Thumbnails;
+import org.apache.commons.text.StringEscapeUtils;
 import pojo.Message;
 import pojo.User;
 import utils.Paths;
 
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.List;
 
+import static controller.Image.image_type;
+
 @WebServlet(Paths.MESSAGES_BOX)
 @MultipartConfig
 public class MessagesBox extends HttpServlet {
+
+    private static final int maxImageSize = 800;
+
     public static String generateMessagesHTML(HttpServletRequest request, HttpSession session) {
         int gid = Integer.parseInt(request.getParameter("gid"));
         String authUserUid = Auth.getUserFromSession(session).getUid();
@@ -62,7 +71,7 @@ public class MessagesBox extends HttpServlet {
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        String content = req.getParameter("message-content");
+        String content = StringEscapeUtils.escapeHtml4(req.getParameter("message-content"));
 
         try {
             Integer gid = Integer.parseInt(req.getParameter("gid"));
@@ -72,14 +81,18 @@ public class MessagesBox extends HttpServlet {
             System.out.println("\n\nimagePart = " + imagePart + "\n\n");
 
             if (imagePart != null && imagePart.getSize() > 0) {
-                // #1 Etape : upload l'image dans la database
-                byte[] imageData = null;
-                imageData = imagePart.getInputStream().readAllBytes();
-                String image_type = imagePart.getContentType();
-                Integer iid = MessageDAO.addPicture(imageData, image_type);
+
+                ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+                Thumbnails.of(imagePart.getInputStream())
+                        .size(maxImageSize, maxImageSize)
+                        .outputFormat("jpg")
+                        .outputQuality(0.7)
+                        .toOutputStream(outputStream);
+
+                byte[] compressedImageData = outputStream.toByteArray();
+                Integer iid = ImageDAO.addPicture(compressedImageData, image_type);
                 imagePart.getInputStream().close();
 
-                // #2 Etape : ajouter le message dans la database avec l'iid de l'image
                 MessageDAO.addMessage(authorUid, gid, iid, content);
             }else{
                 MessageDAO.addMessage(authorUid, gid, content);

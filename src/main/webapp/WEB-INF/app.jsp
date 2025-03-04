@@ -22,7 +22,7 @@
      aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
-            <form id="new-group-form" method="post" action="${Paths.INDEX}">
+            <form id="new-group-form" method="post" action="${pageContext.request.contextPath}${Paths.INDEX}">
                 <div class="modal-header">
                     <h1 class="modal-title fs-5" id="newGroupLabel">Create a group</h1>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"
@@ -153,7 +153,7 @@
                 </button>
             </div>
             <div id="view-friends" class="d-none">
-                <%--                TODO Friends Import--%>
+                <%=AppFrame.getFriendsHTML(request)%>
                 <button type="button"
                         class="add-contact btn d-flex flex-direction-row justify-content-center align-items-center round-box highlight-hover"
                         data-bs-toggle="modal" data-bs-target="#addFriendModal">
