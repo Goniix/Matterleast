@@ -29,27 +29,31 @@ public final class Message {
         this(rs.getString("content"), rs.getString("mid"), rs.getString("author_uid"), rs.getString("sent_in_gid"), rs.getString("date"), rs.getString("author_pseudo"), rs.getString("iid"));
     }
 
-    public String content() {
+    public String getContent() {
         return content;
     }
 
-    public String mid() {
+    public String getMid() {
         return mid;
     }
 
-    public String uid() {
+    public String getAuthorUid() {
         return authorUid;
     }
 
-    public String gid() {
+    public String getGid() {
         return gid;
     }
 
-    public String date() {
+    public String getDate() {
         return date;
     }
 
-    public String iid() {
+    public String getAuthorPseudo() {
+        return authorPseudo;
+    }
+
+    public String getIid() {
         return iid;
     }
 

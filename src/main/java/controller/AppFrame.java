@@ -25,7 +25,7 @@ public class AppFrame extends HttpServlet {
         User user = Auth.getUserFromSession(req.getSession(false));
         String html = "";
 
-        List<GroupChat> usersGroups = GroupChatDAO.getAllThisUsersGroupChats(user.getUid());
+        List<GroupChat> usersGroups = GroupChatDAO.getUserGroupChats(user.getUid());
         if (usersGroups != null) {
             for (GroupChat groupChat : usersGroups) {
                 html += "<a href='" + req.getContextPath() + Paths.INDEX + "?gid=" + groupChat.getGid() + "&gname=" + groupChat.getGroupName() + "' class='btn contact-container round-box highlight-hover'>";

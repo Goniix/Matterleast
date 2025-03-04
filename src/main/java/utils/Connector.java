@@ -44,6 +44,10 @@ public class Connector implements AutoCloseable {
         statement.setBoolean(parameterIndex, x);
     }
 
+    public void setNull(int parameterIndex) throws SQLException {
+        statement.setNull(parameterIndex, java.sql.Types.NULL);
+    }
+
     @Override
     public void close() throws DS.InvalidConnectionException {
         if (connection == null) throw new DS.InvalidConnectionException("Invalid connection");

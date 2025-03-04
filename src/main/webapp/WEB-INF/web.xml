@@ -48,6 +48,9 @@
     <session-config>
         <session-timeout>30</session-timeout>
     </session-config>
+    <listener>
+        <listener-class>utils.DS</listener-class>
+    </listener>
 
     <!-- Pages par défaut -->
 <!--    <welcome-file-list>-->

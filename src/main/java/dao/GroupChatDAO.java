@@ -23,13 +23,29 @@ public class GroupChatDAO {
             con.setBoolean(4, groupChat.getIsDM());
 
             ResultSet set = con.executeQuery();
-            if(set.next()) {
+            if (set.next()) {
                 return set.getInt("gid");
             }
         } catch (Exception e) {
             System.out.println("Query failed: " + e.getMessage());
         }
         return -1;
+    }
+
+    public static GroupChat getGroupChat(int gid) {
+        @Language("SQL")
+        String sql = "SELECT * FROM groupchat WHERE gid = ?";
+        try (Connector con = new Connector(sql)) {
+            con.setInt(1, gid);
+
+            ResultSet set = con.executeQuery();
+            if (set.next()) {
+                return new GroupChat(set);
+            }
+        } catch (Exception e) {
+            System.out.println("Query failed: " + e.getMessage());
+        }
+        return null;
     }
 
     public static boolean updateGroupChat(GroupChat groupChat) {
@@ -135,7 +151,7 @@ public class GroupChatDAO {
         }
     }
 
-    public static List<GroupChat> getAllThisUsersGroupChats(String uid) {
+    public static List<GroupChat> getUserGroupChats(String uid) {
         @Language("SQL") String sql = "SELECT g.gid, g.owner_uid, g.iid, g.group_name, g.isdm " + "FROM member_of AS m INNER JOIN groupchat AS g ON g.gid = m.gid " + "WHERE uid = ?";
 
         try (Connector con = new Connector(sql)) {
@@ -152,5 +168,4 @@ public class GroupChatDAO {
             return null;
         }
     }
-
 }

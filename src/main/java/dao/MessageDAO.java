@@ -12,18 +12,7 @@ import java.util.List;
 public class MessageDAO {
 
     public static void addMessage(String uid, Integer gid, String content) {
-        @Language("SQL") String sql = "INSERT INTO message(author_uid, sent_in_gid, content, date) VALUES (?, ?, ?, NOW())";
-
-        try (Connector con = new Connector(sql)) {
-
-            con.setString(1, uid);
-            con.setInt(2, gid);
-            con.setString(3, content);
-
-            con.executeUpdate();
-        } catch (Exception e) {
-            System.out.println("Query failed: " + e.getMessage());
-        }
+        addMessage(uid,gid,null,content);
     }
 
     public static void addMessage(String uid, Integer gid, Integer iid, String content) {
@@ -33,7 +22,8 @@ public class MessageDAO {
 
             con.setString(1, uid);
             con.setInt(2, gid);
-            con.setInt(3, iid);
+            if(iid != null) con.setInt(3, iid);
+            else con.setNull(3);
             con.setString(4, content);
 
             con.executeUpdate();
@@ -41,29 +31,6 @@ public class MessageDAO {
             System.out.println("Query failed: " + e.getMessage());
         }
     }
-
-//    public static Message getMessage(String mid) {
-//        @Language("SQL")
-//        String sql = "SELECT * FROM message WHERE mid = ?";
-//
-//        try(Connector con = new Connector(sql)) {
-//            con.setString(1, mid);
-//
-//            ResultSet queryResult = con.executeQuery();
-//            if (queryResult.next()) {
-//                return new Message(
-//                        queryResult.getString("content"),
-//                        queryResult.getString("mid"),
-//                        queryResult.getString("author_uid"),
-//                        queryResult.getString("sent_in_gid"),
-//                        queryResult.getString("date")
-//                );
-//            }
-//        } catch (Exception e) {
-//            System.out.println("Query failed: " + e.getMessage());
-//        }
-//        return null;
-//    }
 
     public static void removeMessageContent(String mid) {
         @Language("SQL") String sql = "UPDATE message SET content = '<deleted message>' WHERE mid = ?";
@@ -76,31 +43,6 @@ public class MessageDAO {
             System.out.println("Query failed: " + e.getMessage());
         }
     }
-
-//    public static List<Message> getAllMLUserMessages(String uid) {
-//        @Language("SQL")
-//        String sql = "SELECT * FROM message WHERE author_uid = ?";
-//
-//        List<Message> messages = new ArrayList<>();
-//
-//        try(Connector con = new Connector(sql)) {
-//            con.setString(1, uid);
-//            ResultSet queryResult = con.executeQuery();
-//
-//            while (queryResult.next()) {
-//                messages.add(new Message(
-//                        queryResult.getString("content"),
-//                        queryResult.getString("mid"),
-//                        queryResult.getString("author_uid"),
-//                        queryResult.getString("sent_in_gid"),
-//                        queryResult.getString("date")
-//                ));
-//            }
-//        } catch (Exception e) {
-//            System.out.println("Query failed: " + e.getMessage());
-//        }
-//        return messages;
-//    }
 
     public static List<Message> getAllGroupChatMessages(int gid) {
         @Language("SQL")

@@ -155,8 +155,21 @@ public class DS implements ServletContextListener {
 
     @Override
     public void contextDestroyed(ServletContextEvent sce) {
-        if (savedsession != null)
+        try {
+            java.util.Enumeration<java.sql.Driver> drivers = DriverManager.getDrivers();
+            while (drivers.hasMoreElements()) {
+                java.sql.Driver driver = drivers.nextElement();
+                if (driver.getClass().getName().equals("org.postgresql.Driver")) {
+                    DriverManager.deregisterDriver(driver);
+                }
+            }
+        } catch (SQLException e) {
+            System.out.println("Couldn't destroy JDBC driver : "+e.getMessage());
+        }
+
+        if (savedsession != null && savedsession.isConnected()) {
             savedsession.disconnect();
+        }
         ServletContextListener.super.contextDestroyed(sce);
     }
 
