@@ -60,7 +60,8 @@
                 </div>
                 <div class="modal-body">
                     <label for="friendNameInput" class="form-label">Friend uid</label>
-                    <input type="text" name="index" class="form-control" id="friendNameInput">
+                    <input type="text" name="friend-uid" class="form-control" id="friendNameInput">
+                    <input type="hidden" name="type" value="friend"/>
                 </div>
                 <div class="modal-footer">
                     <button type="submit" class="btn btn-primary">Add</button>

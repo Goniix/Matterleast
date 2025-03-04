@@ -7,6 +7,7 @@ import pojo.User;
 import utils.Connector;
 
 import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -15,8 +16,7 @@ public class UserDAO {
     }
 
     public static boolean addUser(User user) {
-        @Language("SQL")
-        String sql = "INSERT INTO mluser VALUES (?, ?, ?, ?)";
+        @Language("SQL") String sql = "INSERT INTO mluser VALUES (?, ?, ?, ?)";
 
         try (Connector con = new Connector(sql)) {
             con.setString(1, user.getUid());
@@ -34,8 +34,7 @@ public class UserDAO {
     }
 
     public static User findById(String uid) {
-        @Language("SQL")
-        String sql = "SELECT * FROM mluser WHERE uid = ?";
+        @Language("SQL") String sql = "SELECT * FROM mluser WHERE uid = ?";
 
         try (Connector con = new Connector(sql)) {
             con.setString(1, uid);
@@ -52,8 +51,7 @@ public class UserDAO {
     }
 
     public static void deleteById(String uid) {
-        @Language("SQL")
-        String sql = "DELETE FROM mluser WHERE uid = ?";
+        @Language("SQL") String sql = "DELETE FROM mluser WHERE uid = ?";
 
         try (Connector con = new Connector(sql)) {
 
@@ -66,8 +64,7 @@ public class UserDAO {
     }
 
     public static List<User> getAllFriends(String uid) {
-        @Language("SQL")
-        String sql = "SELECT mluser.uid AS uid, iid, pseudo, email, password FROM mluser INNER JOIN friend_with ON mluser.uid = friend_with.friend_uid WHERE friend_with.uid = ?";
+        @Language("SQL") String sql = "SELECT mluser.uid AS uid, iid, pseudo, email, password FROM mluser INNER JOIN friend_with ON mluser.uid = friend_with.friend_uid WHERE friend_with.uid = ?";
 
         try (Connector con = new Connector(sql)) {
             List<User> friend_with = new ArrayList<>();
@@ -84,23 +81,38 @@ public class UserDAO {
         }
     }
 
-    public static void addFriend(String uid, String friend_uid) {
-        @Language("SQL")
-        String sql = "INSERT INTO friend_with VALUES (?, ?)";
+    public static boolean addFriend(String uid, String friend_uid) {
+        @Language("SQL") String sql = "INSERT INTO friend_with VALUES (?, ?)";
 
         try (Connector con = new Connector(sql)) {
             con.setString(1, uid);
             con.setString(2, friend_uid);
 
             con.executeUpdate();
+            return true;
+
+        } catch (SQLException e) {
+            String sqlState = e.getSQLState();
+            switch (sqlState) {
+                case "23505" -> {
+                    System.out.println("Already have friend with uid: " + uid);
+                }
+                case "23503" -> {
+                    System.out.println("Friend uid not found: " + friend_uid);
+                }
+                default -> {
+                    System.out.println("Insert failed: " + e.getMessage());
+                }
+            }
+            return false;
         } catch (Exception e) {
             System.out.println("Query failed: " + e.getMessage());
+            return false;
         }
     }
 
     public static void unFriend(String uid, String friend_uid) {
-        @Language("SQL")
-        String sql = "DELETE FROM friend_with WHERE uid = ? AND friend_uid = ?";
+        @Language("SQL") String sql = "DELETE FROM friend_with WHERE uid = ? AND friend_uid = ?";
 
         try (Connector con = new Connector(sql)) {
             con.setString(1, uid);
@@ -113,8 +125,7 @@ public class UserDAO {
     }
 
     public static void ModifyUser(String oldUid, String newUid, String pseudo, String email, String password) {
-        @Language("SQL")
-        String sql = "UPDATE mluser SET uid = ?, pseudo = ?, email = ?, password = ? WHERE uid = ?";
+        @Language("SQL") String sql = "UPDATE mluser SET uid = ?, pseudo = ?, email = ?, password = ? WHERE uid = ?";
 
         try (Connector con = new Connector(sql)) {
             con.setString(1, newUid);
@@ -131,8 +142,7 @@ public class UserDAO {
 
     public static Image getUserPP(String uid) {
         Image image = new Image();
-        @Language("SQL")
-        String sql = "SELECT image, image FROM mluser INNER JOIN picture ON mluser.iid = picture.iid WHERE ? = mluser.uid;";
+        @Language("SQL") String sql = "SELECT image, image FROM mluser INNER JOIN picture ON mluser.iid = picture.iid WHERE ? = mluser.uid;";
 
         try (Connector con = new Connector(sql)) {
 

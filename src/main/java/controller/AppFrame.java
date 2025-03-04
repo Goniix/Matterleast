@@ -96,22 +96,24 @@ public class AppFrame extends HttpServlet {
         User authUser = Auth.getUserFromSession(session);
         String type = req.getParameter("type");
         String groupName = req.getParameter("group-name");
-        int groupId;
-        try {
-            groupId = Integer.parseInt(req.getParameter("index"));
-        } catch (NumberFormatException e) {
-            System.out.println("Couldn't add/edit group : " + e.getMessage());
-            Paths.redirectTo(req, resp, Paths.INDEX);
-            return;
-        }
+
 
         switch (type) {
             case "group":
+                int groupId;
+                try {
+                    groupId = Integer.parseInt(req.getParameter("index"));
+                } catch (
+                        NumberFormatException e) {
+                    System.out.println("Couldn't add/edit group : " + e.getMessage());
+                    Paths.redirectTo(req, resp, Paths.INDEX);
+                    return;
+                }
                 GroupChat newGroup = new GroupChat(groupId, authUser.getUid(), 1, groupName, false);
                 if (groupId == -1) {
                     System.out.println("Creating new group");
                     int gid = GroupChatDAO.addGroupChat(newGroup);
-                    GroupChatDAO.addUserToGroupChat(authUser.getUid(),gid);
+                    GroupChatDAO.addUserToGroupChat(authUser.getUid(), gid);
                 }
                 else {
                     System.out.println("updating existing group");
@@ -119,8 +121,13 @@ public class AppFrame extends HttpServlet {
                 }
                 break;
             case "friend":
-                System.out.println("Adding friend");
-
+                String friendId = req.getParameter("friend-uid");
+                boolean friendWasAdded = UserDAO.addFriend(authUser.getUid(), friendId);
+                if (friendWasAdded) {
+                    int gid = GroupChatDAO.addGroupChat(new GroupChat(-1, authUser.getUid(), 1, friendId + "SHOULDNOTBESEEN", true));
+                    GroupChatDAO.addUserToGroupChat(authUser.getUid(), gid);
+                    GroupChatDAO.addUserToGroupChat(friendId, gid);
+                }
                 break;
             default:
                 System.out.println("INVALID TYPE");

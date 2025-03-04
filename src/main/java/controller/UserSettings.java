@@ -15,18 +15,6 @@ import java.io.IOException;
 @WebServlet(Paths.USER_SETTINGS)
 public class UserSettings extends HttpServlet {
 
-    @Override
-    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        HttpSession session = req.getSession(false);
-        if (!Auth.checkSessionIsValid(session)) {
-            Paths.redirectTo(req, resp, Paths.AUTH);
-        }
-        else {
-            req.setAttribute("user", Auth.getUserFromSession(session));
-            Paths.forwardTo(req, resp, "/WEB-INF/user_settings.jsp");
-        }
-
-    }
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
@@ -42,7 +30,7 @@ public class UserSettings extends HttpServlet {
             UserDAO.ModifyUser(Auth.getUserFromSession(session).getUid(), newUid, newPseudo, newEmail, newPassword);
             User updatedUser = UserDAO.findById(newUid);
             Auth.updateUserFromSession(req.getSession(), updatedUser);
-            Paths.redirectTo(req, resp, Paths.USER_SETTINGS);
+            Paths.redirectTo(req, resp, Paths.INDEX);
         }
     }
 }
