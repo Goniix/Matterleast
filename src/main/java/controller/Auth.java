@@ -17,8 +17,6 @@ import java.io.IOException;
 public class Auth extends HttpServlet {
 
     public static final String SESSION_KEY = "login";
-    public static final boolean ADMIN_BYPASS = true;
-    public static final User ADMIN_USER = new User("admin", "admin", "null", "admin");
 
     public static boolean checkSessionIsValid(HttpSession session) {
         if (session == null)
@@ -31,7 +29,7 @@ public class Auth extends HttpServlet {
         return (User) session.getAttribute(SESSION_KEY);
     }
 
-    public static void updateUserFromSession(HttpSession session, User user) {
+    public static void setUserFromSession(HttpSession session, User user) {
         session.setAttribute(SESSION_KEY, user);
     }
 
@@ -60,26 +58,19 @@ public class Auth extends HttpServlet {
         }
     }
 
-    private User validateParameters(HttpServletRequest request) {
+    private static User validateParameters(HttpServletRequest request) {
         String uid = request.getParameter("uid");
         String password = request.getParameter("password");
-        if (ADMIN_BYPASS) {
-            if (ADMIN_USER.getUid().equals(uid) && ADMIN_USER.getPassword().equals(password)) {
-                return ADMIN_USER;
-            }
-        }
-
-        User fetchedUser = UserDAO.findById(uid);
-        if (checkPassword(fetchedUser, password))
-            return fetchedUser;
-        else
-            return null;
+        return authCredentials(uid, password);
     }
 
-    private boolean checkPassword(User credentials, String password) {
-        if (credentials == null)
-            return false;
-        return credentials.getPassword().equals(password);
+    public static User authCredentials(String login, String password) {
+        User credentials = UserDAO.findById(login);
+        if (credentials == null || credentials.getPassword() == null || !credentials.getPassword().equals(password)){
+            return null;
+        }
+        else
+            return credentials;
     }
 
     @Override
