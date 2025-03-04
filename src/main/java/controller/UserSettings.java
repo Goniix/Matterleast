@@ -41,7 +41,7 @@ public class UserSettings extends HttpServlet {
             String newPassword = req.getParameter("password");
             UserDao.ModifyUser(Auth.getUserFromSession(session).getUid(), newUid, newPseudo, newEmail, newPassword);
             User updatedUser = UserDao.findById(newUid);
-            Auth.updateUserFromSession(req.getSession(), updatedUser);
+            Auth.setUserFromSession(req.getSession(), updatedUser);
             Paths.redirectTo(req, resp, Paths.USER_SETTINGS);
         }
     }
