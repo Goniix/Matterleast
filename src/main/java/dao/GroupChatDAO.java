@@ -152,7 +152,7 @@ public class GroupChatDAO {
     }
 
     public static List<GroupChat> getUserGroupChats(String uid) {
-        @Language("SQL") String sql = "SELECT g.gid, g.owner_uid, g.iid, g.group_name, g.isdm " + "FROM member_of AS m INNER JOIN groupchat AS g ON g.gid = m.gid " + "WHERE uid = ?";
+        @Language("SQL") String sql = "SELECT g.gid, g.owner_uid, g.iid, g.group_name, g.isdm FROM member_of AS m INNER JOIN groupchat AS g ON g.gid = m.gid WHERE uid = ? AND g.isdm = FALSE";
 
         try (Connector con = new Connector(sql)) {
             con.setString(1, uid);
@@ -167,5 +167,30 @@ public class GroupChatDAO {
             System.out.println("Query failed: " + e.getMessage());
             return null;
         }
+    }
+
+    public static GroupChat getDm(String uid1, String uid2) {
+        @Language("SQL") String sql = "SELECT g.* " +
+                "FROM groupchat AS g " +
+                "WHERE g.isdm = TRUE " +
+                "AND g.gid IN (" +
+                "    SELECT m.gid " +
+                "    FROM member_of AS m " +
+                "    WHERE m.uid IN (?, ?) " +
+                "    GROUP BY m.gid " +
+                "    HAVING COUNT(DISTINCT m.uid) = 2 )";
+
+        try (Connector con = new Connector(sql)) {
+            con.setString(1, uid1);
+            con.setString(2, uid2);
+
+            ResultSet queryResult = con.executeQuery();
+            if (queryResult.next()) {
+                return new GroupChat(queryResult);
+            }
+        } catch (Exception e) {
+            System.out.println("Query failed: " + e.getMessage());
+        }
+        return null;
     }
 }

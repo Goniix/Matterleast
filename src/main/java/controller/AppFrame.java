@@ -47,8 +47,8 @@ public class AppFrame extends HttpServlet {
         List<User> friends = UserDAO.getAllFriends(user.getUid());
         if (friends != null) {
             for (User friend : friends) {
-                //TODO un moyen pour trouver l'id du groupe DM avec l'uid de friend
-                html += "<a href='" + req.getContextPath() + Paths.INDEX + "?gid=" + -1 + "' class='btn contact-container round-box highlight-hover'>";
+                GroupChat dm = AppFrame.getDm(user.getUid(), friend.getUid());
+                html += "<a href='" + req.getContextPath() + Paths.INDEX + "?gid=" + dm.getGid() + "&gname=" + friend.getPseudo() + "' class='btn contact-container round-box highlight-hover'>";
                 html += "<p class='contact-name'>" + friend.getPseudo() + "</p>";
                 html += "</a>";
             }
@@ -121,13 +121,8 @@ public class AppFrame extends HttpServlet {
                 }
                 break;
             case "friend":
-                String friendId = req.getParameter("friend-uid");
-                boolean friendWasAdded = UserDAO.addFriend(authUser.getUid(), friendId);
-                if (friendWasAdded) {
-                    int gid = GroupChatDAO.addGroupChat(new GroupChat(-1, authUser.getUid(), 1, friendId + "SHOULDNOTBESEEN", true));
-                    GroupChatDAO.addUserToGroupChat(authUser.getUid(), gid);
-                    GroupChatDAO.addUserToGroupChat(friendId, gid);
-                }
+                String friendUid = req.getParameter("friend-uid");
+                UserDAO.addFriend(authUser.getUid(),friendUid);
                 break;
             default:
                 System.out.println("INVALID TYPE");
@@ -143,5 +138,16 @@ public class AppFrame extends HttpServlet {
         - group-image -> l'image du groupe
          */
         Paths.redirectTo(req, resp, Paths.INDEX);
+    }
+
+    private static GroupChat getDm(String uid1,String uid2){
+        GroupChat dm = GroupChatDAO.getDm(uid1,uid2);
+        if(dm == null){
+            int newDmId = GroupChatDAO.addGroupChat(new GroupChat(-1,uid1,1,"DM"+uid1+uid2,true));
+            GroupChatDAO.addUserToGroupChat(uid1,newDmId);
+            GroupChatDAO.addUserToGroupChat(uid2,newDmId);
+            dm = GroupChatDAO.getDm(uid1,uid2);
+        }
+        return dm;
     }
 }
