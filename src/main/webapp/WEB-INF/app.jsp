@@ -56,7 +56,7 @@
 <div class="modal fade" id="editGroupModal" tabindex="-1" aria-labelledby="editGroupLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
-            <form id="edit-group-form" method="post" action="${pageContext.request.contextPath}${Paths.INDEX}">
+            <form id="edit-group-form" method="post" action="${pageContext.request.contextPath}${Paths.INDEX}" enctype="multipart/form-data">
                 <div class="modal-header">
                     <h1 class="modal-title fs-5" id="editGroupLabel">Edit a group</h1>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
