@@ -33,8 +33,7 @@ public class GroupChatDAO {
     }
 
     public static GroupChat getGroupChat(int gid) {
-        @Language("SQL")
-        String sql = "SELECT * FROM groupchat WHERE gid = ?";
+        @Language("SQL") String sql = "SELECT * FROM groupchat WHERE gid = ?";
         try (Connector con = new Connector(sql)) {
             con.setInt(1, gid);
 
