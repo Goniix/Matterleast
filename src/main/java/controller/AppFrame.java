@@ -122,7 +122,7 @@ public class AppFrame extends HttpServlet {
                 }
                 else {
                     System.out.println("updating existing group");
-                    GroupChatDAO.updateGroupChat(newGroup);
+                    GroupChatDAO.updateGroupChat(newGroup,authUser.getUid());
                 }
                 break;
             case "friend":

@@ -47,7 +47,22 @@ public class GroupChatDAO {
         return null;
     }
 
-    public static boolean updateGroupChat(GroupChat groupChat) {
+    public static boolean updateGroupChat(GroupChat groupChat, String userUid) {
+        GroupChat oldGroupChat = getGroupChat(groupChat.getGid());
+        if(oldGroupChat == null) {
+            System.out.println("updateGroupChat failed: groupchat"+groupChat.getGid()+" not found");
+            return false;
+        }
+        if(!oldGroupChat.getOwnerUid().equals(userUid)) {
+            System.out.println("updateGroupChat failed: unauthorized");
+            return false;
+        }
+        if(oldGroupChat.getIsDM()) {
+            System.out.println("updateGroupChat failed: cannot edit DM");
+            return false;
+        }
+
+
         @Language("SQL") String sql = "UPDATE groupchat SET owner_uid = ?, iid = ? , group_name = ? WHERE gid = ?";
 
         try (Connector con = new Connector(sql)) {

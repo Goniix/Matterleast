@@ -34,7 +34,7 @@
 
 
                     <label for="groupImageInput">Miniature du groupe</label><br>
-                    <input type="file" id="groupImageInput" name="group-image" accept="image/*"/>
+                    <input type="file" id="groupImageInput" name="group-image" class="form-control" accept="image/*"/>
 
                     <input type="hidden" name="type" value="group"/>
                     <input type="hidden" name="index" value="-1"/>
@@ -173,8 +173,8 @@
              class="round-box d-flex flex-row align-items-center justify-content-between <%=hide_title%>">
             <p><%=request.getParameter("gname")%>
             </p>
-
-            <div class="dropdown">
+            <% String hideForFriends = ("friend".equals(request.getParameter("select-view"))) ? "d-none" : "";%>
+            <div class="dropdown <%=hideForFriends%>">
                 <button type="button" class="btn round-box highlight-hover" data-bs-toggle="dropdown"
                         aria-expanded="false">
                     <img src="${pageContext.request.contextPath}/assets/more_vert_24dp_E8EAED_FILL0_wght400_GRAD0_opsz24.svg"
