@@ -184,15 +184,7 @@ public class GroupChatDAO {
     }
 
     public static GroupChat getDm(String uid1, String uid2) {
-        @Language("SQL") String sql = "SELECT g.* " +
-                "FROM groupchat AS g " +
-                "WHERE g.isdm = TRUE " +
-                "AND g.gid IN (" +
-                "    SELECT m.gid " +
-                "    FROM member_of AS m " +
-                "    WHERE m.uid IN (?, ?) " +
-                "    GROUP BY m.gid " +
-                "    HAVING COUNT(DISTINCT m.uid) = 2 )";
+        @Language("SQL") String sql = "SELECT g.* FROM groupchat AS g WHERE g.isdm = TRUE AND g.gid IN (SELECT m.gid FROM member_of AS m WHERE m.uid IN (?, ?) GROUP BY m.gid HAVING COUNT(DISTINCT m.uid) = 2 )";
 
         try (Connector con = new Connector(sql)) {
             con.setString(1, uid1);
@@ -222,26 +214,5 @@ public class GroupChatDAO {
             System.out.println("getDmOtherUser failed: " + e.getMessage());
         }
         return null;
-    }
-
-
-    public static int getGroupImage(int gid){
-        @Language("SQL") String sql = "SELECT iid FROM groupchat WHERE gid = ?";
-
-        try (Connector con = new Connector(sql)) {
-
-            con.setInt(1, gid);
-            ResultSet rs = con.executeQuery();
-
-            if (rs.next()) {
-                return rs.getInt("iid");
-            }
-            else {
-                System.out.println("Couldn't find image for gid: " + gid);
-            }
-        } catch (Exception e) {
-            System.out.println("getGroupImage failed: " + e.getMessage());
-        }
-        return 1;
     }
 }

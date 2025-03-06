@@ -28,6 +28,8 @@ public class DS implements ServletContextListener {
     public static final boolean USE_TUNNEL = true;
     public static Session savedsession = null;
 
+    public static boolean conLog = false;
+
     /**
      * Loads config from file to a Properties object
      *
@@ -92,14 +94,15 @@ public class DS implements ServletContextListener {
                     System.out.println("DS: Tunnel not found, creating tunnel");
                     DS.savedsession = createTunnel();
                 }
-                else
-                    System.out.print("(Using existing tunnel) ");
+                else {
+                    if(conLog) System.out.print("(Using existing tunnel) ");
+                }
             }
             else
                 System.out.println("Tunnel is not enabled");
             Class.forName(sqlDriver);
             con = DriverManager.getConnection(url, login, password);
-            System.out.println("[Connection successful]");
+            if(conLog) System.out.println("[Connection successful]");
             return con;
         } catch (ClassNotFoundException e) {
             System.out.println("DS: could not find driver: " + e.getMessage());
