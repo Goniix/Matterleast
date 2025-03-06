@@ -34,16 +34,3 @@ function switchViewToFriends(viewGroups,viewFriends) {
     viewFriends.classList.remove('d-none');
     console.log("switchViewToFriends");
 }
-
-
-const groupModalIndex = document.querySelector("#groupModalIndex");
-const newGroupButton = document.querySelector("#newGroupButton");
-newGroupButton.addEventListener("click", e=> {
-    groupModalIndex.value = "-1";
-})
-
-const editGroupButton = document.querySelector("#editGroupButton");
-editGroupButton.addEventListener("click",e =>{
-    const params = new URLSearchParams(document.location.search);
-    groupModalIndex.value = params.get();
-})
