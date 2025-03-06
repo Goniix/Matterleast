@@ -1,6 +1,7 @@
 package controller;
 
 import dao.GroupChatDAO;
+import dao.ImageDAO;
 import dao.UserDAO;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.MultipartConfig;
@@ -8,6 +9,7 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.*;
 import net.coobird.thumbnailator.Thumbnails;
 import pojo.GroupChat;
+import pojo.Image;
 import pojo.User;
 import utils.Paths;
 
@@ -15,7 +17,6 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.util.List;
 
-import static controller.ImageServlet.image_type;
 import static controller.UserSettings.maxPPSize;
 
 @MultipartConfig
