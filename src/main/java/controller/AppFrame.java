@@ -17,7 +17,6 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.util.List;
 
-import static controller.ImageServlet.image_type;
 import static controller.UserSettings.maxPPSize;
 
 @MultipartConfig

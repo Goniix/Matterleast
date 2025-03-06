@@ -14,8 +14,6 @@ import utils.Paths;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 
-import static dao.ImageDAO.deleteCurrentPP;
-
 @MultipartConfig
 
 @WebServlet(Paths.USER_SETTINGS)
