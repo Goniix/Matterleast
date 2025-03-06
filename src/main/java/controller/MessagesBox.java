@@ -9,6 +9,7 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.*;
 import net.coobird.thumbnailator.Thumbnails;
 import org.apache.commons.text.StringEscapeUtils;
+import pojo.Image;
 import pojo.Message;
 import pojo.User;
 import utils.Paths;
@@ -18,7 +19,7 @@ import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.List;
 
-import static controller.Image.image_type;
+import static controller.ImageServlet.image_type;
 
 @WebServlet(Paths.MESSAGES_BOX)
 @MultipartConfig
@@ -90,7 +91,8 @@ public class MessagesBox extends HttpServlet {
                         .toOutputStream(outputStream);
 
                 byte[] compressedImageData = outputStream.toByteArray();
-                Integer iid = ImageDAO.addPicture(compressedImageData, image_type);
+                Image newImage = new Image(compressedImageData);
+                Integer iid = ImageDAO.addPicture(newImage);
                 imagePart.getInputStream().close();
 
                 MessageDAO.addMessage(authorUid, gid, iid, content);

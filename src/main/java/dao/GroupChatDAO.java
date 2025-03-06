@@ -27,7 +27,7 @@ public class GroupChatDAO {
                 return set.getInt("gid");
             }
         } catch (Exception e) {
-            System.out.println("Query failed: " + e.getMessage());
+            System.out.println("addGroupChatFailed failed: " + e.getMessage());
         }
         return -1;
     }
@@ -42,7 +42,7 @@ public class GroupChatDAO {
                 return new GroupChat(set);
             }
         } catch (Exception e) {
-            System.out.println("Query failed: " + e.getMessage());
+            System.out.println("getGroupChat failed: " + e.getMessage());
         }
         return null;
     }
@@ -59,7 +59,7 @@ public class GroupChatDAO {
             if (con.executeUpdate() > 0)
                 return true;
         } catch (Exception e) {
-            System.out.println("Query failed: " + e.getMessage());
+            System.out.println("updateGroupChat failed: " + e.getMessage());
         }
         return false;
     }
@@ -74,7 +74,7 @@ public class GroupChatDAO {
 
             con.executeUpdate();
         } catch (Exception e) {
-            System.out.println("Query failed: " + e.getMessage());
+            System.out.println("addUserToGroupChat failed: " + e.getMessage());
         }
     }
 
@@ -88,7 +88,7 @@ public class GroupChatDAO {
 
             con.executeUpdate();
         } catch (Exception e) {
-            System.out.println("Query failed: " + e.getMessage());
+            System.out.println("removeUserFROMGroupChat failed: " + e.getMessage());
         }
     }
 
@@ -145,7 +145,7 @@ public class GroupChatDAO {
             ResultSet queryResult = con.executeQuery();
             return queryResult.next();
         } catch (Exception e) {
-            System.out.println("Query failed: " + e.getMessage());
+            System.out.println("userBelongsToGroupChat failed: " + e.getMessage());
             return false;
         }
     }
@@ -163,7 +163,7 @@ public class GroupChatDAO {
             }
             return groupChats;
         } catch (Exception e) {
-            System.out.println("Query failed: " + e.getMessage());
+            System.out.println("getUserGroupChats failed: " + e.getMessage());
             return null;
         }
     }
@@ -188,8 +188,28 @@ public class GroupChatDAO {
                 return new GroupChat(queryResult);
             }
         } catch (Exception e) {
-            System.out.println("Query failed: " + e.getMessage());
+            System.out.println("getDm failed: " + e.getMessage());
         }
         return null;
+    }
+
+    public static int getGroupImage(int gid){
+        @Language("SQL") String sql = "SELECT iid FROM groupchat WHERE gid = ?";
+
+        try (Connector con = new Connector(sql)) {
+
+            con.setInt(1, gid);
+            ResultSet rs = con.executeQuery();
+
+            if (rs.next()) {
+                return rs.getInt("iid");
+            }
+            else {
+                System.out.println("Couldn't find image for gid: " + gid);
+            }
+        } catch (Exception e) {
+            System.out.println("getGroupImage failed: " + e.getMessage());
+        }
+        return 1;
     }
 }

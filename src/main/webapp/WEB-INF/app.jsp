@@ -113,10 +113,7 @@
         <div class="dropdown-center d-flex flex-row justify-content-center">
             <button id="user-portrait" class="btn highlight-hover" type="button" data-bs-toggle="dropdown"
                     aria-expanded="false">
-                <%
-                    String imageUri = (String) request.getAttribute("imageUri");
-                %>
-                <img src="<%=imageUri%>" alt="lui">
+                <img src="${pageContext.request.contextPath}${Paths.IMAGE}?iid=<%=currentUser.getIid()%>" alt="lui">
             </button>
             <ul class="dropdown-menu">
                 <li>

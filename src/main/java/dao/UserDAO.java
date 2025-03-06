@@ -2,7 +2,6 @@ package dao;
 
 
 import org.intellij.lang.annotations.Language;
-import pojo.Image;
 import pojo.User;
 import utils.Connector;
 
@@ -27,7 +26,7 @@ public class UserDAO {
             con.executeUpdate();
             return true;
         } catch (Exception e) {
-            System.out.println(e.getMessage());
+            System.out.println("addUser failed: "+e.getMessage());
             return false;
         }
 
@@ -44,7 +43,7 @@ public class UserDAO {
                 return new User(queryResult);
             }
         } catch (Exception e) {
-            System.out.println(e.getMessage());
+            System.out.println("findById failed: "+e.getMessage());
         }
 
         return null;
@@ -76,7 +75,7 @@ public class UserDAO {
             }
             return friend_with;
         } catch (Exception e) {
-            System.out.println("Query failed: " + e.getMessage());
+            System.out.println("getAllFriends failed: " + e.getMessage());
             return null;
         }
     }
@@ -106,7 +105,7 @@ public class UserDAO {
             }
             return false;
         } catch (Exception e) {
-            System.out.println("Query failed: " + e.getMessage());
+            System.out.println("addFriend failed: " + e.getMessage());
             return false;
         }
     }
@@ -120,11 +119,11 @@ public class UserDAO {
 
             con.executeUpdate();
         } catch (Exception e) {
-            System.out.println("Query failed: " + e.getMessage());
+            System.out.println("unFriend failed: " + e.getMessage());
         }
     }
 
-    public static void ModifyUser(String oldUid, String newUid, String pseudo, String email, String password) {
+    public static void modifyUser(String oldUid, String newUid, String pseudo, String email, String password) {
         @Language("SQL") String sql = "UPDATE mluser SET uid = ?, pseudo = ?, email = ?, password = ? WHERE uid = ?";
 
         try (Connector con = new Connector(sql)) {
@@ -136,29 +135,8 @@ public class UserDAO {
 
             con.executeUpdate();
         } catch (Exception e) {
-            System.out.println("Query failed: " + e.getMessage());
+            System.out.println("ModifyUser failed: " + e.getMessage());
         }
     }
 
-    public static Image getUserPP(String uid) {
-        Image image = new Image();
-        @Language("SQL") String sql = "SELECT image, image FROM mluser INNER JOIN picture ON mluser.iid = picture.iid WHERE ? = mluser.uid;";
-
-        try (Connector con = new Connector(sql)) {
-
-            con.setString(1, uid);
-            ResultSet rs = con.executeQuery();
-
-            if (rs.next()) {
-                byte[] data = rs.getBytes("image");
-                image.setData(data);
-            }
-            else {
-                System.out.println("Couldn't find image for uid: " + uid);
-            }
-        } catch (Exception e) {
-            System.out.println("Query failed: " + e.getMessage());
-        }
-        return image;
-    }
 }

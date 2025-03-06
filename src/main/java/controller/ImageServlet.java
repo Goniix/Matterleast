@@ -7,13 +7,14 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import pojo.Image;
 import pojo.User;
 import utils.Paths;
 
 import java.io.IOException;
 
 @WebServlet(Paths.IMAGE)
-public class Image extends HttpServlet {
+public class ImageServlet extends HttpServlet {
 
     public static final String image_type = "image/jpg";
 
@@ -34,9 +35,9 @@ public class Image extends HttpServlet {
             return;
         }
 
-        byte[] imageData = ImageDAO.getImage(imageId);
+        Image image = ImageDAO.getImage(imageId);
         resp.setContentType(image_type);
-        resp.getOutputStream().write(imageData);
+        resp.getOutputStream().write(image.getData());
     }
 
 }

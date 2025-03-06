@@ -28,7 +28,7 @@ public class MessageDAO {
 
             con.executeUpdate();
         } catch (Exception e) {
-            System.out.println("Query failed: " + e.getMessage());
+            System.out.println("addMessage failed: " + e.getMessage());
         }
     }
 
@@ -61,7 +61,7 @@ public class MessageDAO {
                 messages.add(new Message(queryResult));
             }
         } catch (Exception e) {
-            System.out.println("Query failed: " + e.getMessage());
+            System.out.println("getAllGroupChatMessages failed: " + e.getMessage());
         }
         return messages;
     }
@@ -73,7 +73,7 @@ public class MessageDAO {
             con.setString(1, mid);
             con.executeUpdate();
         } catch (Exception e) {
-            System.out.println("Query failed: " + e.getMessage());
+            System.out.println("deleteMessage failed: " + e.getMessage());
         }
     }
 

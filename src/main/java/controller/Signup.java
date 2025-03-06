@@ -25,7 +25,8 @@ public class Signup extends HttpServlet {
                 req.getParameter("uid"),
                 req.getParameter("pseudo"),
                 req.getParameter("email"),
-                req.getParameter("password"));
+                req.getParameter("password"),
+                1);
 
         if (checkNewUserValidity(user)) {
             if (UserDAO.addUser(user)) {

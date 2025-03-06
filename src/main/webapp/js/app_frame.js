@@ -25,10 +25,21 @@ function switchViewToGroup(viewGroups,viewFriends) {
     viewSwitch.classList.replace('right','left');
     viewFriends.classList.add('d-none');
     viewGroups.classList.remove('d-none');
+    console.log("switchViewToGroup");
 }
 
 function switchViewToFriends(viewGroups,viewFriends) {
     viewSwitch.classList.replace('left','right');
     viewGroups.classList.add('d-none');
     viewFriends.classList.remove('d-none');
+    console.log("switchViewToFriends");
 }
+
+window.addEventListener("load", (event) => {
+    let params = new URLSearchParams(document.location.search);
+    if(params.get("select-view") === "friend"){
+        const viewGroups = document.querySelector('#view-groups');
+        const viewFriends = document.querySelector('#view-friends');
+        switchViewToFriends(viewGroups, viewFriends);
+    }
+});
