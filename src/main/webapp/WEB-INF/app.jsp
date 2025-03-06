@@ -37,7 +37,7 @@
                     <input type="file" id="groupImageInput" name="group-image" class="form-control" accept="image/*"/>
 
                     <input type="hidden" name="type" value="group"/>
-                    <input type="hidden" name="index" value="-1"/>
+                    <input type="hidden" name="index" value="-1" id="groupModalIndex"/>
                 </div>
                 <div class="modal-footer">
                     <!--					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>-->
@@ -144,7 +144,7 @@
                 <%=AppFrame.getGroupChatsHTML(request)%>
                 <button type="button"
                         class="add-contact btn d-flex flex-direction-row justify-content-center align-items-center round-box highlight-hover"
-                        data-bs-toggle="modal" data-bs-target="#newGroupModal">
+                        data-bs-toggle="modal" data-bs-target="#newGroupModal" id="newGroupButton">
                     <img src="${pageContext.request.contextPath}/assets/group_add_24dp_E8EAED_FILL0_wght400_GRAD0_opsz24.svg"
                          alt="add contact button" width="24" height="24">
                     <p>Create</p>
@@ -154,7 +154,7 @@
                 <%=AppFrame.getFriendsHTML(request)%>
                 <button type="button"
                         class="add-contact btn d-flex flex-direction-row justify-content-center align-items-center round-box highlight-hover"
-                        data-bs-toggle="modal" data-bs-target="#addFriendModal">
+                        data-bs-toggle="modal" data-bs-target="#addFriendModal" id="addFriendButton">
                     <img src="${pageContext.request.contextPath}/assets/person_add_24dp_E8EAED_FILL0_wght400_GRAD0_opsz24.svg"
                          alt="add contact button"
                          width="24" height="24">
@@ -167,11 +167,18 @@
     <div id="messages-col" class="col-sm-10 col-lg-11 col-8 d-flex flex-column">
         <%
             String gid = request.getParameter("gid");
-            String hide_title = (gid == null || gid.isEmpty()) ? "d-none" : "";
+            String hide_title = "" ;
+            String gname = "INVALID";
+            if(gid == null || gid.isEmpty()){
+                hide_title = "d-none";
+            }
+            else {
+                gname = (String) request.getAttribute("gname");
+            }
         %>
         <div id="title-container"
              class="round-box d-flex flex-row align-items-center justify-content-between <%=hide_title%>">
-            <p><%=request.getParameter("gname")%>
+            <p><%=gname%>
             </p>
             <% String hideForFriends = ("friend".equals(request.getParameter("select-view"))) ? "d-none" : "";%>
             <div class="dropdown <%=hideForFriends%>">
@@ -185,10 +192,10 @@
                         <img src="${pageContext.request.contextPath}/assets/icons/black/person_add_24dp_000000_FILL0_wght400_GRAD0_opsz24.svg"
                              alt="add friend icon">
                         Add friend</a></li>
-                    <li><a class="dropdown-item" href="#">
+                    <li><button class="dropdown-item" data-bs-toggle="modal" data-bs-target="#newGroupModal" id="editGroupButton">
                         <img src="${pageContext.request.contextPath}/assets/icons/black/edit_24dp_000000_FILL0_wght400_GRAD0_opsz24.svg"
                              alt="edit group icon">
-                        Edit group</a></li>
+                        Edit group</button></li>
                     <li><a class="dropdown-item" href="#">
                         <img src="${pageContext.request.contextPath}/assets/icons/black/hardware_24dp_000000_FILL0_wght400_GRAD0_opsz24.svg"
                              alt="ban user icon">

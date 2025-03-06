@@ -29,14 +29,13 @@ public class AppFrame extends HttpServlet {
         List<GroupChat> usersGroups = GroupChatDAO.getUserGroupChats(user.getUid());
         if (usersGroups != null) {
             for (GroupChat groupChat : usersGroups) {
-                String imageUrl = req.getContextPath()+Paths.IMAGE+"?iid="+GroupChatDAO.getGroupImage(groupChat.getGid());
-                html += "<a href='" + req.getContextPath() + Paths.INDEX + "?gid=" + groupChat.getGid() + "&gname=" + groupChat.getGroupName() + "' class='btn contact-container round-box highlight-hover'>";
-                html += "<img src='"+imageUrl+"'/>";
+                String imageUrl = req.getContextPath() + Paths.IMAGE + "?iid=" + GroupChatDAO.getGroupImage(groupChat.getGid());
+                html += "<a href='" + req.getContextPath() + Paths.INDEX + "?gid=" + groupChat.getGid() + "' class='btn contact-container round-box highlight-hover'>";
+                html += "<img src='" + imageUrl + "'/>";
                 html += "<p class='contact-name'>" + groupChat.getGroupName() + "</p>";
                 html += "</a>";
             }
-        }
-        else {
+        } else {
             System.out.println("Couldn't fetch " + user.getUid() + " groupChats");
             return "FETCH_ERROR";
         }
@@ -50,16 +49,15 @@ public class AppFrame extends HttpServlet {
         List<User> friends = UserDAO.getAllFriends(user.getUid());
         if (friends != null) {
             for (User friend : friends) {
-                String imageUrl = req.getContextPath()+Paths.IMAGE+"?iid="+friend.getIid();
+                String imageUrl = req.getContextPath() + Paths.IMAGE + "?iid=" + friend.getIid();
 
                 GroupChat dm = AppFrame.getDm(user.getUid(), friend.getUid());
-                html += "<a href='" + req.getContextPath() + Paths.INDEX + "?gid=" + dm.getGid() + "&gname=" + friend.getPseudo()+ "&select-view=friend" + "' class='btn contact-container round-box highlight-hover'>";
-                html += "<img src='"+imageUrl+"'/>";
+                html += "<a href='" + req.getContextPath() + Paths.INDEX + "?gid=" + dm.getGid() + "&select-view=friend" + "' class='btn contact-container round-box highlight-hover'>";
+                html += "<img src='" + imageUrl + "'/>";
                 html += "<p class='contact-name'>" + friend.getPseudo() + "</p>";
                 html += "</a>";
             }
-        }
-        else {
+        } else {
             System.out.println("Couldn't fetch " + user.getUid() + " friends");
             return "FETCH_ERROR";
         }
@@ -82,9 +80,28 @@ public class AppFrame extends HttpServlet {
         HttpSession session = req.getSession(false);
         if (!Auth.checkSessionIsValid(session)) {
             Paths.redirectTo(req, resp, Paths.AUTH);
-        }
-        else {
+        } else {
             User user = Auth.getUserFromSession(session);
+            String gidFromParam = req.getParameter("gid");
+            if (gidFromParam != null && !gidFromParam.isEmpty()) {
+                try {
+                    GroupChat group = GroupChatDAO.getGroupChat(Integer.parseInt(gidFromParam));
+                    if (group == null) {
+                        throw new Exception("Couldn't get group chat, not found");
+                    } else {
+                        if (group.getIsDM()) {
+                            User other = GroupChatDAO.getDmOtherUser(user.getUid(), group.getGid());
+                            if (other == null) {
+                                System.out.println("UUUUUH THAT AINT NORMAL Couldn't get group chat other, not found");
+                            } else req.setAttribute("gname", other.getPseudo());
+
+                        } else req.setAttribute("gname", group.getGroupName());
+                    }
+
+                } catch (Exception e) {
+                    System.out.println("Invalid groupchat from param: " + gidFromParam);
+                }
+            }
             req.setAttribute("user", user);
             Paths.forwardTo(req, resp, "/WEB-INF/app.jsp");
         }
@@ -119,10 +136,9 @@ public class AppFrame extends HttpServlet {
                     System.out.println("Creating new group");
                     int gid = GroupChatDAO.addGroupChat(newGroup);
                     GroupChatDAO.addUserToGroupChat(authUser.getUid(), gid);
-                }
-                else {
+                } else {
                     System.out.println("updating existing group");
-                    GroupChatDAO.updateGroupChat(newGroup,authUser.getUid());
+                    GroupChatDAO.updateGroupChat(newGroup, authUser.getUid());
                 }
                 break;
             case "friend":
