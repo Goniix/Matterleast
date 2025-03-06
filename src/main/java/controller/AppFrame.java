@@ -1,7 +1,6 @@
 package controller;
 
 import dao.GroupChatDAO;
-import dao.ImageDAO;
 import dao.UserDAO;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -10,15 +9,11 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import pojo.GroupChat;
-import pojo.Image;
 import pojo.User;
 import utils.Paths;
 
 import java.io.IOException;
-import java.util.Base64;
 import java.util.List;
-
-import static controller.ImageServlet.image_type;
 
 @WebServlet(Paths.INDEX)
 public class AppFrame extends HttpServlet {
@@ -82,26 +77,7 @@ public class AppFrame extends HttpServlet {
             Paths.redirectTo(req, resp, Paths.AUTH);
         } else {
             User user = Auth.getUserFromSession(session);
-            String gidFromParam = req.getParameter("gid");
-            if (gidFromParam != null && !gidFromParam.isEmpty()) {
-                try {
-                    GroupChat group = GroupChatDAO.getGroupChat(Integer.parseInt(gidFromParam));
-                    if (group == null) {
-                        throw new Exception("Couldn't get group chat, not found");
-                    } else {
-                        if (group.getIsDM()) {
-                            User other = GroupChatDAO.getDmOtherUser(user.getUid(), group.getGid());
-                            if (other == null) {
-                                System.out.println("UUUUUH THAT AINT NORMAL Couldn't get group chat other, not found");
-                            } else req.setAttribute("gname", other.getPseudo());
-
-                        } else req.setAttribute("gname", group.getGroupName());
-                    }
-
-                } catch (Exception e) {
-                    System.out.println("Invalid groupchat from param: " + gidFromParam);
-                }
-            }
+            setGname(req, user);
             req.setAttribute("user", user);
             Paths.forwardTo(req, resp, "/WEB-INF/app.jsp");
         }
@@ -159,5 +135,28 @@ public class AppFrame extends HttpServlet {
         - group-image -> l'image du groupe
          */
         Paths.redirectTo(req, resp, Paths.INDEX);
+    }
+
+    private void setGname(HttpServletRequest req, User user) {
+        String gidFromParam = req.getParameter("gid");
+        if (gidFromParam != null && !gidFromParam.isEmpty()) {
+            try {
+                GroupChat group = GroupChatDAO.getGroupChat(Integer.parseInt(gidFromParam));
+                if (group == null) {
+                    throw new Exception("Couldn't get group chat, not found");
+                } else {
+                    req.setAttribute("group", group);
+                    if (group.getIsDM()) {
+                        User other = GroupChatDAO.getDmOtherUser(user.getUid(), group.getGid());
+                        if (other == null) {
+                            System.out.println("UUUUUH THAT AINT NORMAL Couldn't get group chat other, not found");
+                        } else req.setAttribute("gname", other.getPseudo());
+                    }
+                }
+
+            } catch (Exception e) {
+                System.out.println("Invalid groupchat from param: " + gidFromParam);
+            }
+        }
     }
 }
