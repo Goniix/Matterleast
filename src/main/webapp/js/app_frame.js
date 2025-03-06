@@ -35,11 +35,15 @@ function switchViewToFriends(viewGroups,viewFriends) {
     console.log("switchViewToFriends");
 }
 
-window.addEventListener("load", (event) => {
-    let params = new URLSearchParams(document.location.search);
-    if(params.get("select-view") === "friend"){
-        const viewGroups = document.querySelector('#view-groups');
-        const viewFriends = document.querySelector('#view-friends');
-        switchViewToFriends(viewGroups, viewFriends);
-    }
-});
+
+const groupModalIndex = document.querySelector("#groupModalIndex");
+const newGroupButton = document.querySelector("#newGroupButton");
+newGroupButton.addEventListener("click", e=> {
+    groupModalIndex.value = "-1";
+})
+
+const editGroupButton = document.querySelector("#editGroupButton");
+editGroupButton.addEventListener("click",e =>{
+    const params = new URLSearchParams(document.location.search);
+    groupModalIndex.value = params.get();
+})

@@ -47,7 +47,22 @@ public class GroupChatDAO {
         return null;
     }
 
-    public static boolean updateGroupChat(GroupChat groupChat) {
+    public static boolean updateGroupChat(GroupChat groupChat, String userUid) {
+        GroupChat oldGroupChat = getGroupChat(groupChat.getGid());
+        if(oldGroupChat == null) {
+            System.out.println("updateGroupChat failed: groupchat"+groupChat.getGid()+" not found");
+            return false;
+        }
+        if(!oldGroupChat.getOwnerUid().equals(userUid)) {
+            System.out.println("updateGroupChat failed: unauthorized");
+            return false;
+        }
+        if(oldGroupChat.getIsDM()) {
+            System.out.println("updateGroupChat failed: cannot edit DM");
+            return false;
+        }
+
+
         @Language("SQL") String sql = "UPDATE groupchat SET owner_uid = ?, iid = ? , group_name = ? WHERE gid = ?";
 
         try (Connector con = new Connector(sql)) {
@@ -192,6 +207,23 @@ public class GroupChatDAO {
         }
         return null;
     }
+    public static User getDmOtherUser(String uid, int gid) {
+        @Language("SQL") String sql = "SELECT u.uid,u.iid,u.pseudo,u.email,u.password FROM mluser AS u INNER JOIN member_of AS m ON u.uid = m.uid WHERE m.uid <> ? AND m.gid = ?";
+
+        try (Connector con = new Connector(sql)) {
+            con.setString(1, uid);
+            con.setInt(2, gid);
+
+            ResultSet queryResult = con.executeQuery();
+            if (queryResult.next()) {
+                return new User(queryResult);
+            }
+        } catch (Exception e) {
+            System.out.println("getDmOtherUser failed: " + e.getMessage());
+        }
+        return null;
+    }
+
 
     public static int getGroupImage(int gid){
         @Language("SQL") String sql = "SELECT iid FROM groupchat WHERE gid = ?";

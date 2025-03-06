@@ -2,42 +2,42 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%@ page import="utils.Paths" %>
 <%@ page import="pojo.User" %>
+<%@ page import="pojo.GroupChat" %>
 
 <!DOCTYPE html>
 <html>
 <head>
-    <meta charset="utf-8"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <link href="${pageContext.request.contextPath}/css/bootstrap.css" rel="stylesheet"/>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="${pageContext.request.contextPath}/css/bootstrap.css" rel="stylesheet" />
     <script src="${pageContext.request.contextPath}/js/bootstrap.bundle.js" defer></script>
     <script src="${pageContext.request.contextPath}/js/app_frame.js" defer></script>
-    <link href="${pageContext.request.contextPath}/css/app.css" rel="stylesheet"/>
+    <link href="${pageContext.request.contextPath}/css/app.css" rel="stylesheet" />
     <title>Matterleast</title>
 </head>
 <body id="main-container" class="container-fluid text-left">
 
 <!-- ///////////MODALS///////// -->
 <!-- Groups Modal -->
-<div class="modal fade" id="newGroupModal" tabindex="-1" aria-labelledby="newGroupLabel"
-     aria-hidden="true">
+<div class="modal fade" id="newGroupModal" tabindex="-1" aria-labelledby="newGroupLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
             <form id="new-group-form" method="post" action="${pageContext.request.contextPath}${Paths.INDEX}" enctype="multipart/form-data">
                 <div class="modal-header">
                     <h1 class="modal-title fs-5" id="newGroupLabel">Create a group</h1>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"
-                            aria-label="Close"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
                     <label for="groupInputName" class="form-label">Group name</label>
                     <input type="text" name="group-name" class="form-control" id="groupInputName">
 
 
-                    <label for="groupImageInput">Miniature du groupe</label><br>
-                    <input type="file" id="groupImageInput" name="group-image" accept="image/*"/>
+                    <label for="groupImageInput">Miniature du groupe</label>
+                    <br> <input type="file" id="groupImageInput" name="group-image" class="form-control"
+                                accept="image/*" />
 
-                    <input type="hidden" name="type" value="group"/>
-                    <input type="hidden" name="index" value="-1"/>
+                    <input type="hidden" name="type" value="group" /> <input type="hidden" name="index" value="-1"
+                                                                             id="groupModalIndex" />
                 </div>
                 <div class="modal-footer">
                     <!--					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>-->
@@ -48,20 +48,19 @@
     </div>
 </div>
 <!-- Friends Modal -->
-<div class="modal fade" id="addFriendModal" tabindex="-1" aria-labelledby="addFriendLabel"
-     aria-hidden="true">
+<div class="modal fade" id="addFriendModal" tabindex="-1" aria-labelledby="addFriendLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
             <form id="add-friend-form" method="post" action="#">
                 <div class="modal-header">
                     <h1 class="modal-title fs-5" id="addFriendLabel">Add a friend</h1>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"
-                            aria-label="Close"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
                     <label for="friendNameInput" class="form-label">Friend uid</label>
-                    <input type="text" name="friend-uid" class="form-control" id="friendNameInput">
-                    <input type="hidden" name="type" value="friend"/>
+                    <input type="text" name="friend-uid" class="form-control" id="friendNameInput"> <input type="hidden"
+                                                                                                           name="type"
+                                                                                                           value="friend" />
                 </div>
                 <div class="modal-footer">
                     <button type="submit" class="btn btn-primary">Add</button>
@@ -70,33 +69,30 @@
         </div>
     </div>
 </div>
-<!-- Settings Modal -->
-<%User currentUser = (User) (request.getAttribute("user"));%>
-<div class="modal fade" id="settingsModal" tabindex="-1" aria-labelledby="settingsLabel"
-     aria-hidden="true">
+<!-- Settings Modal --><%User currentUser = (User) (request.getAttribute("user"));%>
+<div class="modal fade" id="settingsModal" tabindex="-1" aria-labelledby="settingsLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
             <form id="settings-form" method="post" action="${pageContext.request.contextPath}${Paths.USER_SETTINGS}" enctype="multipart/form-data">
                 <div class="modal-header">
                     <h1 class="modal-title fs-5" id="settingsLabel">Settings</h1>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"
-                            aria-label="Close"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
                     <label for="uid" class="form-label">UID :</label>
-                    <input id="uid" class="form-control" name="uid" value="<%=currentUser.getUid()%>" type="text"/>
+                    <input id="uid" class="form-control" name="uid" value="<%=currentUser.getUid()%>" type="text" />
 
                     <label for="pseudo" class="form-label">Pseudo :</label>
                     <input id="pseudo" class="form-control" name="pseudo" value="<%=currentUser.getPseudo()%>"
-                           type="text"/>
+                           type="text" />
 
                     <label for="email" class="form-label">Email :</label>
                     <input id="email" class="form-control" name="email" value="<%=currentUser.getEmail()%>"
-                           type="text"/>
+                           type="text" />
 
                     <label for="password" class="form-label">Password :</label>
                     <input id="password" class="form-control" name="password" value="<%=currentUser.getPassword()%>"
-                           type="text"/>
+                           type="text" />
 
                     <label for="userImageInput" class="form-label">Photo de profil:</label><br>
                     <input type="file" id="userImageInput" class="form-control" name="user-image" accept="image/*"/>
@@ -136,7 +132,8 @@
             </ul>
         </div>
 
-        <button id="view-switch" class="btn round-box d-flex justify-content-around left" type="button">
+        <% String viewDefault = ("friend".equals(request.getParameter("select-view"))) ? "right" : "left"; %>
+        <button id="view-switch" class="btn round-box d-flex justify-content-around <%=viewDefault%>" type="button">
             <img src="${pageContext.request.contextPath}/assets/group_24dp_E8EAED_FILL0_wght400_GRAD0_opsz24.svg"
                  alt="group button" class="left-icon">
             <img src="${pageContext.request.contextPath}/assets/person_24dp_E8EAED_FILL0_wght400_GRAD0_opsz24.svg"
@@ -148,7 +145,7 @@
                 <%=AppFrame.getGroupChatsHTML(request)%>
                 <button type="button"
                         class="add-contact btn d-flex flex-direction-row justify-content-center align-items-center round-box highlight-hover"
-                        data-bs-toggle="modal" data-bs-target="#newGroupModal">
+                        data-bs-toggle="modal" data-bs-target="#newGroupModal" id="newGroupButton">
                     <img src="${pageContext.request.contextPath}/assets/group_add_24dp_E8EAED_FILL0_wght400_GRAD0_opsz24.svg"
                          alt="add contact button" width="24" height="24">
                     <p>Create</p>
@@ -158,10 +155,9 @@
                 <%=AppFrame.getFriendsHTML(request)%>
                 <button type="button"
                         class="add-contact btn d-flex flex-direction-row justify-content-center align-items-center round-box highlight-hover"
-                        data-bs-toggle="modal" data-bs-target="#addFriendModal">
+                        data-bs-toggle="modal" data-bs-target="#addFriendModal" id="addFriendButton">
                     <img src="${pageContext.request.contextPath}/assets/person_add_24dp_E8EAED_FILL0_wght400_GRAD0_opsz24.svg"
-                         alt="add contact button"
-                         width="24" height="24">
+                         alt="add contact button" width="24" height="24">
                     <p>Add</p>
                 </button>
             </div>
@@ -170,15 +166,29 @@
 
     <div id="messages-col" class="col-sm-10 col-lg-11 col-8 d-flex flex-column">
         <%
-            String gid = request.getParameter("gid");
-            String hide_title = (gid == null || gid.isEmpty()) ? "d-none" : "";
+            GroupChat group = (GroupChat) request.getAttribute("group");
+            String hide_title = "";
+            String gnameIfDm = (String) request.getAttribute("gname");
+            String shownTitle = "INVALID";
+            if (group == null) {
+                hide_title = "d-none";
+            }
+            else {
+                if (group.getIsDM()) {
+                    shownTitle = gnameIfDm;
+                }
+                else {
+                    shownTitle = group.getGroupName();
+                }
+
+            }
         %>
         <div id="title-container"
              class="round-box d-flex flex-row align-items-center justify-content-between <%=hide_title%>">
-            <p><%=request.getParameter("gname")%>
+            <p><%=shownTitle%>
             </p>
-
-            <div class="dropdown">
+            <% String hideForFriends = ("friend".equals(request.getParameter("select-view"))) ? "d-none" : "";%>
+            <div class="dropdown <%=hideForFriends%>">
                 <button type="button" class="btn round-box highlight-hover" data-bs-toggle="dropdown"
                         aria-expanded="false">
                     <img src="${pageContext.request.contextPath}/assets/more_vert_24dp_E8EAED_FILL0_wght400_GRAD0_opsz24.svg"
@@ -189,10 +199,14 @@
                         <img src="${pageContext.request.contextPath}/assets/icons/black/person_add_24dp_000000_FILL0_wght400_GRAD0_opsz24.svg"
                              alt="add friend icon">
                         Add friend</a></li>
-                    <li><a class="dropdown-item" href="#">
-                        <img src="${pageContext.request.contextPath}/assets/icons/black/edit_24dp_000000_FILL0_wght400_GRAD0_opsz24.svg"
-                             alt="edit group icon">
-                        Edit group</a></li>
+                    <li>
+                        <button class="dropdown-item" data-bs-toggle="modal" data-bs-target="#newGroupModal"
+                                id="editGroupButton">
+                            <img src="${pageContext.request.contextPath}/assets/icons/black/edit_24dp_000000_FILL0_wght400_GRAD0_opsz24.svg"
+                                 alt="edit group icon">
+                            Edit group
+                        </button>
+                    </li>
                     <li><a class="dropdown-item" href="#">
                         <img src="${pageContext.request.contextPath}/assets/icons/black/hardware_24dp_000000_FILL0_wght400_GRAD0_opsz24.svg"
                              alt="ban user icon">
@@ -215,23 +229,22 @@
             <!--Message Bar-->
             <form action="${pageContext.request.contextPath}${Paths.MESSAGES_BOX}?gid=${param.get("gid")}" method="post"
                   enctype="multipart/form-data" accept="image/*" id="message-bar-container"
-                  class="d-flex flex-row align-items-center" target="messages-iframe"
-                  autocomplete="off">
+                  class="d-flex flex-row align-items-center" target="messages-iframe" autocomplete="off">
                 <!--Attach file button-->
-                <input type="file" id="file-input" name="file-input" style="display: none"/>
+                <input type="file" id="file-input" name="file-input" style="display: none" />
                 <label for="file-input" id="file-button" class="btn round-box z-1 highlight-hover">
                     <img src="${pageContext.request.contextPath}/assets/attach_file_24dp_E8EAED_FILL0_wght400_GRAD0_opsz24.svg"
-                         alt="Attach file"/>
+                         alt="Attach file" />
                 </label>
 
                 <!--Message input-->
                 <input type="text" name="message-content" id="text-input" class="flex-grow-1"
-                       placeholder="Écrivez un message"/>
+                       placeholder="Écrivez un message" />
 
                 <!--Send button-->
                 <button type="submit" class="btn round-box highlight-hover" id="text-send">
                     <img src="${pageContext.request.contextPath}/assets/send_24dp_E8EAED_FILL0_wght400_GRAD0_opsz24.svg"
-                         alt="send button"/>
+                         alt="send button" />
                 </button>
 
             </form>
