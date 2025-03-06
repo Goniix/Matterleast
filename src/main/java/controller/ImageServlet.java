@@ -30,7 +30,7 @@ public class ImageServlet extends HttpServlet {
         }
 
         User currentUser = Auth.getUserFromSession(session);
-        if (currentUser == null || ImageDAO.userCanSeeImage(imageId, currentUser.getUid())) {
+        if (currentUser == null || !ImageDAO.userCanSeeImage(imageId, currentUser.getUid())) {
             resp.sendError(HttpServletResponse.SC_UNAUTHORIZED, "User unauthorized to view image");
             return;
         }

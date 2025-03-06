@@ -4,21 +4,24 @@ import dao.GroupChatDAO;
 import dao.ImageDAO;
 import dao.UserDAO;
 import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.MultipartConfig;
 import jakarta.servlet.annotation.WebServlet;
-import jakarta.servlet.http.HttpServlet;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.HttpSession;
+import jakarta.servlet.http.*;
+import net.coobird.thumbnailator.Thumbnails;
 import pojo.GroupChat;
 import pojo.Image;
 import pojo.User;
 import utils.Paths;
 
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.util.Base64;
 import java.util.List;
 
 import static controller.ImageServlet.image_type;
+import static controller.UserSettings.maxPPSize;
+
+@MultipartConfig
 
 @WebServlet(Paths.INDEX)
 public class AppFrame extends HttpServlet {
@@ -114,7 +117,21 @@ public class AppFrame extends HttpServlet {
                     Paths.redirectTo(req, resp, Paths.INDEX);
                     return;
                 }
-                GroupChat newGroup = new GroupChat(groupId, authUser.getUid(), 1, groupName, false);
+                int iid = 1;
+                Part imagePart = req.getPart("group-image");
+                if (imagePart != null && imagePart.getSize() > 0) {
+                    ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+                    Thumbnails.of(imagePart.getInputStream())
+                            .size(maxPPSize, maxPPSize)
+                            .outputFormat("jpg")
+                            .outputQuality(0.7)
+                            .toOutputStream(outputStream);
+
+                    byte[] compressedImageData = outputStream.toByteArray();
+                    Image newImage = new Image(compressedImageData);
+                    iid = ImageDAO.addPicture(newImage);
+                }
+                GroupChat newGroup = new GroupChat(groupId, authUser.getUid(), iid, groupName, false);
                 if (groupId == -1) {
                     System.out.println("Creating new group");
                     int gid = GroupChatDAO.addGroupChat(newGroup);

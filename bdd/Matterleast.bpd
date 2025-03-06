@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?PowerDesigner AppLocale="UTF16" ID="{0458F03B-3094-49E9-A7A9-2EE1EEC1AB4B}" Label="" LastModificationDate="1740994201" Name="Matterleast" Objects="69" Symbols="19" Target="PostgreSQL 8" Type="{CDE44E21-9669-11D1-9914-006097355D9B}" signature="PDM_DATA_MODEL_XML" version="15.1.0.2850"?>
+<?PowerDesigner AppLocale="UTF16" ID="{0458F03B-3094-49E9-A7A9-2EE1EEC1AB4B}" Label="" LastModificationDate="1740997194" Name="Matterleast" Objects="61" Symbols="16" Target="PostgreSQL 8" Type="{CDE44E21-9669-11D1-9914-006097355D9B}" signature="PDM_DATA_MODEL_XML" version="15.1.0.2850"?>
 <!-- Veuillez ne pas modifier ce fichier -->
 
 <Model xmlns:a="attribute" xmlns:c="collection" xmlns:o="object">
@@ -12,10 +12,10 @@
 <a:Code>MATTERLEAST</a:Code>
 <a:CreationDate>1740990575</a:CreationDate>
 <a:Creator>sun28</a:Creator>
-<a:ModificationDate>1740994201</a:ModificationDate>
+<a:ModificationDate>1740997194</a:ModificationDate>
 <a:Modifier>sun28</a:Modifier>
 <a:History>ORG {C8D02070-DD14-46F9-9E38-78C3018768E3}
-DAT 1740994201
+DAT 1740997194
 ATT FOPT</a:History>
 <a:PackageOptionsText>[FolderOptions]
 
@@ -2388,6 +2388,7 @@ ConvTablePath=%_HOME%\Fichiers de ressources\Tables de conversion
 
 [ModelOptions\Generate\Pdm]
 RRMapping=No
+PreserveMode=Yes
 
 [ModelOptions\Generate\Cdm]
 CheckModel=Yes
@@ -2452,9 +2453,9 @@ PhysOpts=</a:ModelOptionsText>
 <a:ObjectID>828232EE-65D7-407C-A1A6-8B08E8E1E7F1</a:ObjectID>
 <a:Name>Matterleast</a:Name>
 <a:Code>MATTERLEAST</a:Code>
-<a:CreationDate>1740994201</a:CreationDate>
+<a:CreationDate>1740997194</a:CreationDate>
 <a:Creator>sun28</a:Creator>
-<a:ModificationDate>1740994201</a:ModificationDate>
+<a:ModificationDate>1740997194</a:ModificationDate>
 <a:Modifier>sun28</a:Modifier>
 <a:TargetStereotype/>
 <a:TargetID>C8D02070-DD14-46F9-9E38-78C3018768E3</a:TargetID>
@@ -3212,7 +3213,7 @@ Shadow=0
 <a:PaperSource>15</a:PaperSource>
 <c:Symbols>
 <o:ReferenceSymbol Id="o6">
-<a:ModificationDate>1740994201</a:ModificationDate>
+<a:ModificationDate>1740997194</a:ModificationDate>
 <a:Rect>((-47474,15900), (-20249,17550))</a:Rect>
 <a:ListOfPoints>((-20249,17550),(-33726,17550),(-33726,15900),(-47474,15900))</a:ListOfPoints>
 <a:CornerStyle>1</a:CornerStyle>
@@ -3233,7 +3234,7 @@ DESTINATION 0 Arial,8,N</a:FontList>
 </c:Object>
 </o:ReferenceSymbol>
 <o:ReferenceSymbol Id="o10">
-<a:ModificationDate>1740994201</a:ModificationDate>
+<a:ModificationDate>1740997194</a:ModificationDate>
 <a:Rect>((-41476,-1348), (-20249,17551))</a:Rect>
 <a:ListOfPoints>((-20249,17551),(-20249,-1348),(-41476,-1348))</a:ListOfPoints>
 <a:CornerStyle>1</a:CornerStyle>
@@ -3254,7 +3255,7 @@ DESTINATION 0 Arial,8,N</a:FontList>
 </c:Object>
 </o:ReferenceSymbol>
 <o:ReferenceSymbol Id="o13">
-<a:ModificationDate>1740994201</a:ModificationDate>
+<a:ModificationDate>1740997194</a:ModificationDate>
 <a:Rect>((-43050,-1132), (-41700,15723))</a:Rect>
 <a:ListOfPoints>((-41700,-1132),(-41700,3020),(-43050,3020),(-43050,15723))</a:ListOfPoints>
 <a:CornerStyle>1</a:CornerStyle>
@@ -3275,7 +3276,7 @@ DESTINATION 0 Arial,8,N</a:FontList>
 </c:Object>
 </o:ReferenceSymbol>
 <o:ReferenceSymbol Id="o15">
-<a:ModificationDate>1740994201</a:ModificationDate>
+<a:ModificationDate>1740997194</a:ModificationDate>
 <a:Rect>((-68925,12601), (-43949,17549))</a:Rect>
 <a:ListOfPoints>((-43949,17549),(-68925,17549),(-68925,12601))</a:ListOfPoints>
 <a:CornerStyle>1</a:CornerStyle>
@@ -3296,7 +3297,7 @@ DESTINATION 0 Arial,8,N</a:FontList>
 </c:Object>
 </o:ReferenceSymbol>
 <o:ReferenceSymbol Id="o18">
-<a:ModificationDate>1740994201</a:ModificationDate>
+<a:ModificationDate>1740997194</a:ModificationDate>
 <a:Rect>((-68841,-906), (-43351,12734))</a:Rect>
 <a:ListOfPoints>((-43351,-906),(-68841,-906),(-68841,12734))</a:ListOfPoints>
 <a:CornerStyle>1</a:CornerStyle>
@@ -3317,7 +3318,7 @@ DESTINATION 0 Arial,8,N</a:FontList>
 </c:Object>
 </o:ReferenceSymbol>
 <o:ReferenceSymbol Id="o20">
-<a:ModificationDate>1740994201</a:ModificationDate>
+<a:ModificationDate>1740997194</a:ModificationDate>
 <a:Rect>((-68625,12901), (-20099,17701))</a:Rect>
 <a:ListOfPoints>((-20099,17701),(-20099,12901),(-68625,12901))</a:ListOfPoints>
 <a:CornerStyle>1</a:CornerStyle>
@@ -3338,7 +3339,7 @@ DESTINATION 0 Arial,8,N</a:FontList>
 </c:Object>
 </o:ReferenceSymbol>
 <o:ReferenceSymbol Id="o22">
-<a:ModificationDate>1740994201</a:ModificationDate>
+<a:ModificationDate>1740997194</a:ModificationDate>
 <a:Rect>((-58672,6704), (-46650,15370))</a:Rect>
 <a:ListOfPoints>((-58672,6704),(-58672,15370),(-46650,15370))</a:ListOfPoints>
 <a:CornerStyle>1</a:CornerStyle>
@@ -3359,7 +3360,7 @@ DESTINATION 0 Arial,8,N</a:FontList>
 </c:Object>
 </o:ReferenceSymbol>
 <o:ReferenceSymbol Id="o25">
-<a:ModificationDate>1740994201</a:ModificationDate>
+<a:ModificationDate>1740997194</a:ModificationDate>
 <a:Rect>((-58791,-599), (-45675,6900))</a:Rect>
 <a:ListOfPoints>((-58791,6900),(-58791,2637),(-45675,2637),(-45675,-599))</a:ListOfPoints>
 <a:CornerStyle>1</a:CornerStyle>
@@ -3380,7 +3381,7 @@ DESTINATION 0 Arial,8,N</a:FontList>
 </c:Object>
 </o:ReferenceSymbol>
 <o:ReferenceSymbol Id="o27">
-<a:ModificationDate>1740994201</a:ModificationDate>
+<a:ModificationDate>1740997194</a:ModificationDate>
 <a:Rect>((-46071,18286), (-42525,26925))</a:Rect>
 <a:ListOfPoints>((-46071,26925),(-46071,20654),(-42525,20654),(-42525,18286))</a:ListOfPoints>
 <a:CornerStyle>1</a:CornerStyle>
@@ -3401,7 +3402,7 @@ DESTINATION 0 Arial,8,N</a:FontList>
 </c:Object>
 </o:ReferenceSymbol>
 <o:ReferenceSymbol Id="o30">
-<a:ModificationDate>1740994201</a:ModificationDate>
+<a:ModificationDate>1740997194</a:ModificationDate>
 <a:Rect>((-52800,16165), (-48133,26775))</a:Rect>
 <a:ListOfPoints>((-48133,26775),(-48133,20654),(-52800,20654),(-52800,16165))</a:ListOfPoints>
 <a:CornerStyle>1</a:CornerStyle>
@@ -3422,7 +3423,7 @@ DESTINATION 0 Arial,8,N</a:FontList>
 </c:Object>
 </o:ReferenceSymbol>
 <o:TableSymbol Id="o8">
-<a:ModificationDate>1740994201</a:ModificationDate>
+<a:ModificationDate>1740997194</a:ModificationDate>
 <a:IconMode>-1</a:IconMode>
 <a:Rect>((-53318,12678), (-41630,19120))</a:Rect>
 <a:LineColor>11184640</a:LineColor>
@@ -3446,7 +3447,7 @@ LABL 0 Arial,8,N</a:FontList>
 </c:Object>
 </o:TableSymbol>
 <o:TableSymbol Id="o11">
-<a:ModificationDate>1740994201</a:ModificationDate>
+<a:ModificationDate>1740997194</a:ModificationDate>
 <a:IconMode>-1</a:IconMode>
 <a:Rect>((-48131,-4569), (-34821,1873))</a:Rect>
 <a:LineColor>11184640</a:LineColor>
@@ -3470,7 +3471,7 @@ LABL 0 Arial,8,N</a:FontList>
 </c:Object>
 </o:TableSymbol>
 <o:TableSymbol Id="o23">
-<a:ModificationDate>1740994201</a:ModificationDate>
+<a:ModificationDate>1740997194</a:ModificationDate>
 <a:IconMode>-1</a:IconMode>
 <a:Rect>((-64335,4900), (-53265,8899))</a:Rect>
 <a:LineColor>16744576</a:LineColor>
@@ -3494,7 +3495,7 @@ LABL 0 Arial,8,N</a:FontList>
 </c:Object>
 </o:TableSymbol>
 <o:TableSymbol Id="o7">
-<a:ModificationDate>1740994201</a:ModificationDate>
+<a:ModificationDate>1740997194</a:ModificationDate>
 <a:IconMode>-1</a:IconMode>
 <a:Rect>((-26827,13843), (-13671,21259))</a:Rect>
 <a:LineColor>11184640</a:LineColor>
@@ -3518,7 +3519,7 @@ LABL 0 Arial,8,N</a:FontList>
 </c:Object>
 </o:TableSymbol>
 <o:TableSymbol Id="o28">
-<a:ModificationDate>1740994201</a:ModificationDate>
+<a:ModificationDate>1740997194</a:ModificationDate>
 <a:IconMode>-1</a:IconMode>
 <a:Rect>((-54695,24775), (-41153,28774))</a:Rect>
 <a:LineColor>16744576</a:LineColor>
@@ -3542,7 +3543,7 @@ LABL 0 Arial,8,N</a:FontList>
 </c:Object>
 </o:TableSymbol>
 <o:TableSymbol Id="o16">
-<a:ModificationDate>1740994201</a:ModificationDate>
+<a:ModificationDate>1740997194</a:ModificationDate>
 <a:IconMode>-1</a:IconMode>
 <a:Rect>((-73765,10601), (-64085,14601))</a:Rect>
 <a:LineColor>11184640</a:LineColor>
@@ -3608,7 +3609,7 @@ DAT 1739365614</a:History>
 <a:Code>IID</a:Code>
 <a:CreationDate>1740990590</a:CreationDate>
 <a:Creator>sun28</a:Creator>
-<a:ModificationDate>1740994201</a:ModificationDate>
+<a:ModificationDate>1740997194</a:ModificationDate>
 <a:Modifier>sun28</a:Modifier>
 <a:History>ORG {CCD224B2-4DBD-4314-AB67-9F96ED200D2F}
 DAT 1740990590
@@ -3616,6 +3617,7 @@ ORG {00819FBE-E36A-4E8E-BAC3-806367146CA1},{C117A4AD-EB6C-4EF9-9427-7DD1D9EDFAE4
 DAT 1740599149</a:History>
 <a:DataType>INT4</a:DataType>
 <a:Length>4</a:Length>
+<a:Mandatory>1</a:Mandatory>
 </o:Column>
 <o:Column Id="o40">
 <a:ObjectID>2751C742-91C4-4FE6-B5CB-56226523E2E2</a:ObjectID>
@@ -3738,7 +3740,7 @@ DAT 1739365614</a:History>
 <a:Code>IID</a:Code>
 <a:CreationDate>1740990590</a:CreationDate>
 <a:Creator>sun28</a:Creator>
-<a:ModificationDate>1740994201</a:ModificationDate>
+<a:ModificationDate>1740997194</a:ModificationDate>
 <a:Modifier>sun28</a:Modifier>
 <a:History>ORG {B47726CB-626F-48A6-BBCF-0CE5B981E0B7}
 DAT 1740990590
@@ -3746,6 +3748,7 @@ ORG {00819FBE-E36A-4E8E-BAC3-806367146CA1},{D9D36FC3-61B1-4694-AF9D-CD27E6910215
 DAT 1740599149</a:History>
 <a:DataType>INT4</a:DataType>
 <a:Length>4</a:Length>
+<a:Mandatory>1</a:Mandatory>
 </o:Column>
 <o:Column Id="o47">
 <a:ObjectID>97A1041A-F5A5-4635-95EC-57EFDDB82869</a:ObjectID>

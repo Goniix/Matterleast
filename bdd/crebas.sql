@@ -55,7 +55,7 @@ create table MESSAGE (
    SENT_IN_GID          INT4                 not null,
    IID                  INT4                 null,
    CONTENT              TEXT                 null,
-   DATE                 DATE                 null,
+   DATE                 TIMESTAMP                 null,
    constraint PK_MESSAGE primary key (MID)
 );
 

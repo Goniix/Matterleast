@@ -139,4 +139,21 @@ public class UserDAO {
         }
     }
 
+    public static void modifyUser(String oldUid, String newUid, String pseudo, String email, String password, int iid) {
+        @Language("SQL") String sql = "UPDATE mluser SET uid=?, pseudo=?, email=?, password=?, iid=? WHERE uid=?";
+
+        try (Connector con = new Connector(sql)) {
+            con.setString(1, newUid);
+            con.setString(2, pseudo);
+            con.setString(3, email);
+            con.setString(4, password);
+            con.setInt(5, iid);
+            con.setString(6, oldUid);
+
+            con.executeUpdate();
+        } catch (Exception e) {
+            System.out.println("ModifyUser failed: " + e.getMessage());
+        }
+    }
+
 }

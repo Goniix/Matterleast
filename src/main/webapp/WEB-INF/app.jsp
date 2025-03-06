@@ -22,7 +22,7 @@
      aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
-            <form id="new-group-form" method="post" action="${pageContext.request.contextPath}${Paths.INDEX}">
+            <form id="new-group-form" method="post" action="${pageContext.request.contextPath}${Paths.INDEX}" enctype="multipart/form-data">
                 <div class="modal-header">
                     <h1 class="modal-title fs-5" id="newGroupLabel">Create a group</h1>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"
@@ -76,7 +76,7 @@
      aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
-            <form id="settings-form" method="post" action="${pageContext.request.contextPath}${Paths.USER_SETTINGS}">
+            <form id="settings-form" method="post" action="${pageContext.request.contextPath}${Paths.USER_SETTINGS}" enctype="multipart/form-data">
                 <div class="modal-header">
                     <h1 class="modal-title fs-5" id="settingsLabel">Settings</h1>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"
@@ -97,6 +97,10 @@
                     <label for="password" class="form-label">Password :</label>
                     <input id="password" class="form-control" name="password" value="<%=currentUser.getPassword()%>"
                            type="text"/>
+
+                    <label for="userImageInput" class="form-label">Photo de profil:</label><br>
+                    <input type="file" id="userImageInput" class="form-control" name="user-image" accept="image/*"/>
+
                 </div>
                 <div class="modal-footer">
                     <!--					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>-->
