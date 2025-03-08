@@ -3,7 +3,7 @@ document.addEventListener("DOMContentLoaded", (e) => {
 
     document.documentElement.style.scrollBehavior = 'auto';
 
-    messageContainer.firstElementChild.scrollIntoView({ behavior: 'auto' });
+    if(messageContainer != null) messageContainer.firstElementChild.scrollIntoView({ behavior: 'auto' });
 
     document.documentElement.style.scrollBehavior = '';
 });

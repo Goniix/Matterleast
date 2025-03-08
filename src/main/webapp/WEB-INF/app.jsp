@@ -22,7 +22,8 @@
 <div class="modal fade" id="newGroupModal" tabindex="-1" aria-labelledby="newGroupLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
-            <form id="new-group-form" method="post" action="${pageContext.request.contextPath}${Paths.INDEX}" enctype="multipart/form-data">
+            <form id="new-group-form" method="post" action="${pageContext.request.contextPath}${Paths.INDEX}"
+                    enctype="multipart/form-data">
                 <div class="modal-header">
                     <h1 class="modal-title fs-5" id="newGroupLabel">Create a group</h1>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -56,7 +57,8 @@
 <div class="modal fade" id="editGroupModal" tabindex="-1" aria-labelledby="editGroupLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
-            <form id="edit-group-form" method="post" action="${pageContext.request.contextPath}${Paths.INDEX}" enctype="multipart/form-data">
+            <form id="edit-group-form" method="post" action="${pageContext.request.contextPath}${Paths.INDEX}"
+                    enctype="multipart/form-data">
                 <div class="modal-header">
                     <h1 class="modal-title fs-5" id="editGroupLabel">Edit a group</h1>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -107,7 +109,8 @@
 <div class="modal fade" id="settingsModal" tabindex="-1" aria-labelledby="settingsLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
-            <form id="settings-form" method="post" action="${pageContext.request.contextPath}${Paths.USER_SETTINGS}" enctype="multipart/form-data">
+            <form id="settings-form" method="post" action="${pageContext.request.contextPath}${Paths.USER_SETTINGS}"
+                    enctype="multipart/form-data">
                 <div class="modal-header">
                     <h1 class="modal-title fs-5" id="settingsLabel">Settings</h1>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -128,8 +131,9 @@
                     <input id="password" class="form-control" name="password" value="<%=currentUser.getPassword()%>"
                             type="text" />
 
-                    <label for="userImageInput" class="form-label">Photo de profil:</label><br>
-                    <input type="file" id="userImageInput" class="form-control" name="user-image" accept="image/*"/>
+                    <label for="userImageInput" class="form-label">Photo de profil:</label>
+                    <br>
+                    <input type="file" id="userImageInput" class="form-control" name="user-image" accept="image/*" />
 
                 </div>
                 <div class="modal-footer">
@@ -218,7 +222,14 @@
                 class="round-box d-flex flex-row align-items-center justify-content-between <%=hide_title%>">
             <p><%=shownTitle%>
             </p>
-            <% String hideForFriends = ("friend".equals(request.getParameter("select-view"))) ? "d-none" : "";%>
+            <%
+                String hideForFriends = ("friend".equals(request.getParameter("select-view"))) ? "d-none" : "";
+                String showForAdmin = "d-none";
+                if (group != null) {
+                    if (group.getOwnerUid().equals(currentUser.getUid()))
+                        showForAdmin = "";
+                }
+            %>
             <div class="dropdown <%=hideForFriends%>">
                 <button type="button" class="btn round-box highlight-hover" data-bs-toggle="dropdown"
                         aria-expanded="false">
@@ -226,11 +237,11 @@
                             alt="more">
                 </button>
                 <ul class="dropdown-menu">
-                    <li><a class="dropdown-item" href="#">
+                    <li class="<%=showForAdmin%>"><a class="dropdown-item" href="#">
                         <img src="${pageContext.request.contextPath}/assets/icons/black/person_add_24dp_000000_FILL0_wght400_GRAD0_opsz24.svg"
                                 alt="add friend icon">
                         Add friend</a></li>
-                    <li>
+                    <li class="<%=showForAdmin%>">
                         <button class="dropdown-item" data-bs-toggle="modal" data-bs-target="#editGroupModal"
                                 id="editGroupButton">
                             <img src="${pageContext.request.contextPath}/assets/icons/black/edit_24dp_000000_FILL0_wght400_GRAD0_opsz24.svg"
@@ -238,7 +249,7 @@
                             Edit group
                         </button>
                     </li>
-                    <li><a class="dropdown-item" href="#">
+                    <li class="<%=showForAdmin%>"><a class="dropdown-item" href="#">
                         <img src="${pageContext.request.contextPath}/assets/icons/black/hardware_24dp_000000_FILL0_wght400_GRAD0_opsz24.svg"
                                 alt="ban user icon">
                         Ban user</a></li>
