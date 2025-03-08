@@ -29,6 +29,10 @@ body {
     margin: 4px;
 }
 
+#messages-scroll-container {
+    margin-bottom: var(--default-margin);
+}
+
 .message-container {
     border-radius: 20px;
     padding: 9px 13px;
@@ -38,7 +42,11 @@ body {
     display: flex;
     flex-direction: column;
     /*box-shadow: 0 0 10px black;*/
-    margin: 5px;
+    margin: 0 5px;
+}
+
+.message-container.lastOfBlock {
+    margin-bottom: 5px;
 }
 
 .message-container.yours {
@@ -55,8 +63,22 @@ body {
 }
 
 .message-Author {
-    margin: 0;
-    display: none;
+    font-family: 'Hammersmith', serif;
+    color: white;
+    margin: 0 0 5px;
+
+}
+
+.message-Author.yours {
+    align-self: end;
+    margin-right: 15px;
+    margin-left: 0;
+}
+
+.message-Author.others {
+    align-self: start;
+    margin-left: 15px;
+    margin-right: 0;
 }
 
 .message-content {
@@ -68,6 +90,13 @@ body {
 .message-image {
     max-width: 500px;
     max-height: 500px;
+}
+
+.noMessagesTitle {
+    align-self: center;
+    justify-self: center;
+    color: #6610f2;
+    font-family: 'Hammersmith', serif;
 }
 
 /*.message-container.yours .message-container {*/

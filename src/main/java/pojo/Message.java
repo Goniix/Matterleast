@@ -3,6 +3,8 @@ package pojo;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 public final class Message {
@@ -57,29 +59,24 @@ public final class Message {
         return iid;
     }
 
-    public String html(String authUserUid) {
+    public String html(String authUserUid, boolean lastBlockMessage) {
 
-//        System.out.println(this.authorUid + "!=" + authUserUid);
         String messageOwnerClass = (this.authorUid.equals(authUserUid)) ? "yours" : "others";
-
+        String shouldMarginBellow = (lastBlockMessage) ? "lastOfBlock" : "";
+        StringBuilder html = new StringBuilder();
+        html.append("<div class='message-container %s %s'>".formatted(messageOwnerClass,shouldMarginBellow));
         if (this.iid != null) {
-            String html = """
-                <div class="message-container %s">
-                    <img class="message-image" src="/backleast/image?iid=%s" alt="image" style="max-width: 100%%;">
-                    <p class="message-Author">%s</p>
-                    <p class="message-content">%s</p>
-                </div>
-                """;
-            return String.format(html, messageOwnerClass, this.iid, this.authorPseudo, this.content);
+            html.append("<img class='message-image' src='/backleast/image?iid=%s' alt='image'>".formatted(this.iid));
+        }
+        html.append("<p class='message-content'>%s</p>".formatted(this.content));
+        html.append("</div>");
+        if (lastBlockMessage) {
+            html.append("<p class='message-Author %s'>%s</p>".formatted(messageOwnerClass,this.authorPseudo));
         }
 
-        String html = """
-                <div class="message-container %s">
-                    <p class="message-Author">%s</p>
-                    <p class="message-content">%s</p>
-                </div>
-                """;
-        return String.format(html, messageOwnerClass, this.authorPseudo, this.content);
+
+
+        return html.toString();
     }
 
     @Override
