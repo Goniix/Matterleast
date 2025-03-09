@@ -48,11 +48,10 @@
         </div>
     </div>
 </div>
-<%
+<%User currentUser = (User) (request.getAttribute("user"));
     GroupChat group = (GroupChat) request.getAttribute("group");
     String groupName = (group != null) ? group.getGroupName() : "INVALID";
-    int groupId = (group != null) ? group.getGid() : -1;
-%>
+    int groupId = (group != null) ? group.getGid() : -1;%>
 <!-- Edit Groups Modal -->
 <div class="modal fade" id="editGroupModal" tabindex="-1" aria-labelledby="editGroupLabel" aria-hidden="true">
     <div class="modal-dialog">
@@ -105,7 +104,7 @@
         </div>
     </div>
 </div>
-<!-- Settings Modal --><%User currentUser = (User) (request.getAttribute("user"));%>
+<!-- Settings Modal -->
 <div class="modal fade" id="settingsModal" tabindex="-1" aria-labelledby="settingsLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
@@ -139,6 +138,65 @@
                 <div class="modal-footer">
                     <!--					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>-->
                     <button type="submit" class="btn btn-primary round-box highlight-hover">Confirm</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Add Friend to Group Modal -->
+<div class="modal fade" id="selectFriendModal" tabindex="-1" aria-labelledby="selectFriendLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form id="select-friend-form" method="post" action="${pageContext.request.contextPath}${Paths.MEMBERLIST}">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="selectFriendLabel">Select a friend</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <select class="form-select" aria-label="Friend" name="user">
+                        <option selected>Open this select menu</option>
+                        <% String addableOptions = "";
+                            if (groupId != -1) {
+                                addableOptions = AppFrame.getAddableUsersOptions(groupId, currentUser.getUid());
+                            }%><%= addableOptions%>
+                    </select>
+                    <input type="hidden" name="type" value="add" />
+                    <input type="hidden" name="group" value="<%=groupId%>" />
+                </div>
+                <div class="modal-footer">
+                    <!--					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>-->
+                    <button type="submit" class="btn btn-primary round-box highlight-hover">Select</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Remove User from Group Modal -->
+<div class="modal fade" id="removeFromGroupModal" tabindex="-1" aria-labelledby="removeFromGroupLabel"
+        aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form id="remove-from-group-form" method="post"
+                    action="${pageContext.request.contextPath}${Paths.MEMBERLIST}">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="removeFromGroupLabel">Ban a user</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <select class="form-select" aria-label="Friend" name="user">
+                        <option selected>Ban user</option>
+                        <% String removableOptions = "";
+                            if (groupId != -1) {
+                                removableOptions = AppFrame.getRemovableUsersOptions(groupId);
+                            }%><%= removableOptions%>
+                    </select>
+                    <input type="hidden" name="type" value="remove" />
+                    <input type="hidden" name="group" value="<%=groupId%>" />
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary round-box highlight-hover">Ban him!</button>
                 </div>
             </form>
         </div>
@@ -203,7 +261,8 @@
     </div>
 
     <div id="messages-col" class="col-sm-10 col-lg-11 col-8 d-flex flex-column">
-        <%String hide_title = "";
+        <%
+            String hide_title = "";
             String gnameIfDm = (String) request.getAttribute("gname");
             String shownTitle = "INVALID";
             if (group == null) {
@@ -217,19 +276,21 @@
                     shownTitle = group.getGroupName();
                 }
 
-            }%>
+            }
+        %>
         <div id="title-container"
                 class="round-box d-flex flex-row align-items-center justify-content-between <%=hide_title%>">
             <p><%=shownTitle%>
             </p>
-            <%
-                String hideForFriends = ("friend".equals(request.getParameter("select-view"))) ? "d-none" : "";
+            <%String hideForFriends = ("friend".equals(request.getParameter("select-view"))) ? "d-none" : "";
                 String showForAdmin = "d-none";
+                String hideForAdmin = "";
                 if (group != null) {
-                    if (group.getOwnerUid().equals(currentUser.getUid()))
+                    if (group.getOwnerUid().equals(currentUser.getUid())) {
                         showForAdmin = "";
-                }
-            %>
+                        hideForAdmin = "d-none";
+                    }
+                }%>
             <div class="dropdown <%=hideForFriends%>">
                 <button type="button" class="btn round-box highlight-hover" data-bs-toggle="dropdown"
                         aria-expanded="false">
@@ -237,10 +298,14 @@
                             alt="more">
                 </button>
                 <ul class="dropdown-menu">
-                    <li class="<%=showForAdmin%>"><a class="dropdown-item" href="#">
-                        <img src="${pageContext.request.contextPath}/assets/icons/black/person_add_24dp_000000_FILL0_wght400_GRAD0_opsz24.svg"
-                                alt="add friend icon">
-                        Add friend</a></li>
+                    <li class="<%=showForAdmin%>">
+                        <button type="button" class="dropdown-item" data-bs-toggle="modal"
+                                data-bs-target="#selectFriendModal">
+                            <img src="${pageContext.request.contextPath}/assets/icons/black/person_add_24dp_000000_FILL0_wght400_GRAD0_opsz24.svg"
+                                    alt="add friend icon">
+                            Add friend
+                        </button>
+                    </li>
                     <li class="<%=showForAdmin%>">
                         <button class="dropdown-item" data-bs-toggle="modal" data-bs-target="#editGroupModal"
                                 id="editGroupButton">
@@ -249,11 +314,15 @@
                             Edit group
                         </button>
                     </li>
-                    <li class="<%=showForAdmin%>"><a class="dropdown-item" href="#">
-                        <img src="${pageContext.request.contextPath}/assets/icons/black/hardware_24dp_000000_FILL0_wght400_GRAD0_opsz24.svg"
-                                alt="ban user icon">
-                        Ban user</a></li>
-                    <li><a class="dropdown-item" href="#">
+                    <li class="<%=showForAdmin%>">
+                        <button type="button" class="dropdown-item" data-bs-toggle="modal"
+                                data-bs-target="#removeFromGroupModal">
+                            <img src="${pageContext.request.contextPath}/assets/icons/black/hardware_24dp_000000_FILL0_wght400_GRAD0_opsz24.svg"
+                                    alt="ban user icon">
+                            Ban user
+                        </button>
+                    </li>
+                    <li class="<%=hideForAdmin%>"><a class="dropdown-item" href="#">
                         <img src="${pageContext.request.contextPath}/assets/icons/black/logout_24dp_000000_FILL0_wght400_GRAD0_opsz24.svg"
                                 alt="quit group icon">
                         Quit group</a></li>

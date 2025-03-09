@@ -247,6 +247,15 @@ p {
     color: white;
     border-color: var(--primary-background);
 }
+.modal-content .form-select {
+    background-color: var(--primary-background);
+    color: white;
+    border-color: var(--primary-background);
+    font-family: "Hammersmith", serif;
+}
+.modal-content .form-select option {
+    font-family: "Hammersmith", serif;
+}
 
 .modal-header {
     border-bottom: var(--primary-background);
@@ -255,3 +264,4 @@ p {
 .modal-footer {
     border-top: var(--primary-background);
 }
+

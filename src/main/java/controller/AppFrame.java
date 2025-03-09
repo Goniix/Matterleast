@@ -8,6 +8,7 @@ import jakarta.servlet.annotation.MultipartConfig;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.*;
 import net.coobird.thumbnailator.Thumbnails;
+import org.intellij.lang.annotations.Language;
 import pojo.GroupChat;
 import pojo.Image;
 import pojo.User;
@@ -15,6 +16,7 @@ import utils.Paths;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 
 import static controller.UserSettings.maxPPSize;
@@ -104,47 +106,48 @@ public class AppFrame extends HttpServlet {
 		String type = req.getParameter("type");
 		String groupName = req.getParameter("group-name");
 
+		if (type != null && groupName != null) {
 
-		switch (type) {
-			case "group":
-				int groupId;
-				try {
-					groupId = Integer.parseInt(req.getParameter("index"));
-				} catch (
-						NumberFormatException e) {
-					System.out.println("Couldn't add/edit group : " + e.getMessage());
-					Paths.redirectTo(req, resp, Paths.INDEX);
-					return;
-				}
-				int iid = 1;
-				Part imagePart = req.getPart("group-image");
-				if (imagePart != null && imagePart.getSize() > 0) {
-					ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
-					Thumbnails.of(imagePart.getInputStream()).size(maxPPSize, maxPPSize).outputFormat("jpg").outputQuality(0.7).toOutputStream(outputStream);
+			switch (type) {
+				case "group":
+					int groupId;
+					try {
+						groupId = Integer.parseInt(req.getParameter("index"));
+					} catch (
+							NumberFormatException e) {
+						System.out.println("Couldn't add/edit group : " + e.getMessage());
+						Paths.redirectTo(req, resp, Paths.INDEX);
+						return;
+					}
+					int iid = 1;
+					Part imagePart = req.getPart("group-image");
+					if (imagePart != null && imagePart.getSize() > 0) {
+						ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+						Thumbnails.of(imagePart.getInputStream()).size(maxPPSize, maxPPSize).outputFormat("jpg").outputQuality(0.7).toOutputStream(outputStream);
 
-					byte[] compressedImageData = outputStream.toByteArray();
-					Image newImage = new Image(compressedImageData);
-					iid = ImageDAO.addPicture(newImage);
-				}
-				GroupChat newGroup = new GroupChat(groupId, authUser.getUid(), iid, groupName, false);
-				if (groupId == -1) {
-					System.out.println("Creating new group");
-					int gid = GroupChatDAO.addGroupChat(newGroup);
-					GroupChatDAO.addUserToGroupChat(authUser.getUid(), gid);
-				}
-				else {
-					System.out.println("updating existing group");
-					GroupChatDAO.updateGroupChat(newGroup, authUser.getUid());
-				}
-				break;
-			case "friend":
-				String friendUid = req.getParameter("friend-uid");
-				UserDAO.addFriend(authUser.getUid(), friendUid);
-				break;
-			default:
-				System.out.println("INVALID TYPE");
-				break;
-		}
+						byte[] compressedImageData = outputStream.toByteArray();
+						Image newImage = new Image(compressedImageData);
+						iid = ImageDAO.addPicture(newImage);
+					}
+					GroupChat newGroup = new GroupChat(groupId, authUser.getUid(), iid, groupName, false);
+					if (groupId == -1) {
+						System.out.println("Creating new group");
+						int gid = GroupChatDAO.addGroupChat(newGroup);
+						GroupChatDAO.addUserToGroupChat(authUser.getUid(), gid);
+					}
+					else {
+						System.out.println("updating existing group");
+						GroupChatDAO.updateGroupChat(newGroup, authUser.getUid());
+					}
+					break;
+				case "friend":
+					String friendUid = req.getParameter("friend-uid");
+					UserDAO.addFriend(authUser.getUid(), friendUid);
+					break;
+				default:
+					System.out.println("INVALID TYPE");
+					break;
+			}
         /*
         TODO check discord
         params:
@@ -154,6 +157,7 @@ public class AppFrame extends HttpServlet {
             - pour les amis : un uid, ajoute en amis si pas déjà amis, sinon l'enlève
         - group-image -> l'image du groupe
          */
+		}
 		Paths.redirectTo(req, resp, Paths.INDEX);
 	}
 
@@ -181,5 +185,51 @@ public class AppFrame extends HttpServlet {
 				System.out.println("Invalid groupchat from param: " + gidFromParam);
 			}
 		}
+	}
+
+	private static List<User> getAddableUsers(int gid, String uid) {
+		List<User> friends = UserDAO.getAllFriends(uid);
+		List<User> groupUsers = GroupChatDAO.getGroupChatUsers(gid);
+		if (friends != null && groupUsers != null) {
+			friends.removeAll(groupUsers);
+			return friends;
+		}
+		else
+			return new ArrayList<>();
+	}
+
+	public static String getAddableUsersOptions(int gid, String uid) {
+		List<User> users = getAddableUsers(gid, uid);
+		StringBuilder result = new StringBuilder();
+		for (User user : users) {
+			@Language("HTML") String option = "<option value='%s'>%s</option>".formatted(user.getUid(), user.getPseudo());
+			result.append(option);
+		}
+		return result.toString();
+	}
+
+	public static List<User> getRemovableUsers(int gid) {
+		List<User> groupUsers = GroupChatDAO.getGroupChatUsers(gid);
+		if (groupUsers != null) {
+			GroupChat groupChat = GroupChatDAO.getGroupChat(gid);
+			if (groupChat == null) {
+				System.out.println("Gid is wrong somehow :"+gid);
+				return new ArrayList<>();
+			}
+			groupUsers.remove(UserDAO.findById(groupChat.getOwnerUid()));
+			return groupUsers;
+		}
+		else
+			return new ArrayList<>();
+	}
+
+	public static String getRemovableUsersOptions(int gid) {
+		List<User> users = getRemovableUsers(gid);
+		StringBuilder result = new StringBuilder();
+		for (User user : users) {
+			@Language("HTML") String option = "<option value='%s'>%s</option>".formatted(user.getUid(), user.getPseudo());
+			result.append(option);
+		}
+		return result.toString();
 	}
 }

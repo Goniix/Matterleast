@@ -14,6 +14,8 @@ public class Paths {
     public static final String LOGOUT = "/logout";
     public static final String USER_SETTINGS = "/user_settings";
     public static final String IMAGE = "/image";
+    public static final String MEMBERLIST = "/memberList";
+
 
     public static void redirectTo(HttpServletRequest request, HttpServletResponse response, String path) throws IOException {
         String fullPath = request.getContextPath() + path;

@@ -34,27 +34,27 @@ public class Auth extends HttpServlet {
     }
 
     @Override
-    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        HttpSession session = request.getSession(true);
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        HttpSession session = req.getSession(true);
         if (checkSessionIsValid(session)) {
-            Paths.redirectTo(request, response, Paths.INDEX);
+            Paths.redirectTo(req, resp, Paths.INDEX);
         } else {
-            Paths.forwardTo(request, response, "/WEB-INF/login.jsp");
+            Paths.forwardTo(req, resp, "/WEB-INF/login.jsp");
         }
     }
 
     @Override
-    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        HttpSession session = request.getSession(true);
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        HttpSession session = req.getSession(true);
         if (checkSessionIsValid(session)) {
-            Paths.redirectTo(request, response, Paths.INDEX);
+            Paths.redirectTo(req, resp, Paths.INDEX);
         } else {
-            User userFromParameters = validateParameters(request);
+            User userFromParameters = validateParameters(req);
             if (userFromParameters != null) { //credentials are valid
                 session.setAttribute(SESSION_KEY, userFromParameters);
-                Paths.redirectTo(request, response, Paths.INDEX);
+                Paths.redirectTo(req, resp, Paths.INDEX);
             } else
-                Paths.redirectTo(request, response, Paths.AUTH);
+                Paths.redirectTo(req, resp, Paths.AUTH);
         }
     }
 
