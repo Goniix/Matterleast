@@ -1,12 +1,14 @@
 /*==============================================================*/
 /* Nom de SGBD :  PostgreSQL 8                                  */
-/* Date de crÃ©ation :  03/03/2025 10:32:58                      */
+/* Date de création :  09/03/2025 11:59:42                      */
 /*==============================================================*/
 
 
 drop table if exists FRIEND_WITH cascade;
 
 drop table if exists GROUPCHAT cascade;
+
+drop table if exists LIKES cascade;
 
 drop table if exists MEMBER_OF cascade;
 
@@ -38,6 +40,15 @@ create table GROUPCHAT (
 );
 
 /*==============================================================*/
+/* Table : LIKES                                                */
+/*==============================================================*/
+create table LIKES (
+   UID                  VARCHAR(16)          not null,
+   MID                  INT4                 not null,
+   constraint PK_LIKES primary key (UID, MID)
+);
+
+/*==============================================================*/
 /* Table : MEMBER_OF                                            */
 /*==============================================================*/
 create table MEMBER_OF (
@@ -55,7 +66,7 @@ create table MESSAGE (
    SENT_IN_GID          INT4                 not null,
    IID                  INT4                 null,
    CONTENT              TEXT                 null,
-   DATE                 TIMESTAMP                 null,
+   DATE                 TIMESTAMP            null,
    constraint PK_MESSAGE primary key (MID)
 );
 
@@ -97,6 +108,16 @@ alter table GROUPCHAT
 
 alter table GROUPCHAT
    add constraint FK_GROUPCHA_OWNER_OF_MLUSER foreign key (OWNER_UID)
+      references MLUSER (UID)
+      on delete cascade on update cascade;
+
+alter table LIKES
+   add constraint FK_LIKES_LIKES_MESSAGE foreign key (MID)
+      references MESSAGE (MID)
+      on delete cascade on update cascade;
+
+alter table LIKES
+   add constraint FK_LIKES_LIKES2_MLUSER foreign key (UID)
       references MLUSER (UID)
       on delete cascade on update cascade;
 
