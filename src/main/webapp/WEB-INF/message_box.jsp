@@ -15,7 +15,7 @@
 </head>
 
 <body class="d-flex flex-column min-vh-100">
-<div id="messages-scroll-container" class="d-flex flex-column-reverse flex-grow-1 overflow-auto">
+<div id="messages-scroll-container" class="d-flex flex-column flex-grow-1 overflow-auto justify-content-end">
     <%=MessagesBox.generateMessagesHTML(request, session)%>
 </div>
 </body>

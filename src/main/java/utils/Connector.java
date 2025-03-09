@@ -53,7 +53,7 @@ public class Connector implements AutoCloseable {
         if (connection == null) throw new DS.InvalidConnectionException("Invalid connection");
         try {
             connection.close();
-            System.out.println("[Connection closed]");
+            if(DS.conLog) System.out.println("[Connection closed]");
         } catch (SQLException e) {
             System.out.println("[Could not close connection: " + e.getMessage()+"]");
         }
