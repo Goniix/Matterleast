@@ -36,26 +36,28 @@ public class MemberList extends HttpServlet {
 			return;
 		}
 
-		if (!groupChat.getOwnerUid().equals(authUser.getUid())) {
+		if (groupChat.getOwnerUid().equals(authUser.getUid()) || authUser.getUid().equals(chosenUid)) {
+			switch (type) {
+				case "add":
+					GroupChatDAO.addUserToGroupChat(chosenUid, groupId);
+					System.out.println("added user from groupchat");
+					break;
+
+				case "remove":
+					if (GroupChatDAO.removeFromGroupChat(chosenUid, groupId))
+						System.out.println("removed user from groupchat");
+					break;
+				default:
+					System.out.println("invalid action, what is the user doing ?");
+					break;
+			}
+		}
+		else {
 			System.out.println("Unauthorized access");
-			Paths.redirectTo(req, resp, Paths.INDEX+"?gid="+groupId);
-			return;
 		}
-		switch (type) {
-			case "add":
-				GroupChatDAO.addUserToGroupChat(chosenUid, groupId);
-				System.out.println("added user from groupchat");
-				break;
-
-			case "remove":
-				if(GroupChatDAO.removeFromGroupChat(chosenUid, groupId))
-					System.out.println("removed user from groupchat");
-				break;
-			default:
-				System.out.println("invalid action, what is the user doing ?");
-				break;
+		if (authUser.getUid().equals(chosenUid)) {
+			Paths.redirectTo(req, resp, Paths.INDEX);
 		}
-
-		Paths.redirectTo(req, resp, Paths.INDEX+"?gid="+groupId);
+		Paths.redirectTo(req, resp, Paths.INDEX + "?gid=" + groupId);
 	}
 }

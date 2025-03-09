@@ -322,10 +322,18 @@
                             Ban user
                         </button>
                     </li>
-                    <li class="<%=hideForAdmin%>"><a class="dropdown-item" href="#">
+                    <li class="<%=hideForAdmin%>">
+                        <form method="post" action="${pageContext.request.contextPath}${Paths.MEMBERLIST}">
+                            <input type="hidden" name="type" value="remove">
+                            <input type="hidden" name="group" value="<%=groupId%>">
+                            <input type="hidden" name="user" value="<%=currentUser.getUid()%>">
+
+                        <button type="submit" class="dropdown-item">
                         <img src="${pageContext.request.contextPath}/assets/icons/black/logout_24dp_000000_FILL0_wght400_GRAD0_opsz24.svg"
                                 alt="quit group icon">
-                        Quit group</a></li>
+                        Quit group</button>
+                        </form>
+                    </li>
                 </ul>
             </div>
 
