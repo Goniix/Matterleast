@@ -77,4 +77,92 @@ public class MessageDAO {
         }
     }
 
+    public static void likeMessage(String uid, int mid) {
+        @Language("SQL") String sql = "INSERT INTO likes(uid, mid) VALUES (?, ?)";
+
+        try (Connector con = new Connector(sql)) {
+            con.setString(1, uid);
+            con.setInt(2, mid);
+            con.executeUpdate();
+        } catch (Exception e) {
+            System.out.println("likeMessage failed: " + e.getMessage());
+        }
+    }
+
+    public static void unlikeMessage(String uid, int mid) {
+        @Language("SQL") String sql = "DELETE FROM likes WHERE uid = ? AND mid = ?";
+
+        try (Connector con = new Connector(sql)) {
+            con.setString(1, uid);
+            con.setInt(2, mid);
+            con.executeUpdate();
+        } catch (Exception e) {
+            System.out.println("unlikeMessage failed: " + e.getMessage());
+        }
+    }
+
+    public static boolean userHasLikedMessage(String uid, int mid) {
+        @Language("SQL") String sql = "SELECT 1 FROM likes WHERE uid = ? AND mid = ?";
+
+        try (Connector con = new Connector(sql)) {
+            con.setString(1, uid);
+            con.setInt(2, mid);
+            ResultSet queryResult = con.executeQuery();
+            return queryResult.next();
+        } catch (Exception e) {
+            System.out.println("userHasLikedMessage failed: " + e.getMessage());
+            return false;
+        }
+    }
+
+    public static boolean userCanSeeMessage(String uid, int mid) {
+        @Language("SQL") String sql = """
+            SELECT 1 WHERE EXISTS (
+                SELECT 1 FROM message m
+                WHERE m.mid = ? AND m.author_uid = ?
+            )
+            OR EXISTS (
+                SELECT 1 FROM message m
+                INNER JOIN member_of mo ON m.sent_in_gid = mo.gid
+                WHERE m.mid = ? AND mo.uid = ?
+            )
+            OR EXISTS (
+                SELECT 1 FROM message m
+                INNER JOIN mluser sender ON m.author_uid = sender.uid
+                INNER JOIN member_of mo1 ON sender.uid = mo1.uid
+                INNER JOIN member_of mo2 ON mo1.gid = mo2.gid
+                WHERE m.mid = ? AND mo2.uid = ?
+            )
+            """;
+        try (Connector con = new Connector(sql)) {
+            // Parameters (same order as query placeholders)
+            con.setInt(1, mid);       // message.mid (direct access)
+            con.setString(2, uid);   // message.sent_by_uid (direct access)
+            con.setInt(3, mid);       // message.mid (group access)
+            con.setString(4, uid);    // member_of.uid (group access)
+            con.setInt(5, mid);       // message.mid (shared groups access)
+            con.setString(6, uid);    // member_of.uid (shared groups access)
+
+            ResultSet rs = con.executeQuery();
+            return rs.next();
+        } catch (Exception e) {
+            System.out.println("userCanSeeMessage failed: " + e.getMessage());
+            return false;
+        }
+    }
+
+    public static int getLikeCount(int mid) {
+        @Language("SQL") String sql = "SELECT COUNT(*) FROM likes WHERE mid = ?";
+        try (Connector con = new Connector(sql)) {
+            con.setInt(1, mid);
+            ResultSet queryResult = con.executeQuery();
+            if (queryResult.next()) {
+                return queryResult.getInt(1);
+            }
+        } catch (Exception e) {
+            System.out.println("getLikeCount failed: " + e.getMessage());
+        }
+        return 0;
+    }
+
 }

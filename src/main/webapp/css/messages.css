@@ -106,3 +106,19 @@ body {
 /*.message-container.others .message-container {*/
 /*    color: color-contrast(var(--others-color) contrast(black 4.5) contrast(white));*/
 /*}*/
+
+.like-button {
+    border: none;
+    background: none;
+    cursor: pointer;
+    padding: 5px;
+    color: #666;
+}
+
+.like-button.liked {
+    color: #ff0000;
+}
+
+.like-button:hover {
+    transform: scale(1.1);
+}

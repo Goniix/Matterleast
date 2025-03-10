@@ -14,6 +14,7 @@ public class Paths {
     public static final String LOGOUT = "/logout";
     public static final String USER_SETTINGS = "/user_settings";
     public static final String IMAGE = "/image";
+    public static final String LIKE = "/like";
     public static final String MEMBERLIST = "/memberList";
 
 
