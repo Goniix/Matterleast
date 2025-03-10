@@ -33,7 +33,7 @@ public class MessageDAO {
     }
 
     public static void removeMessageContent(String mid) {
-        @Language("SQL") String sql = "UPDATE message SET content = '<deleted message>' WHERE mid = ?";
+        @Language("SQL") String sql = "UPDATE message SET content = '<deleted message>', iid = 0 WHERE mid = ?";
 
         try (Connector con = new Connector(sql)) {
             con.setString(1, mid);
@@ -163,6 +163,16 @@ public class MessageDAO {
             System.out.println("getLikeCount failed: " + e.getMessage());
         }
         return 0;
+    }
+
+    public static void cleanMessages() {
+        @Language("SQL") String sql = "DELETE FROM message WHERE date < NOW() - INTERVAL '1 week'";
+
+        try (Connector con = new Connector(sql)) {
+            con.executeUpdate();
+        } catch (Exception e) {
+            System.out.println("cleanMessages failed: " + e.getMessage());
+        }
     }
 
 }

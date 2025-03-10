@@ -149,4 +149,7 @@ public class ImageDAO {
 			System.out.println("deleteImage failed: " + e.getMessage());
 		}
 	}
+
+
+
 }

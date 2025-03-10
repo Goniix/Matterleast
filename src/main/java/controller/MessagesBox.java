@@ -29,6 +29,7 @@ public class MessagesBox extends HttpServlet {
     public static String generateMessagesHTML(HttpServletRequest request, HttpSession session) {
         int gid = Integer.parseInt(request.getParameter("gid"));
         String authUserUid = Auth.getUserFromSession(session).getUid();
+        MessageDAO.cleanMessages();
         List<Message> messages = MessageDAO.getAllGroupChatMessages(gid);
 
         StringBuilder resp = new StringBuilder();
