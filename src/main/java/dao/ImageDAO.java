@@ -150,6 +150,59 @@ public class ImageDAO {
 		}
 	}
 
+	public static void deleteUnreferencedImages() {
+		// Récupérer toutes les images de la table picture
+		@Language("SQL") String getAllImagesSql = "SELECT iid FROM picture";
+		// Vérifier si l'image est référencée dans mluser
+		@Language("SQL") String checkMlUserSql = "SELECT 1 FROM mluser WHERE iid = ?";
+		// Vérifier si l'image est référencée dans groupchat
+		@Language("SQL") String checkGroupChatSql = "SELECT 1 FROM groupchat WHERE iid = ?";
+		// Vérifier si l'image est référencée dans message
+		@Language("SQL") String checkMessageSql = "SELECT 1 FROM message WHERE iid = ?";
+		// Supprimer l'image si elle n'est référencée nulle part
+		@Language("SQL") String deleteImageSql = "DELETE FROM picture WHERE iid = ?";
 
+		try (
+				Connector getAllImagesCon = new Connector(getAllImagesSql);
+				Connector checkMlUserCon = new Connector(checkMlUserSql);
+				Connector checkGroupChatCon = new Connector(checkGroupChatSql);
+				Connector checkMessageCon = new Connector(checkMessageSql);
+				Connector deleteImageCon = new Connector(deleteImageSql)
+		) {
+			// Récupérer toutes les images
+			ResultSet allImages = getAllImagesCon.executeQuery();
+			while (allImages.next()) {
+				int iid = allImages.getInt("iid");
+
+				// Vérifier si l'image est référencée dans mluser
+				checkMlUserCon.setInt(1, iid);
+				ResultSet rsMlUser = checkMlUserCon.executeQuery();
+				if (rsMlUser.next()) {
+					continue; // L'image est référencée, on passe à la suivante
+				}
+
+				// Vérifier si l'image est référencée dans groupchat
+				checkGroupChatCon.setInt(1, iid);
+				ResultSet rsGroupChat = checkGroupChatCon.executeQuery();
+				if (rsGroupChat.next()) {
+					continue; // L'image est référencée, on passe à la suivante
+				}
+
+				// Vérifier si l'image est référencée dans message
+				checkMessageCon.setInt(1, iid);
+				ResultSet rsMessage = checkMessageCon.executeQuery();
+				if (rsMessage.next()) {
+					continue; // L'image est référencée, on passe à la suivante
+				}
+
+				// Si l'image n'est référencée nulle part, on la supprime
+				deleteImageCon.setInt(1, iid);
+				deleteImageCon.executeUpdate();
+				System.out.println("Image with iid " + iid + " has been deleted as it was not referenced anywhere.");
+			}
+		} catch (Exception e) {
+			System.out.println("deleteUnreferencedImages failed: " + e.getMessage());
+		}
+	}
 
 }

@@ -5,6 +5,7 @@ import com.jcraft.jsch.JSch;
 import com.jcraft.jsch.JSchException;
 import com.jcraft.jsch.Logger;
 import com.jcraft.jsch.Session;
+import dao.ImageDAO;
 import dao.MessageDAO;
 import jakarta.servlet.ServletContextEvent;
 import jakarta.servlet.ServletContextListener;
@@ -178,6 +179,7 @@ public class DS implements ServletContextListener {
     @Override
     public void contextInitialized(ServletContextEvent sce) {
         MessageDAO.cleanMessages();
+        ImageDAO.deleteUnreferencedImages();
         ServletContextListener.super.contextInitialized(sce);
     }
 
