@@ -32,6 +32,12 @@ body {
 #messages-scroll-container {
     margin-bottom: var(--default-margin);
 }
+/*.message-top-section{*/
+/*    display: flex;*/
+/*    flex-direction: row;*/
+/*    width: fit-content;*/
+/*    max-width: 50%;*/
+/*}*/
 
 .message-container {
     border-radius: 20px;
