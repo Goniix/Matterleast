@@ -34,3 +34,14 @@ function switchViewToFriends(viewGroups,viewFriends) {
     viewFriends.classList.remove('d-none');
     console.log("switchViewToFriends");
 }
+
+const iframe = document.querySelector('iframe');
+setInterval(() => {
+    try {
+        // Reload the iframe (force bypass cache)
+        iframe.src = iframe.src+"#";
+        console.log('iframe reloaded');
+    } catch (e) {
+        console.error("Cross-origin iframe reload blocked.");
+    }
+}, 10000);
