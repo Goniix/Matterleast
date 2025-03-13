@@ -5,6 +5,8 @@ import com.jcraft.jsch.JSch;
 import com.jcraft.jsch.JSchException;
 import com.jcraft.jsch.Logger;
 import com.jcraft.jsch.Session;
+import dao.ImageDAO;
+import dao.MessageDAO;
 import jakarta.servlet.ServletContextEvent;
 import jakarta.servlet.ServletContextListener;
 
@@ -93,16 +95,14 @@ public class DS implements ServletContextListener {
                 if (savedsession == null || !savedsession.isConnected()) {
                     System.out.println("DS: Tunnel not found, creating tunnel");
                     DS.savedsession = createTunnel();
+                } else {
+                    if (conLog) System.out.print("(Using existing tunnel) ");
                 }
-                else {
-                    if(conLog) System.out.print("(Using existing tunnel) ");
-                }
-            }
-            else
+            } else
                 System.out.println("Tunnel is not enabled");
             Class.forName(sqlDriver);
             con = DriverManager.getConnection(url, login, password);
-            if(conLog) System.out.println("[Connection successful]");
+            if (conLog) System.out.println("[Connection successful]");
             return con;
         } catch (ClassNotFoundException e) {
             System.out.println("DS: could not find driver: " + e.getMessage());
@@ -167,13 +167,20 @@ public class DS implements ServletContextListener {
                 }
             }
         } catch (SQLException e) {
-            System.out.println("Couldn't destroy JDBC driver : "+e.getMessage());
+            System.out.println("Couldn't destroy JDBC driver : " + e.getMessage());
         }
 
         if (savedsession != null && savedsession.isConnected()) {
             savedsession.disconnect();
         }
         ServletContextListener.super.contextDestroyed(sce);
+    }
+
+    @Override
+    public void contextInitialized(ServletContextEvent sce) {
+        MessageDAO.cleanMessages();
+        ImageDAO.deleteUnreferencedImages();
+        ServletContextListener.super.contextInitialized(sce);
     }
 
     public static class InvalidConnectionException extends Exception {
