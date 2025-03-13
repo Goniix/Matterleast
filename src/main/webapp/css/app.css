@@ -37,11 +37,11 @@ p {
 
 .highlight-hover {
     border-width: 2px;
-}
 
-.highlight-hover:hover , .highlight-hover:active {
-    background-color: var(--primary-hover);
-    border-color: white;
+    &:hover, &:active {
+        background-color: var(--primary-hover);
+        border-color: white;
+    }
 }
 
 #main-container {
@@ -92,10 +92,10 @@ p {
     width: 50%;
     padding-left: 22px;
     color: whitesmoke;
-}
 
-#text-input:focus{
-    outline: none;
+    &:focus {
+        outline: none;
+    }
 }
 
 #file-button, #text-send {
@@ -125,6 +125,14 @@ p {
     padding: 9px;
     background-color: var(--primary-highlighted);
     height: 3em;
+
+    & img {
+        width: 2.8em;
+        height: 2.8em;
+        border-radius: var(--border-radius);
+        object-fit: cover;
+        margin-left: -9px;
+    }
 }
 
 .contact-name {
@@ -132,25 +140,18 @@ p {
     color: white;
 }
 
-.contact-container img {
-    width: 2.8em;
-    height: 2.8em;
-    border-radius: var(--border-radius);
-    object-fit: cover;
-    margin-left: -9px;
-}
-
 #user-portrait {
     padding: 0;
     border-radius: var(--border-radius);
     margin-bottom: 7px;
-}
 
-#user-portrait img {
-    height: 72px;
-    width: 72px;
-    border-radius: var(--border-radius);
-    object-fit: cover;
+    & img {
+        height: 72px;
+        width: 72px;
+        border-radius: var(--border-radius);
+        object-fit: cover;
+
+    }
 }
 
 #contacts-list {
@@ -160,11 +161,9 @@ p {
     max-height: 100%;
     overflow: scroll;
 
-}
-
-#view-switch {
-    margin-bottom: var(--default-margin);
-    padding: var(--default-margin);
+    &::-webkit-scrollbar {
+        display: none;
+    }
 }
 
 .add-contact {
@@ -174,87 +173,91 @@ p {
     padding-right: 20px;
     background-color: #70246a;
     width: 100%;
-}
 
-.add-contact:hover {
-    background-color: var(--primary-hover);
-}
+    & p {
+        color: white;
+        margin: 0 0 0 9px;
+    }
 
-.add-contact p {
-    color: white;
-    margin: 0 0 0 9px;
+    &:hover {
+        background-color: var(--primary-hover);
+    }
 }
 
 /*TOGGLE MACHINE*/
 
 
 #view-switch {
+    margin-bottom: var(--default-margin);
+    padding: var(--default-margin);
     background-color: var(--primary-background);
     position: relative;
-}
 
-#view-switch img {
-    position: relative;
-    z-index: 1;
-}
-#view-switch::before{
-    position: absolute;
-    content: "";
-    background-color: var(--primary-highlighted);
-    border-radius: 20px;
-    border-width: 2px;
-    border-style: solid; /* Required for border to show */
-    border-color: var(--primary-background); /* Match parent background or use custom color */
-    top: 3px;
-    bottom: 3px;
-    width: 51.75%;
-    left: 3px;
+    & img {
+        position: relative;
+        z-index: 1;
+    }
 
-    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-    background-color 0.2s ease,
-    border-color 0.2s ease;
-}
+    &::before {
+        position: absolute;
+        content: "";
+        background-color: var(--primary-highlighted);
+        border-radius: 20px;
+        border-width: 2px;
+        border-style: solid; /* Required for border to show */
+        border-color: var(--primary-background); /* Match parent background or use custom color */
+        top: 3px;
+        bottom: 3px;
+        width: 51.75%;
+        left: 3px;
 
-#view-switch:hover::before {
-    background-color: var(--primary-hover);
-    border-color: white;
-}
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+    }
 
-#view-switch.right::before {
-    transform: translateX(calc(100% - 11px)); /* 100% of pseudo-element width - 3px*2 */
-}
+    &:hover::before {
+        background-color: var(--primary-hover);
+        border-color: white;
+    }
 
-#contacts-list::-webkit-scrollbar {
-    display: none;
+    &.right::before {
+        transform: translateX(calc(100% - 11px)); /* 100% of pseudo-element width - 3px*2 */
+
+    }
 }
 
 .btn-primary {
     background-color: var(--primary-highlighted);
     border-color: var(--primary-highlighted);
+
+    &:focus {
+        background-color: var(--primary-highlighted);
+    }
 }
 
-.btn-primary:focus {
-    background-color: var(--primary-highlighted);
-}
 
 .modal-content {
     background-color: var(--primary-color);
     color: white;
-}
 
-.modal-content .form-control {
-    background-color: var(--primary-background);
-    color: white;
-    border-color: var(--primary-background);
-}
-.modal-content .form-select {
-    background-color: var(--primary-background);
-    color: white;
-    border-color: var(--primary-background);
+    & .form-control {
+        background-color: var(--primary-background);
+        color: white;
+        border-color: var(--primary-background);
+    }
+
+    & .form-select {
+        background-color: var(--primary-background);
+        color: white;
+        border-color: var(--primary-background);
+        font-family: "Hammersmith", serif;
+
+        & option {
     font-family: "Hammersmith", serif;
-}
-.modal-content .form-select option {
-    font-family: "Hammersmith", serif;
+
+        }
+    }
 }
 
 .modal-header {

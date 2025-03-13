@@ -11,49 +11,56 @@
 </head>
 
 <body class="d-flex flex-column min-vh-100">
-<div id="messages-scroll-container" class="d-flex flex-column-reverse flex-grow-1 overflow-auto">
+<div id="messages-scroll-container" class="d-flex flex-column flex-grow-1 overflow-auto justify-content-end">
 	<!--///////////DYNAMIC/////////////-->
 
-	<div class="message-container yours">
-		<p class="message-Author">Didier</p>
-		<p class="message-content">Je tire et je pointe</p>
-	</div>
 
-	<div class="message-container others">
-		<p class="message-Author">Jean-Louis</p>
-		<p class="message-content">
-			Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce aliquet urna sed sapien
-			convallis dignissim. Proin congue nisi bibendum nibh suscipit cursus. Sed dolor lorem, rutrum
-			vel orci ac, dapibus facilisis libero. Praesent quis tincidunt elit. Vestibulum tristique nisl
-			ut velit ornare gravida vel lacinia nisi. Aliquam erat volutpat. Phasellus eleifend libero sed
-			mauris vehicula sollicitudin. Sed commodo vitae lectus ut porta. Etiam vel feugiat neque, et
-			egestas dui. Suspendisse risus augue, ultricies a vulputate nec, tristique dapibus nisl.
-			Pellentesque vitae lacus sed lacus mattis sollicitudin. </p>
+	<div class="message-container yours lastOfBlock"><p class="message-content">Première réunion
+		aujourdhui !</p>
+		<div class="like-section">
+			<form action="#" method="post" class="like-form">
+				<input type="hidden" name="mid" value="1">
+				<button type="submit" class="like-button liked">❤️ 1</button>
+			</form>
+		</div>
 	</div>
+	<p class="message-Author yours">Alice</p>
+	<div class="message-container others lastOfBlock"><p class="message-content">Prêt à commencer
+		👍</p>
+		<div class="like-section">
+			<form action="#" method="post" class="like-form">
+				<input type="hidden" name="mid" value="2">
+				<button type="submit" class="like-button liked">❤️ 2</button>
+			</form>
+		</div>
+	</div>
+	<p class="message-Author others">Bob</p>
+	<div class="message-container yours "><p class="message-content">prout</p>
+		<div class="like-section">
+			<form action="#" method="post" class="like-form">
+				<input type="hidden" name="mid" value="5">
+				<button type="submit" class="like-button liked">❤️ 2</button>
+			</form>
+		</div>
+	</div>
+	<div class="message-container yours "><p class="message-content">gy g</p>
+		<div class="like-section">
+			<form action="#" method="post" class="like-form">
+				<input type="hidden" name="mid" value="6">
+				<button type="submit" class="like-button ">❤️ 0</button>
+			</form>
+		</div>
+	</div>
+	<div class="message-container yours lastOfBlock"><p class="message-content">gyatt</p>
+		<div class="like-section">
+			<form action="#" method="post" class="like-form">
+				<input type="hidden" name="mid" value="7">
+				<button type="submit" class="like-button ">❤️ 0</button>
+			</form>
+		</div>
+	</div>
+	<p class="message-Author yours">Alice</p>
 
-	<div class="message-container others">
-		<p class="message-Author">Jean-Louis</p>
-		<p class="message-content">
-			Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce aliquet urna sed sapien
-			convallis dignissim. Proin congue nisi bibendum nibh suscipit cursus. Sed dolor lorem, rutrum
-			vel orci ac, dapibus facilisis libero. Praesent quis tincidunt elit. Vestibulum tristique nisl
-			ut velit ornare gravida vel lacinia nisi. Aliquam erat volutpat. Phasellus eleifend libero sed
-			mauris vehicula sollicitudin. Sed commodo vitae lectus ut porta. Etiam vel feugiat neque, et
-			egestas dui. Suspendisse risus augue, ultricies a vulputate nec, tristique dapibus nisl.
-			Pellentesque vitae lacus sed lacus mattis sollicitudin. </p>
-	</div>
-
-	<div class="message-container others">
-		<p class="message-Author">Jean-Louis</p>
-		<p class="message-content">
-			Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce aliquet urna sed sapien
-			convallis dignissim. Proin congue nisi bibendum nibh suscipit cursus. Sed dolor lorem, rutrum
-			vel orci ac, dapibus facilisis libero. Praesent quis tincidunt elit. Vestibulum tristique nisl
-			ut velit ornare gravida vel lacinia nisi. Aliquam erat volutpat. Phasellus eleifend libero sed
-			mauris vehicula sollicitudin. Sed commodo vitae lectus ut porta. Etiam vel feugiat neque, et
-			egestas dui. Suspendisse risus augue, ultricies a vulputate nec, tristique dapibus nisl.
-			Pellentesque vitae lacus sed lacus mattis sollicitudin. </p>
-	</div>
 	<!--///////////////////////////////-->
 
 </div>

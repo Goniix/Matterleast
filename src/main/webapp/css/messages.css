@@ -43,23 +43,22 @@ body {
     flex-direction: column;
     /*box-shadow: 0 0 10px black;*/
     margin: 0 5px;
-}
 
-.message-container.lastOfBlock {
-    margin-bottom: 5px;
-}
+    &.lastOfBlock {
+        margin-bottom: 5px;
+    }
 
-.message-container.yours {
-    background-color: var(--yours-color);
-    align-self: end;
-    align-items: end;
+    &.yours {
+        background-color: var(--yours-color);
+        align-self: end;
+        align-items: end;
+    }
 
-}
-
-.message-container.others {
-    background-color: var(--others-color);
-    align-self: start;
-    align-items: start;
+    &.others {
+        background-color: var(--others-color);
+        align-self: start;
+        align-items: start;
+    }
 }
 
 .message-Author {
@@ -67,19 +66,19 @@ body {
     color: white;
     margin: 0 0 5px;
 
+    &.yours {
+        align-self: end;
+        margin-right: 15px;
+        margin-left: 0;
+    }
+
+    &.others {
+        align-self: start;
+        margin-left: 15px;
+        margin-right: 0;
+    }
 }
 
-.message-Author.yours {
-    align-self: end;
-    margin-right: 15px;
-    margin-left: 0;
-}
-
-.message-Author.others {
-    align-self: start;
-    margin-left: 15px;
-    margin-right: 0;
-}
 
 .message-content {
     margin: 0;
@@ -113,12 +112,13 @@ body {
     cursor: pointer;
     padding: 5px;
     color: #666;
-}
 
-.like-button.liked {
-    color: #ff0000;
-}
+    &.liked{
+        color: #ff0000;
+    }
 
-.like-button:hover {
-    transform: scale(1.1);
+    &:hover {
+        transform: scale(1.1);
+
+    }
 }
