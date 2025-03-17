@@ -138,6 +138,10 @@ p {
 .contact-name {
     margin: 0 0 0 12px;
     color: white;
+    max-width: 100%;
+    text-wrap: wrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
 }
 
 #user-portrait {
