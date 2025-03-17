@@ -207,7 +207,7 @@
 
 <div id="main-row" class="row">
 
-    <div id="contacts-col" class="col-sm-2 col-lg-1 col-4 d-flex flex-column">
+    <div id="contacts-col" class="col-sm-3 col-lg-2 col-4 d-flex flex-column">
         <div class="dropdown-center d-flex flex-row justify-content-center">
             <button id="user-portrait" class="btn highlight-hover" type="button" data-bs-toggle="dropdown"
                     aria-expanded="false">
@@ -269,7 +269,7 @@
         </div>
     </div>
 
-    <div id="messages-col" class="col-sm-10 col-lg-11 col-8 d-flex flex-column">
+    <div id="messages-col" class="col-sm-9 col-lg-10 col-8 d-flex flex-column">
         <%
             User friendIfDm = (User) request.getAttribute("friend");
 			String friendUid = (friendIfDm != null) ? friendIfDm.getUid(): "";

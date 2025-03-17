@@ -212,7 +212,8 @@ p {
         border-color: var(--primary-background); /* Match parent background or use custom color */
         top: 3px;
         bottom: 3px;
-        width: 51.75%;
+        width: 50.20%;
+
         left: 3px;
 
         transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
@@ -226,8 +227,14 @@ p {
     }
 
     &.right::before {
-        transform: translateX(calc(100% - 11px)); /* 100% of pseudo-element width - 3px*2 */
+        transform: translateX(calc(90%));
 
+    }
+}
+
+@media screen and (min-width: 1200px) {
+    #view-switch::before {
+        width: 51.60%;
     }
 }
 
