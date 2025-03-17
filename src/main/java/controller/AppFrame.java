@@ -115,6 +115,8 @@ public class AppFrame extends HttpServlet {
 		String type = req.getParameter("type");
 		String groupName = req.getParameter("group-name");
 
+		String alert = "";
+
 		if (type != null) {
 
 			switch (type) {
@@ -144,13 +146,13 @@ public class AppFrame extends HttpServlet {
 					}
 					GroupChat newGroup = new GroupChat(groupId, authUser.getUid(), iid, groupName, false);
 					if (groupId == -1) {
-						System.out.println("Creating new group");
 						int gid = GroupChatDAO.addGroupChat(newGroup);
 						GroupChatDAO.addUserToGroupChat(authUser.getUid(), gid);
+						alert = "Created new group";
 					}
 					else {
-						System.out.println("updating existing group");
 						GroupChatDAO.updateGroupChat(newGroup, authUser.getUid());
+						alert = "Updated group";
 					}
 					break;
 				case "friend":
@@ -165,7 +167,7 @@ public class AppFrame extends HttpServlet {
 					}
 					return;
 				default:
-					System.out.println("INVALID TYPE");
+					alert = "Invalid type";
 					break;
 			}
         /*
@@ -178,7 +180,12 @@ public class AppFrame extends HttpServlet {
         - group-image -> l'image du groupe
          */
 		}
-		Paths.redirectTo(req, resp, Paths.INDEX);
+		if (alert.isEmpty()) {
+			Paths.redirectTo(req, resp, Paths.INDEX);
+		}
+		else {
+			Paths.redirectTo(req, resp, Paths.INDEX + "?alert='" + alert + "'");
+		}
 	}
 
 	private void setGname(HttpServletRequest req, User user) throws Exception {
