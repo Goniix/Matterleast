@@ -15,7 +15,7 @@ public class UserDAO {
 	}
 
 	public static boolean addUser(User user) {
-		@Language("SQL") String sql = "INSERT INTO mluser VALUES (?, ?, ?, ?)";
+		@Language("SQL") String sql = "INSERT INTO mluser VALUES (?, 1, ?, ?,?)";
 
 		try (Connector con = new Connector(sql)) {
 			con.setString(1, user.getUid());
@@ -88,20 +88,15 @@ public class UserDAO {
 			con.setString(2, friend_uid);
 
 			con.executeUpdate();
+			System.out.println("Added friend");
 			return true;
 
 		} catch (SQLException e) {
 			String sqlState = e.getSQLState();
 			switch (sqlState) {
-				case "23505" -> {
-					System.out.println("Already have friend with uid: " + uid);
-				}
-				case "23503" -> {
-					System.out.println("Friend uid not found: " + friend_uid);
-				}
-				default -> {
-					System.out.println("Insert failed: " + e.getMessage());
-				}
+				case "23505" -> System.out.println("Already have friend with uid: " + uid);
+				case "23503" -> System.out.println("Friend uid not found: " + friend_uid);
+				default -> System.out.println("Insert failed: " + e.getMessage());
 			}
 			return false;
 		} catch (Exception e) {

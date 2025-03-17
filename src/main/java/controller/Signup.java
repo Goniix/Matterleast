@@ -28,15 +28,18 @@ public class Signup extends HttpServlet {
                 req.getParameter("password"),
                 1);
 
+        System.out.println("Got user from form : "+ user);
         if (checkNewUserValidity(user)) {
             if (UserDAO.addUser(user)) {
-                try {
-                    sendAutoRedirectToLoginForm(resp, user);
-                    return;
-                } catch (IOException e) {
-                    throw new RuntimeException(e);
-                }
+                Paths.redirectTo(req, resp, Paths.INDEX);
+                return;
             }
+            else {
+                System.out.println("DAO failed");
+            }
+        }
+        else {
+            System.out.println("invalid new user");
         }
         //couldn't add user or redirect for some reason
         Paths.redirectTo(req, resp, Paths.SIGNUP);
@@ -44,28 +47,13 @@ public class Signup extends HttpServlet {
 
     private boolean checkNewUserValidity(User user) {
         try {
-            User newUser = UserDAO.findById(user.getUid());
-            if (newUser == null || newUser.anyFieldEmpty()) return false;
-            if (newUser.getPassword().length() < 8) return false;
+            User existing = UserDAO.findById(user.getUid());
+            if (existing != null) return false;
+            if (user.anyFieldEmpty()) return false;
+            if (user.getPassword().length() < 8) return false;
             return true;
         } catch (Exception e) {
             return false;
         }
     }
-
-    private void sendAutoRedirectToLoginForm(HttpServletResponse resp, User user) throws IOException {
-        resp.setContentType("text/html");
-        PrintWriter out = resp.getWriter();
-        out.println("<html>");
-        out.println("<body onload='document.forms[0].submit()'>");
-        out.println("<form method='POST' action='/auth'>");
-        out.println("<input type='hidden' name='uid' value='" + user.getUid() + "'>");
-        out.println("<input type='hidden' name='pseudo' value='" + user.getPseudo() + "'>");
-        out.println("<input type='hidden' name='email' value='" + user.getEmail() + "'>");
-        out.println("<input type='hidden' name='password' value='" + user.getPassword() + "'>");
-        out.println("</form>");
-        out.println("</body>");
-        out.println("</html>");
-    }
-
 }
