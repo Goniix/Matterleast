@@ -54,7 +54,7 @@ public class Auth extends HttpServlet {
                 session.setAttribute(SESSION_KEY, userFromParameters);
                 Paths.redirectTo(req, resp, Paths.INDEX);
             } else
-                Paths.redirectTo(req, resp, Paths.AUTH);
+                Paths.redirectTo(req, resp, Paths.AUTH+"?alert='Wrong password or uid'");
         }
     }
 

@@ -9,7 +9,7 @@
 * {
     margin: 0;
     padding: 0;
-    color: whitesmoke;
+    color: white;
     --primary-color: #502470;
     --primary-background: #1b0527;
     --primary-highlighted: #8D1683FF;
@@ -50,6 +50,11 @@ body{
     padding: 10%;
 }
 
+.sign {
+    padding: 5% 10%;
+
+}
+
 #login-form{
     display: flex;
     flex-direction: column;
@@ -60,6 +65,9 @@ body{
     }
     & button{
         margin-top: 15px;
+    }
+    & label {
+        color: white;
     }
 }
 
@@ -72,4 +80,10 @@ body{
     color: white;
     font-size: 3em;
     margin-bottom: 50px;
+}
+
+.alert {
+    background-color: #802029;
+    border-color: #3f1116;
+    color: white;
 }

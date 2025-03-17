@@ -14,46 +14,41 @@ import java.io.PrintWriter;
 
 @WebServlet(Paths.SIGNUP)
 public class Signup extends HttpServlet {
-    @Override
-    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        Paths.forwardTo(req, resp, "/WEB-INF/signup.jsp");
-    }
+	@Override
+	protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+		Paths.forwardTo(req, resp, "/WEB-INF/signup.jsp");
+	}
 
-    @Override
-    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        User user = new User(
-                req.getParameter("uid"),
-                req.getParameter("pseudo"),
-                req.getParameter("email"),
-                req.getParameter("password"),
-                1);
+	@Override
+	protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+		User user = new User(req.getParameter("uid"), req.getParameter("pseudo"), req.getParameter("email"), req.getParameter("password"), 1);
 
-        System.out.println("Got user from form : "+ user);
-        if (checkNewUserValidity(user)) {
-            if (UserDAO.addUser(user)) {
-                Paths.redirectTo(req, resp, Paths.INDEX);
-                return;
-            }
-            else {
-                System.out.println("DAO failed");
-            }
-        }
-        else {
-            System.out.println("invalid new user");
-        }
-        //couldn't add user or redirect for some reason
-        Paths.redirectTo(req, resp, Paths.SIGNUP);
-    }
+		try {
+			if (checkNewUserValidity(user)) {
+				if (UserDAO.addUser(user)) {
+					Paths.redirectTo(req, resp, Paths.INDEX);
+				}
+				else {
+					throw new Exception("DAO failed");
+				}
+			}
+		} catch (Exception e) {
+			Paths.redirectTo(req, resp, Paths.SIGNUP + "?alert='" + e.getMessage() + "'");
+		}
 
-    private boolean checkNewUserValidity(User user) {
-        try {
-            User existing = UserDAO.findById(user.getUid());
-            if (existing != null) return false;
-            if (user.anyFieldEmpty()) return false;
-            if (user.getPassword().length() < 8) return false;
-            return true;
-        } catch (Exception e) {
-            return false;
-        }
-    }
+	}
+
+	private boolean checkNewUserValidity(User user) throws Exception {
+		User existing = UserDAO.findById(user.getUid());
+		if (existing != null) {
+			throw new IOException("This uid already taken");
+		}
+		if (user.anyFieldEmpty()) {
+			throw new IOException("Empty field");
+		}
+		if (user.getPassword().length() < 8) {
+			throw new IOException("Password too short");
+		}
+		return true;
+	}
 }

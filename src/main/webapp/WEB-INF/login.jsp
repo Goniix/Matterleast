@@ -23,10 +23,7 @@
 
             <button type="submit" class="btn btn-primary round-box highlight-hover" id="login-button">Login</button>
 
-    </form>
-
-    <form action="${pageContext.request.contextPath}${Paths.SIGNUP}" class="d-flex flex-row justify-content-center">
-        <button type="submit" class="btn btn-primary round-box highlight-hover">New user?</button>
+    <a href="${pageContext.request.contextPath}${Paths.SIGNUP}" class="btn btn-primary round-box highlight-hover">New user?</a>
     </form>
 </div>
 
