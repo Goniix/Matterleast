@@ -109,6 +109,16 @@ p {
 
 #file-button {
     margin-right: -15px;
+    position: relative; /* Add this for positioning the checkmark */
+
+    &.has-file::after {
+        content: "*";
+        position: absolute;
+        font-size: 1.2em;
+        right: 5px;
+        top: 2px;
+        color: white;
+    }
 }
 
 #text-send {
@@ -278,4 +288,5 @@ p {
 .modal-footer {
     border-top: var(--primary-background);
 }
+
 
