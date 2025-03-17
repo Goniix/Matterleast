@@ -13,9 +13,12 @@
     <script src="${pageContext.request.contextPath}/js/bootstrap.bundle.js" defer></script>
     <script src="${pageContext.request.contextPath}/js/app_frame.js" defer></script>
     <link href="${pageContext.request.contextPath}/css/app.css" rel="stylesheet" />
+    <script src="${pageContext.request.contextPath}/js/alert.js" defer></script>
+    <link href="${pageContext.request.contextPath}/css/alert.css" rel="stylesheet" />
     <title>Matterleast</title>
 </head>
 <body id="main-container" class="container-fluid text-left">
+<div id="alertHolder"></div>
 
 <!-- ///////////MODALS///////// -->
 <!-- New Groups Modal -->

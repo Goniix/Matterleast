@@ -29,7 +29,6 @@ images.
   - POST -> authentification des user
 - ImageServlet
   - GET -> une image en utilisant son id
-  - POST -> ajout d'une image
 - Like
   - POST -> like/unlike un message
 - Logout

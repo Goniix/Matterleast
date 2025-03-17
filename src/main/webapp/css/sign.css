@@ -71,19 +71,8 @@ body{
     }
 }
 
-#alertHolder{
-    position: absolute;
-    top: 45px;
-}
-
 #titleH1{
     color: white;
     font-size: 3em;
     margin-bottom: 50px;
-}
-
-.alert {
-    background-color: #802029;
-    border-color: #3f1116;
-    color: white;
 }

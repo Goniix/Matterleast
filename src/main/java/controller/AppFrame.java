@@ -82,25 +82,34 @@ public class AppFrame extends HttpServlet {
 
 	@Override
 	protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+		if (!Auth.validateSession(req, resp))
+			return;
+
 		HttpSession session = req.getSession(false);
-		if (!Auth.checkSessionIsValid(session)) {
-			Paths.redirectTo(req, resp, Paths.AUTH);
-		}
-		else {
-			User user = Auth.getUserFromSession(session);
+
+		User user = Auth.getUserFromSession(session);
+		String error = "";
+		try {
 			setGname(req, user);
-			req.setAttribute("user", user);
+		} catch (Exception e) {
+			error = e.getMessage();
+		}
+		req.setAttribute("user", user);
+		if (error.isEmpty()) {
 			Paths.forwardTo(req, resp, "/WEB-INF/app.jsp");
 		}
+		else {
+			Paths.forwardTo(req, resp, "/WEB-INF/app.jsp?alert='" + error + "'");
+		}
+
 	}
 
 	@Override
 	protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-		HttpSession session = req.getSession(false);
-		if (!Auth.checkSessionIsValid(session)) {
-			Paths.redirectTo(req, resp, Paths.AUTH);
+		if (!Auth.validateSession(req, resp))
 			return;
-		}
+		HttpSession session = req.getSession(false);
+
 
 		User authUser = Auth.getUserFromSession(session);
 		String type = req.getParameter("type");
@@ -111,8 +120,7 @@ public class AppFrame extends HttpServlet {
 			switch (type) {
 				case "group":
 					if (groupName == null) {
-						System.out.println("groupName is null");
-						Paths.redirectTo(req, resp, Paths.INDEX);
+						Paths.redirectTo(req, resp, Paths.INDEX + "?alert='groupName is null'");
 						return;
 					}
 					System.out.println("Adding to group");
@@ -121,8 +129,7 @@ public class AppFrame extends HttpServlet {
 						groupId = Integer.parseInt(req.getParameter("index"));
 					} catch (
 							NumberFormatException e) {
-						System.out.println("Couldn't add/edit group : " + e.getMessage());
-						Paths.redirectTo(req, resp, Paths.INDEX);
+						Paths.redirectTo(req, resp, Paths.INDEX + "?alert='Couldn't add/edit group : " + e.getMessage() + "'");
 						return;
 					}
 					int iid = 1;
@@ -147,11 +154,10 @@ public class AppFrame extends HttpServlet {
 					}
 					break;
 				case "friend":
-					System.out.println("Adding friend");
 					String friendUid = req.getParameter("friend-uid");
 					if (UserDAO.areFriends(authUser.getUid(), friendUid)) {
 						UserDAO.unFriend(authUser.getUid(), friendUid);
-						Paths.redirectTo(req, resp, Paths.INDEX);
+						Paths.redirectTo(req, resp, Paths.INDEX + "?alert='Successfully unfriended'");
 					}
 					else {
 						UserDAO.addFriend(authUser.getUid(), friendUid);
@@ -175,29 +181,25 @@ public class AppFrame extends HttpServlet {
 		Paths.redirectTo(req, resp, Paths.INDEX);
 	}
 
-	private void setGname(HttpServletRequest req, User user) {
+	private void setGname(HttpServletRequest req, User user) throws Exception {
 		String gidFromParam = req.getParameter("gid");
 		if (gidFromParam != null && !gidFromParam.isEmpty()) {
-			try {
-				GroupChat group = GroupChatDAO.getGroupChat(Integer.parseInt(gidFromParam));
-				if (group == null) {
-					throw new Exception("Couldn't get group chat, not found");
-				}
-				else {
-					req.setAttribute("group", group);
-					if (group.getIsDM()) {
-						User other = GroupChatDAO.getDmOtherUser(user.getUid(), group.getGid());
-						if (other == null) {
-							System.out.println("UUUUUH THAT AINT NORMAL Couldn't get group chat other, not found");
-						}
-						else
-							req.setAttribute("friend", other);
-					}
-				}
-
-			} catch (Exception e) {
-				System.out.println("Invalid groupchat from param: " + gidFromParam);
+			GroupChat group = GroupChatDAO.getGroupChat(Integer.parseInt(gidFromParam));
+			if (group == null) {
+				throw new Exception("Couldn't get group chat, not found");
 			}
+			else {
+				req.setAttribute("group", group);
+				if (group.getIsDM()) {
+					User other = GroupChatDAO.getDmOtherUser(user.getUid(), group.getGid());
+					if (other == null) {
+						throw new Exception("UUUUUH THAT AINT NORMAL Couldn't get group chat other, not found");
+					}
+					else
+						req.setAttribute("friend", other);
+				}
+			}
+
 		}
 	}
 

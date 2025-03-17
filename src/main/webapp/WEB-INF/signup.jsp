@@ -7,6 +7,8 @@
     <link href="${pageContext.request.contextPath}/css/sign.css" rel="stylesheet" />
     <script src="${pageContext.request.contextPath}/js/bootstrap.bundle.js" defer></script>
     <script src="${pageContext.request.contextPath}/js/alert.js" defer></script>
+    <link href="${pageContext.request.contextPath}/css/alert.css" rel="stylesheet" />
+
 
     <title>Register</title>
 </head>
