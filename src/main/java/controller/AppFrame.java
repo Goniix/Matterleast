@@ -56,7 +56,7 @@ public class AppFrame extends HttpServlet {
 				String imageUrl = req.getContextPath() + Paths.IMAGE + "?iid=" + friend.getIid();
 
 				GroupChat dm = AppFrame.getDm(user.getUid(), friend.getUid());
-				html += "<a href='" + req.getContextPath() + Paths.INDEX + "?gid=" + dm.getGid() + "&select-view=friend" + "' class='btn contact-container round-box highlight-hover'>";
+				html += "<a href='" + req.getContextPath() + Paths.INDEX + "?gid=" + dm.getGid() + "' class='btn contact-container round-box highlight-hover'>";
 				html += "<img src='" + imageUrl + "'/>";
 				html += "<p class='contact-name'>" + friend.getPseudo() + "</p>";
 				html += "</a>";
@@ -106,10 +106,16 @@ public class AppFrame extends HttpServlet {
 		String type = req.getParameter("type");
 		String groupName = req.getParameter("group-name");
 
-		if (type != null && groupName != null) {
+		if (type != null) {
 
 			switch (type) {
 				case "group":
+					if (groupName == null) {
+						System.out.println("groupName is null");
+						Paths.redirectTo(req, resp, Paths.INDEX);
+						return;
+					}
+					System.out.println("Adding to group");
 					int groupId;
 					try {
 						groupId = Integer.parseInt(req.getParameter("index"));
@@ -141,9 +147,17 @@ public class AppFrame extends HttpServlet {
 					}
 					break;
 				case "friend":
+					System.out.println("Adding friend");
 					String friendUid = req.getParameter("friend-uid");
-					UserDAO.addFriend(authUser.getUid(), friendUid);
-					break;
+					if (UserDAO.areFriends(authUser.getUid(), friendUid)) {
+						UserDAO.unFriend(authUser.getUid(), friendUid);
+						Paths.redirectTo(req, resp, Paths.INDEX);
+					}
+					else {
+						UserDAO.addFriend(authUser.getUid(), friendUid);
+						Paths.redirectTo(req, resp, Paths.INDEX + "?gid=" + getDm(authUser.getUid(), friendUid).getGid());
+					}
+					return;
 				default:
 					System.out.println("INVALID TYPE");
 					break;
@@ -177,7 +191,7 @@ public class AppFrame extends HttpServlet {
 							System.out.println("UUUUUH THAT AINT NORMAL Couldn't get group chat other, not found");
 						}
 						else
-							req.setAttribute("gname", other.getPseudo());
+							req.setAttribute("friend", other);
 					}
 				}
 
@@ -213,7 +227,7 @@ public class AppFrame extends HttpServlet {
 		if (groupUsers != null) {
 			GroupChat groupChat = GroupChatDAO.getGroupChat(gid);
 			if (groupChat == null) {
-				System.out.println("Gid is wrong somehow :"+gid);
+				System.out.println("Gid is wrong somehow :" + gid);
 				return new ArrayList<>();
 			}
 			groupUsers.remove(UserDAO.findById(groupChat.getOwnerUid()));

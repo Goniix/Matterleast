@@ -90,10 +90,11 @@ body {
     margin: 0;
     font-family: 'Hammersmith', serif;
     overflow-wrap: break-word;
+    max-width: 100%;
 }
 
 .message-image {
-    width : 100%
+    width : 100%;
     max-width: 500px;
     max-height: 500px;
 }

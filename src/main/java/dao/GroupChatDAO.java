@@ -130,41 +130,34 @@ public class GroupChatDAO {
 
     }
 
-//    public static Map<String, String> mapGroupchatUserNames(String gid) {
-//        @Language("SQL") String sql = "SELECT us.uid AS uid, us.pseudo AS pseudo " + "FROM member_of AS memb INNER JOIN mluser AS us ON memb.uid = us.uid " + "WHERE gid = ?";
-//
-//        try (Connector con = new Connector(sql)) {
-//
-//            con.setString(1, gid);
-//
-//            ResultSet queryResult = con.executeQuery();
-//            Map<String, String> usersMap = new HashMap<>();
-//            while (queryResult.next()) {
-//                String uid = queryResult.getString("uid");
-//                String pseudo = queryResult.getString("pseudo");
-//                usersMap.put(uid, pseudo);
-//            }
-//            return usersMap;
-//        } catch (Exception e) {
-//            System.out.println("Query failed: " + e.getMessage());
-//            return null;
-//        }
-//
-//    }
-
     public static boolean userBelongsToGroupChat(String uid, int gid) {
-        @Language("SQL") String sql = "SELECT * FROM member_of WHERE uid = ? and gid = ?";
+        @Language("SQL") String sql = "SELECT g.* FROM member_of AS m JOIN groupchat AS g USING(gid) WHERE uid = ? and gid = ?";
 
         try (Connector con = new Connector(sql)) {
             con.setString(1, uid);
             con.setInt(2, gid);
 
             ResultSet queryResult = con.executeQuery();
-            return queryResult.next();
+            if(queryResult.next()) {
+                GroupChat groupchat = new GroupChat(queryResult);
+                if(groupchat.getIsDM()) {
+                    return canAccessDM(groupchat,uid);
+                }
+                return true;
+            }
+
         } catch (Exception e) {
             System.out.println("userBelongsToGroupChat failed: " + e.getMessage());
+        }
+        return false;
+    }
+
+    private static boolean canAccessDM(GroupChat dm, String uid) {
+        User other = GroupChatDAO.getDmOtherUser(uid,dm.getGid());
+        if(other == null) {
             return false;
         }
+        return UserDAO.areFriends(uid,other.getUid());
     }
 
     public static List<GroupChat> getUserGroupChats(String uid) {

@@ -26,7 +26,7 @@ public class DS implements ServletContextListener {
     public static final String DB_HOST = "psqlserv.iut-infobio.priv.univ-lille1.fr";
     public static final int SSH_PORT = 22;
     //POUR SE CO EN SSH OU PAS
-    public static final String USED_DRIVER_CONFIG = DEFAULT_DRIVER_CONFIG;
+    public static final String USED_DRIVER_CONFIG = SSH_DRIVER_CONFIG;
     public static final boolean USE_TUNNEL = USED_DRIVER_CONFIG.equals(SSH_DRIVER_CONFIG);
     public static Session savedsession = null;
 

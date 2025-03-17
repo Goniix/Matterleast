@@ -48,10 +48,12 @@
         </div>
     </div>
 </div>
-<%User currentUser = (User) (request.getAttribute("user"));
+<%
+    User currentUser = (User) (request.getAttribute("user"));
     GroupChat group = (GroupChat) request.getAttribute("group");
     String groupName = (group != null) ? group.getGroupName() : "INVALID";
-    int groupId = (group != null) ? group.getGid() : -1;%>
+    int groupId = (group != null) ? group.getGid() : -1;
+%>
 <!-- Edit Groups Modal -->
 <div class="modal fade" id="editGroupModal" tabindex="-1" aria-labelledby="editGroupLabel" aria-hidden="true">
     <div class="modal-dialog">
@@ -227,8 +229,15 @@
                     Logout</a></li>
             </ul>
         </div>
+        <%boolean isFriendView = group != null && group.getIsDM();
+            String hideForFriends = (isFriendView) ? "d-none" : "";
+            String showForFriends = (isFriendView) ? "" : "d-none";
 
-        <% String viewDefault = ("friend".equals(request.getParameter("select-view"))) ? "right" : "left"; %>
+            boolean isAdmin = group != null && (group.getOwnerUid().equals(currentUser.getUid())) && !group.getIsDM();
+            String showForAdmin = (isAdmin) ? "" : "d-none";
+            String hideForAdmin = (isAdmin) ? "d-none" : "";
+
+            String viewDefault = (isFriendView) ? "right" : "left";%>
         <button id="view-switch" class="btn round-box d-flex justify-content-around <%=viewDefault%>" type="button">
             <img src="${pageContext.request.contextPath}/assets/group_24dp_E8EAED_FILL0_wght400_GRAD0_opsz24.svg"
                     alt="group button" class="left-icon">
@@ -237,7 +246,7 @@
         </button>
 
         <div id="contacts-list" class="d-flex flex-column flex-grow-1">
-            <div id="view-groups">
+            <div id="view-groups" class="<%=hideForFriends%>">
                 <%=AppFrame.getGroupChatsHTML(request)%>
                 <button type="button"
                         class="add-contact btn d-flex flex-direction-row justify-content-center align-items-center round-box highlight-hover"
@@ -247,7 +256,7 @@
                     <p>Create</p>
                 </button>
             </div>
-            <div id="view-friends" class="d-none">
+            <div id="view-friends" class="<%=showForFriends%>">
                 <%=AppFrame.getFriendsHTML(request)%>
                 <button type="button"
                         class="add-contact btn d-flex flex-direction-row justify-content-center align-items-center round-box highlight-hover"
@@ -262,36 +271,28 @@
 
     <div id="messages-col" class="col-sm-10 col-lg-11 col-8 d-flex flex-column">
         <%
-            String hide_title = "";
-            String gnameIfDm = (String) request.getAttribute("gname");
+            User friendIfDm = (User) request.getAttribute("friend");
+			String friendUid = (friendIfDm != null) ? friendIfDm.getUid(): "";
             String shownTitle = "INVALID";
+            String hideWhenIdle = "";
             if (group == null) {
-                hide_title = "d-none";
+                hideWhenIdle = "d-none";
             }
             else {
                 if (group.getIsDM()) {
-                    shownTitle = gnameIfDm;
+                    shownTitle = friendIfDm.getPseudo();
                 }
                 else {
                     shownTitle = group.getGroupName();
                 }
 
-            }
-        %>
+            }%>
         <div id="title-container"
-                class="round-box d-flex flex-row align-items-center justify-content-between <%=hide_title%>">
+                class="round-box d-flex flex-row align-items-center justify-content-between <%=hideWhenIdle%>">
             <p><%=shownTitle%>
             </p>
-            <%String hideForFriends = ("friend".equals(request.getParameter("select-view"))) ? "d-none" : "";
-                String showForAdmin = "d-none";
-                String hideForAdmin = "";
-                if (group != null) {
-                    if (group.getOwnerUid().equals(currentUser.getUid())) {
-                        showForAdmin = "";
-                        hideForAdmin = "d-none";
-                    }
-                }%>
-            <div class="dropdown <%=hideForFriends%>">
+
+            <div class="dropdown">
                 <button type="button" class="btn round-box highlight-hover" data-bs-toggle="dropdown"
                         aria-expanded="false">
                     <img src="${pageContext.request.contextPath}/assets/more_vert_24dp_E8EAED_FILL0_wght400_GRAD0_opsz24.svg"
@@ -322,16 +323,28 @@
                             Ban user
                         </button>
                     </li>
-                    <li class="<%=hideForAdmin%>">
+                    <li class="<%=hideForAdmin%> <%=hideForFriends%>">
                         <form method="post" action="${pageContext.request.contextPath}${Paths.MEMBERLIST}">
-                            <input type="hidden" name="type" value="remove">
-                            <input type="hidden" name="group" value="<%=groupId%>">
-                            <input type="hidden" name="user" value="<%=currentUser.getUid()%>">
+                            <input type="hidden" name="type" value="remove" />
+                            <input type="hidden" name="group" value="<%=groupId%>" />
+                            <input type="hidden" name="user" value="<%=currentUser.getUid()%>" />
 
-                        <button type="submit" class="dropdown-item">
-                        <img src="${pageContext.request.contextPath}/assets/icons/black/logout_24dp_000000_FILL0_wght400_GRAD0_opsz24.svg"
-                                alt="quit group icon">
-                        Quit group</button>
+                            <button type="submit" class="dropdown-item">
+                                <img src="${pageContext.request.contextPath}/assets/icons/black/logout_24dp_000000_FILL0_wght400_GRAD0_opsz24.svg"
+                                        alt="quit group icon">
+                                Quit group
+                            </button>
+                        </form>
+                    </li>
+                    <li class="<%=showForFriends%>">
+                        <form method="post" action="${pageContext.request.contextPath}${Paths.INDEX}">
+                            <input type="hidden" name="friend-uid" value="<%=friendUid%>" />
+                            <input type="hidden" name="type" value="friend" />
+
+                            <button type="submit" class="dropdown-item">
+                                <img src="${pageContext.request.contextPath}/assets/icons/black/person_remove_24dp_000000_FILL0_wght400_GRAD0_opsz24.svg" alt="unfriend icon">
+                                Unfriend
+                            </button>
                         </form>
                     </li>
                 </ul>
@@ -347,10 +360,10 @@
 
             <!--Message Bar-->
             <form action="${pageContext.request.contextPath}${Paths.MESSAGES_BOX}?gid=${param.get("gid")}" method="post"
-                    enctype="multipart/form-data" accept="image/*" id="message-bar-container"
-                    class="d-flex flex-row align-items-center" target="messages-iframe" autocomplete="off">
+                    enctype="multipart/form-data" id="message-bar-container"
+                    class="d-flex flex-row align-items-center <%=hideWhenIdle%>" target="messages-iframe" autocomplete="off">
                 <!--Attach file button-->
-                <input type="file" id="file-input" name="file-input" style="display: none" />
+                <input type="file" id="file-input" name="file-input" style="display: none" accept="image/*"/>
                 <label for="file-input" id="file-button" class="btn round-box z-1 highlight-hover">
                     <img src="${pageContext.request.contextPath}/assets/attach_file_24dp_E8EAED_FILL0_wght400_GRAD0_opsz24.svg"
                             alt="Attach file" />

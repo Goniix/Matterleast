@@ -118,6 +118,24 @@ public class UserDAO {
 		}
 	}
 
+public static boolean areFriends(String uid, String friend_uid) {
+		@Language("SQL") String sql = "SELECT FROM friend_with WHERE uid = ? AND friend_uid = ?";
+
+		try (Connector con = new Connector(sql)) {
+			con.setString(1, uid);
+			con.setString(2, friend_uid);
+
+			ResultSet res = con.executeQuery();
+			if(res.next()) {
+				return true;
+			}
+		} catch (Exception e) {
+			System.out.println("areFriends failed: " + e.getMessage());
+		}
+		return false;
+	}
+
+
 	public static void modifyUser(String oldUid, String newUid, String pseudo, String email, String password) {
 		@Language("SQL") String sql = "UPDATE mluser SET uid = ?, pseudo = ?, email = ?, password = ? WHERE uid = ?";
 
