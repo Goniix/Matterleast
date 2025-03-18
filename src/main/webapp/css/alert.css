@@ -1,6 +1,7 @@
 #alertHolder{
     position: absolute;
     top: 45px;
+    left: 50%;
 }
 
 .alert {
