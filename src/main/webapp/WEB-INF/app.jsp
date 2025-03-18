@@ -82,7 +82,7 @@
                 </div>
                 <div class="modal-footer">
                     <!--					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>-->
-                    <button type="submit" class="btn btn-primary round-box highlight-hover">Create</button>
+                    <button type="submit" class="btn btn-primary round-box highlight-hover">Save</button>
                 </div>
             </form>
         </div>
