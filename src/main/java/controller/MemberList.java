@@ -16,11 +16,15 @@ import java.io.IOException;
 public class MemberList extends HttpServlet {
 	@Override
 	protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+		if (Auth.authIfInvalid(req, resp))
+			return;
+
 		User authUser = Auth.getUserFromSession(req.getSession(false));
 		String type = req.getParameter("type");
 		String chosenUid = req.getParameter("user");
 		int groupId;
 		GroupChat groupChat;
+
 		try {
 			groupId = Integer.parseInt(req.getParameter("group"));
 			groupChat = GroupChatDAO.getGroupChat(groupId);
@@ -55,10 +59,11 @@ public class MemberList extends HttpServlet {
 			return;
 		}
 
-		if (authUser.getUid().equals(chosenUid) && type.equals("remove")){
+		if (authUser.getUid().equals(chosenUid) && type.equals("remove")) {
 			if (GroupChatDAO.removeFromGroupChat(chosenUid, groupId))
 				System.out.println("self removed user from groupchat");
-			else System.out.println("couldn't self remove user from groupchat");
+			else
+				System.out.println("couldn't self remove user from groupchat");
 			Paths.redirectTo(req, resp, Paths.INDEX);
 			return;
 		}

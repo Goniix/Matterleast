@@ -57,10 +57,6 @@ public class MessagesBox extends HttpServlet {
         resp.setContentType("text/html");
 
         HttpSession session = req.getSession(false);
-        if (!Auth.checkSessionIsValid(session)) {
-            Paths.redirectTo(req, resp, Paths.AUTH);
-            return;
-        }
 
         String gidParam = req.getParameter("gid");
         if (gidParam == null || gidParam.isEmpty()) {

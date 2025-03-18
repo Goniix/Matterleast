@@ -16,28 +16,25 @@ import java.io.IOException;
 @WebServlet(Paths.IMAGE)
 public class ImageServlet extends HttpServlet {
 
-    public static final String image_type = "image/jpg";
+	public static final String image_type = "image/jpg";
 
-    @Override
-    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+	@Override
+	protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+		if (Auth.authIfInvalid(req, resp))
+			return;
 
-        int imageId = Integer.parseInt(req.getParameter("iid"));
+		int imageId = Integer.parseInt(req.getParameter("iid"));
+		HttpSession session = req.getSession(false);
 
-        HttpSession session = req.getSession(false);
-        if (!Auth.checkSessionIsValid(session)) {
-            Paths.redirectTo(req, resp, Paths.AUTH);
-            return;
-        }
+		User currentUser = Auth.getUserFromSession(session);
+		if (currentUser == null || !ImageDAO.userCanSeeImage(imageId, currentUser.getUid())) {
+			resp.sendError(HttpServletResponse.SC_UNAUTHORIZED, "User unauthorized to view image");
+			return;
+		}
 
-        User currentUser = Auth.getUserFromSession(session);
-        if (currentUser == null || !ImageDAO.userCanSeeImage(imageId, currentUser.getUid())) {
-            resp.sendError(HttpServletResponse.SC_UNAUTHORIZED, "User unauthorized to view image");
-            return;
-        }
-
-        Image image = ImageDAO.getImage(imageId);
-        resp.setContentType(image_type);
-        resp.getOutputStream().write(image.getData());
-    }
+		Image image = ImageDAO.getImage(imageId);
+		resp.setContentType(image_type);
+		resp.getOutputStream().write(image.getData());
+	}
 
 }

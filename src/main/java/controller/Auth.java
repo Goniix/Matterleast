@@ -73,13 +73,13 @@ public class Auth extends HttpServlet {
             return credentials;
     }
 
-    public static boolean validateSession(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+    public static boolean authIfInvalid(HttpServletRequest req, HttpServletResponse resp) throws IOException {
         HttpSession session = req.getSession(false);
         if (!Auth.checkSessionIsValid(session)) {
             Paths.redirectTo(req, resp, Paths.AUTH);
-            return false;
+            return true;
         }
-        return true;
+        return false;
     }
 
     @Override

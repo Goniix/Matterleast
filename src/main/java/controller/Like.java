@@ -17,12 +17,10 @@ public class Like extends HttpServlet {
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-
-        HttpSession session = req.getSession(false);
-        if (!Auth.checkSessionIsValid(session)) {
-            Paths.redirectTo(req, resp, Paths.AUTH);
+        if (Auth.authIfInvalid(req, resp)) {
             return;
         }
+        HttpSession session = req.getSession(false);
 
         User currentUser = Auth.getUserFromSession(session);
         int mid = Integer.parseInt(req.getParameter("mid"));

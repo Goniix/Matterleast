@@ -23,7 +23,7 @@ public class UserSettings extends HttpServlet {
 
 	@Override
 	protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-		if (!Auth.validateSession(req, resp))
+		if (Auth.authIfInvalid(req, resp))
 			return;
 
 		HttpSession session = req.getSession();
@@ -32,6 +32,11 @@ public class UserSettings extends HttpServlet {
 		String newPseudo = req.getParameter("pseudo");
 		String newEmail = req.getParameter("email");
 		String newPassword = req.getParameter("password");
+
+		if(UserDAO.findById(newUid) != null){
+			Paths.redirectTo(req, resp, Paths.INDEX+"?alert='Uid already in use'");
+			return;
+		}
 
 		Part imagePart = req.getPart("user-image");
 		if (imagePart != null && imagePart.getSize() > 0) {

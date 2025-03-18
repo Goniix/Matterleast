@@ -82,7 +82,7 @@ public class AppFrame extends HttpServlet {
 
 	@Override
 	protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-		if (!Auth.validateSession(req, resp))
+		if (Auth.authIfInvalid(req, resp))
 			return;
 
 		HttpSession session = req.getSession(false);
@@ -106,7 +106,7 @@ public class AppFrame extends HttpServlet {
 
 	@Override
 	protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-		if (!Auth.validateSession(req, resp))
+		if (Auth.authIfInvalid(req, resp))
 			return;
 		HttpSession session = req.getSession(false);
 
@@ -157,6 +157,10 @@ public class AppFrame extends HttpServlet {
 					break;
 				case "friend":
 					String friendUid = req.getParameter("friend-uid");
+					if(UserDAO.findById(friendUid) == null) {
+						Paths.redirectTo(req, resp, Paths.INDEX + "?alert='This uid does not exists'");
+						return;
+					}
 					if (UserDAO.areFriends(authUser.getUid(), friendUid)) {
 						UserDAO.unFriend(authUser.getUid(), friendUid);
 						Paths.redirectTo(req, resp, Paths.INDEX + "?alert='Successfully unfriended'");
