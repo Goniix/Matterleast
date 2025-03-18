@@ -29,47 +29,52 @@ public class MemberList extends HttpServlet {
 			groupId = Integer.parseInt(req.getParameter("group"));
 			groupChat = GroupChatDAO.getGroupChat(groupId);
 		} catch (NumberFormatException e) {
-			System.out.println("Invalid group id, is user trying to messup with us?");
-			Paths.redirectTo(req, resp, Paths.INDEX);
+			Paths.redirectTo(req, resp, Paths.INDEX + "?alert='Invalid group id, is user trying to messup with us?");
 			return;
 		}
 
 		if (groupChat == null) {
-			System.out.println("Invalid group id, group not found");
-			Paths.redirectTo(req, resp, Paths.INDEX);
+			Paths.redirectTo(req, resp, Paths.INDEX + "?alert='Invalid group id, group not found'");
+			return;
+		}
+
+		if (groupChat.getIsDM()) {
+			Paths.redirectTo(req, resp, Paths.INDEX + "?alert='Cannot modify this group'");
 			return;
 		}
 
 		if (groupChat.getOwnerUid().equals(authUser.getUid())) {
+			String alert = "Invalid action";
 			switch (type) {
 				case "add":
-					GroupChatDAO.addUserToGroupChat(chosenUid, groupId);
-					System.out.println("added user from groupchat");
+					if (GroupChatDAO.addUserToGroupChat(chosenUid, groupId)) {
+						alert = "Added to group";
+					}
+					else {
+						alert = "Already in group";
+					}
 					break;
 
 				case "remove":
 					if (GroupChatDAO.removeFromGroupChat(chosenUid, groupId))
-						System.out.println("removed user from groupchat");
-					break;
-				default:
-					System.out.println("invalid action, what is the user doing ?");
+						alert = "Removed from group";
 					break;
 			}
-			Paths.redirectTo(req, resp, Paths.INDEX + "?gid=" + groupId);
+			Paths.redirectTo(req, resp, Paths.INDEX + "?gid=" + groupId + "&alert='" + alert + "'");
 			return;
 		}
 
 		if (authUser.getUid().equals(chosenUid) && type.equals("remove")) {
+			String alert;
 			if (GroupChatDAO.removeFromGroupChat(chosenUid, groupId))
-				System.out.println("self removed user from groupchat");
+				alert = "self removed user from groupchat";
 			else
-				System.out.println("couldn't self remove user from groupchat");
-			Paths.redirectTo(req, resp, Paths.INDEX);
+				alert = "couldn't self remove user from groupchat";
+			Paths.redirectTo(req, resp, Paths.INDEX + "?alert='" + alert + "'");
 			return;
 		}
 
-		System.out.println("Unauthorized access");
-		Paths.redirectTo(req, resp, Paths.INDEX);
+		Paths.redirectTo(req, resp, Paths.INDEX + "?alert='Unauthorized access'");
 
 	}
 }
