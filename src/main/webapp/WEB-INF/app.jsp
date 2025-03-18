@@ -186,12 +186,12 @@
             <form id="remove-from-group-form" method="post"
                     action="${pageContext.request.contextPath}${Paths.MEMBERLIST}">
                 <div class="modal-header">
-                    <h1 class="modal-title fs-5" id="removeFromGroupLabel">Ban a user</h1>
+                    <h1 class="modal-title fs-5" id="removeFromGroupLabel">Kick a user</h1>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
                     <select class="form-select" aria-label="Friend" name="user">
-                        <option selected>Ban user</option>
+                        <option selected>Kick user</option>
                         <% String removableOptions = "";
                             if (groupId != -1) {
                                 removableOptions = AppFrame.getRemovableUsersOptions(groupId);
@@ -201,7 +201,7 @@
                     <input type="hidden" name="group" value="<%=groupId%>" />
                 </div>
                 <div class="modal-footer">
-                    <button type="submit" class="btn btn-primary round-box highlight-hover">Ban him!</button>
+                    <button type="submit" class="btn btn-primary round-box highlight-hover">Kick him!</button>
                 </div>
             </form>
         </div>
@@ -322,8 +322,8 @@
                         <button type="button" class="dropdown-item" data-bs-toggle="modal"
                                 data-bs-target="#removeFromGroupModal">
                             <img src="${pageContext.request.contextPath}/assets/icons/black/hardware_24dp_000000_FILL0_wght400_GRAD0_opsz24.svg"
-                                    alt="ban user icon">
-                            Ban user
+                                    alt="Kick user icon">
+                            Kick user
                         </button>
                     </li>
                     <li class="<%=hideForAdmin%> <%=hideForFriends%>">
