@@ -60,12 +60,17 @@ public class GroupChatDAO {
             return false;
         }
 
+        int iid = groupChat.getiid();
+
+        if (iid == 1) {
+            iid = oldGroupChat.getiid();
+        }
 
         @Language("SQL") String sql = "UPDATE groupchat SET owner_uid = ?, iid = ? , group_name = ? WHERE gid = ?";
 
         try (Connector con = new Connector(sql)) {
             con.setString(1, groupChat.getOwnerUid());
-            con.setInt(2, groupChat.getiid());
+            con.setInt(2, iid);
             con.setString(3, groupChat.getGroupName());
             con.setInt(4, groupChat.getGid());
 
