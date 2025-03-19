@@ -121,8 +121,8 @@ public class AppFrame extends HttpServlet {
 
 			switch (type) {
 				case "group":
-					if (groupName == null) {
-						Paths.redirectTo(req, resp, Paths.INDEX + "?alert='groupName is null'");
+					if (groupName == null || groupName.isEmpty()) {
+						Paths.redirectTo(req, resp, Paths.INDEX + "?alert='Group name should not be empty'");
 						return;
 					}
 					System.out.println("Adding to group");
