@@ -211,11 +211,12 @@
 <div id="main-row" class="row">
 
     <div id="contacts-col" class="col-sm-3 col-lg-2 col-4 d-flex flex-column">
-        <div class="dropdown-center d-flex flex-row justify-content-center">
+        <div class="dropdown-center d-flex flex-row justify-content-start align-items-center">
             <button id="user-portrait" class="btn highlight-hover" type="button" data-bs-toggle="dropdown"
                     aria-expanded="false">
                 <img src="${pageContext.request.contextPath}${Paths.IMAGE}?iid=<%=currentUser.getIid()%>" alt="lui">
             </button>
+            <p id="user-name"><%=currentUser.getPseudo()%></p>
             <ul class="dropdown-menu">
                 <li>
                     <button type="button" class="dropdown-item"
