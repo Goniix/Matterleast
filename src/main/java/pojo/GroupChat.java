@@ -40,6 +40,8 @@ public class GroupChat {
         return iid;
     }
 
+
+
     public String getGroupName() {
         return groupName;
     }
